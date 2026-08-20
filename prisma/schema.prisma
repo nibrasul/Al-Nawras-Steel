@@ -1,0 +1,150 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id           String     @id @default(uuid())
+  email        String     @unique
+  passwordHash String
+  name         String
+  role         String     @default("CONTENT_MANAGER") // SUPER_ADMIN | CONTENT_MANAGER | LEAD_MANAGER
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+  auditLogs    AuditLog[]
+}
+
+model Lead {
+  id          String   @id @default(uuid())
+  firstName   String
+  lastName    String
+  email       String
+  phone       String
+  company     String?
+  jobTitle    String?
+  industry    String?
+  service     String?
+  product     String?
+  message     String
+  source      String   @default("website")
+  utmSource   String?
+  utmMedium   String?
+  utmCampaign String?
+  status      String   @default("PENDING") // PENDING | PROCESSING | SYNCED | FAILED
+  crmId       String?
+  syncError   String?
+  retryCount  Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Industry {
+  id           String      @id @default(uuid())
+  slug         String      @unique
+  title        String
+  metaTitle    String
+  metaDesc     String
+  heroText     String
+  challenges   String
+  capabilities String
+  published    Boolean     @default(true)
+  services     Service[]
+  projects     CaseStudy[]
+  faqs         Faq[]
+  createdAt    DateTime    @default(now())
+}
+
+model Service {
+  id          String      @id @default(uuid())
+  slug        String      @unique
+  title       String
+  description String
+  process     String?
+  materials   String?
+  published   Boolean     @default(true)
+  industryId  String?
+  industry    Industry?   @relation(fields: [industryId], references: [id])
+  projects    CaseStudy[]
+  products    Product[]
+  faqs        Faq[]
+  createdAt   DateTime    @default(now())
+}
+
+model Product {
+  id             String   @id @default(uuid())
+  slug           String   @unique
+  title          String
+  category       String
+  description    String
+  specifications String?
+  published      Boolean  @default(true)
+  serviceId      String?
+  service        Service? @relation(fields: [serviceId], references: [id])
+  createdAt      DateTime @default(now())
+}
+
+model CaseStudy {
+  id          String    @id @default(uuid())
+  slug        String    @unique
+  title       String
+  category    String
+  description String
+  challenge   String?
+  solution    String?
+  outcome     String?
+  imageUrl    String?
+  published   Boolean   @default(true)
+  industryId  String?
+  industry    Industry? @relation(fields: [industryId], references: [id])
+  serviceId   String?
+  service     Service?  @relation(fields: [serviceId], references: [id])
+  createdAt   DateTime  @default(now())
+}
+
+model LinkedInHighlight {
+  id            String   @id @default(uuid())
+  author        String
+  position      String
+  postExcerpt   String
+  publishedDate DateTime
+  imageUrl      String?
+  postUrl       String
+  category      String?
+  featured      Boolean  @default(false)
+  createdAt     DateTime @default(now())
+}
+
+model Newsletter {
+  id         String   @id @default(uuid())
+  quarter    String
+  year       Int
+  title      String
+  pdfUrl     String
+  coverImage String?
+  highlights String?
+  published  Boolean  @default(true)
+  createdAt  DateTime @default(now())
+}
+
+model Faq {
+  id         String    @id @default(uuid())
+  question   String
+  answer     String
+  industryId String?
+  industry   Industry? @relation(fields: [industryId], references: [id])
+  serviceId  String?
+  service    Service?  @relation(fields: [serviceId], references: [id])
+}
+
+model AuditLog {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  action    String
+  details   String
+  createdAt DateTime @default(now())
+}
