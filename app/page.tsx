@@ -6,7 +6,7 @@ import LeadForm from '@/components/forms/LeadForm';
 import JsonLd from '@/components/seo/JsonLd';
 import { prisma } from '@/lib/db';
 import { FadeIn, StaggerContainer, StaggerItem } from '@/components/ui/Motion';
-import { ShieldCheck, Award, Factory, ChevronRight, CheckCircle2, ArrowRight, Building2, Anchor, HardHat, Flame } from 'lucide-react';
+import { ShieldCheck, Award, Factory, ChevronRight, CheckCircle2, ArrowRight, Building2, Anchor, HardHat, Flame, Globe2, Layers, Cpu } from 'lucide-react';
 
 export const metadata = {
   title: 'Al Nawras Steel ME | Enterprise Steel Fabrication | Sharjah UAE',
@@ -169,6 +169,73 @@ export default async function HomePage() {
             <div className="text-3xl sm:text-4xl font-black text-steel-950 font-mono">3 ISO CODES</div>
             <div className="text-xs font-bold text-steel-600 uppercase tracking-wider">ISO 9001 • 14001 • 45001</div>
           </FadeIn>
+        </div>
+      </section>
+
+      {/* TRUSTED BY LEADING COMPANIES SECTION */}
+      <section className="py-16 bg-steel-950 text-white border-b border-steel-800">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-8">
+          <FadeIn direction="up" className="text-center space-y-2">
+            <div className="text-xs font-mono font-bold text-brand-orange uppercase tracking-widest">
+              CLIENT CREDIBILITY & GLOBAL RELIABILITY
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-black font-mono uppercase tracking-tight text-white">
+              TRUSTED BY LEADING COMPANIES
+            </h2>
+            <p className="text-xs text-steel-400 max-w-2xl mx-auto">
+              Partnering with top regional and international EPC contractors, oilfield operators, marine logistics firms, and civil engineering leaders across the Middle East and Europe since 1986.
+            </p>
+          </FadeIn>
+
+          <StaggerContainer className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+            <StaggerItem>
+              <div className="bg-steel-900/80 border border-steel-800 p-6 rounded-lg text-center space-y-2 hover:border-brand-orange transition-all duration-300 group">
+                <Flame className="w-7 h-7 text-brand-orange mx-auto group-hover:scale-110 transition-transform" />
+                <div className="text-xs font-mono font-bold text-white tracking-wider">OIL & GAS</div>
+                <div className="text-[10px] text-steel-400 uppercase font-mono">DRILLING RIGS</div>
+              </div>
+            </StaggerItem>
+
+            <StaggerItem>
+              <div className="bg-steel-900/80 border border-steel-800 p-6 rounded-lg text-center space-y-2 hover:border-brand-orange transition-all duration-300 group">
+                <Anchor className="w-7 h-7 text-brand-orange mx-auto group-hover:scale-110 transition-transform" />
+                <div className="text-xs font-mono font-bold text-white tracking-wider">OFFSHORE</div>
+                <div className="text-[10px] text-steel-400 uppercase font-mono">MARINE FLEET</div>
+              </div>
+            </StaggerItem>
+
+            <StaggerItem>
+              <div className="bg-steel-900/80 border border-steel-800 p-6 rounded-lg text-center space-y-2 hover:border-brand-orange transition-all duration-300 group">
+                <Building2 className="w-7 h-7 text-brand-orange mx-auto group-hover:scale-110 transition-transform" />
+                <div className="text-xs font-mono font-bold text-white tracking-wider">EPC PLANTS</div>
+                <div className="text-[10px] text-steel-400 uppercase font-mono">CHEMICAL & CEMENT</div>
+              </div>
+            </StaggerItem>
+
+            <StaggerItem>
+              <div className="bg-steel-900/80 border border-steel-800 p-6 rounded-lg text-center space-y-2 hover:border-brand-orange transition-all duration-300 group">
+                <Globe2 className="w-7 h-7 text-brand-orange mx-auto group-hover:scale-110 transition-transform" />
+                <div className="text-xs font-mono font-bold text-white tracking-wider">EUROPEAN</div>
+                <div className="text-[10px] text-steel-400 uppercase font-mono">EXPORT MARKETS</div>
+              </div>
+            </StaggerItem>
+
+            <StaggerItem>
+              <div className="bg-steel-900/80 border border-steel-800 p-6 rounded-lg text-center space-y-2 hover:border-brand-orange transition-all duration-300 group">
+                <Layers className="w-7 h-7 text-brand-orange mx-auto group-hover:scale-110 transition-transform" />
+                <div className="text-xs font-mono font-bold text-white tracking-wider">POWER INFRA</div>
+                <div className="text-[10px] text-steel-400 uppercase font-mono">UTILITY GRIDS</div>
+              </div>
+            </StaggerItem>
+
+            <StaggerItem>
+              <div className="bg-steel-900/80 border border-steel-800 p-6 rounded-lg text-center space-y-2 hover:border-brand-orange transition-all duration-300 group">
+                <Cpu className="w-7 h-7 text-brand-orange mx-auto group-hover:scale-110 transition-transform" />
+                <div className="text-xs font-mono font-bold text-white tracking-wider">HEAVY INDUSTRY</div>
+                <div className="text-[10px] text-steel-400 uppercase font-mono">PLANT ERECTION</div>
+              </div>
+            </StaggerItem>
+          </StaggerContainer>
         </div>
       </section>
 
