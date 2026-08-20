@@ -1,12 +1,12 @@
 import React from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import LeadForm from '@/components/forms/LeadForm';
 import JsonLd from '@/components/seo/JsonLd';
 import { prisma } from '@/lib/db';
-import { ShieldCheck, Award, Factory, Users, ChevronRight, CheckCircle2, ArrowRight, Building2, Anchor, HardHat, Flame } from 'lucide-react';
+import { FadeIn, StaggerContainer, StaggerItem } from '@/components/ui/Motion';
+import { ShieldCheck, Award, Factory, ChevronRight, CheckCircle2, ArrowRight, Building2, Anchor, HardHat, Flame, Play, Phone, Mail } from 'lucide-react';
 
 export const metadata = {
   title: 'Al Nawras Steel ME | Enterprise Steel Fabrication | Sharjah UAE',
@@ -38,47 +38,119 @@ export default async function HomePage() {
       <JsonLd type="FAQPage" data={faqs} />
       <Header />
 
-      {/* Hero Section */}
-      <section className="relative bg-steel-950 text-white overflow-hidden py-20 lg:py-28 border-b-2 border-brand-orange">
-        {/* Background Overlay */}
-        <div className="absolute inset-0 z-0 opacity-20 bg-[radial-gradient(#475569_1px,transparent_1px)] [background-size:24px_24px]" />
-        
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-7 space-y-6">
-            <div className="inline-flex items-center gap-2 bg-steel-900/90 border border-steel-800 px-3.5 py-1.5 rounded text-xs font-mono font-bold text-brand-orange">
-              <Award className="w-4 h-4 text-brand-orange" />
-              <span>EST. 1986 • 30+ YEARS OF ENGINEERING EXCELLENCE</span>
+      {/* Hero Section with Live Background Industrial Video Loop */}
+      <section className="relative min-h-[85vh] flex items-center bg-steel-950 text-white overflow-hidden border-b-4 border-brand-orange">
+        {/* Background Video Player */}
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          poster="https://images.unsplash.com/photo-1504917599217-d4dc5ebe6122?auto=format&fit=crop&w=1920&q=80"
+          className="absolute inset-0 w-full h-full object-cover scale-105 filter brightness-75 transition-all duration-1000"
+        >
+          <source
+            src="https://assets.mixkit.co/videos/preview/mixkit-welder-working-with-sparks-42861-large.mp4"
+            type="video/mp4"
+          />
+          <source
+            src="https://cdn.coverr.co/videos/coverr-welding-metal-in-a-workshop-4560/1080p.mp4"
+            type="video/mp4"
+          />
+        </video>
+
+        {/* Dark Cinematic Gradient Overlays for High Legibility */}
+        <div className="absolute inset-0 bg-gradient-to-r from-steel-950/95 via-steel-950/80 to-steel-950/60 z-10" />
+        <div className="absolute inset-0 bg-gradient-to-t from-steel-950 via-transparent to-steel-950/40 z-10" />
+
+        {/* Floating Side ISO Badges (Inspired by Reference Site) */}
+        <div className="hidden lg:flex flex-col gap-3 absolute left-6 top-1/2 -translate-y-1/2 z-20">
+          <div className="group bg-steel-900/80 backdrop-blur-md border border-steel-700/80 hover:border-brand-orange p-2.5 rounded-lg flex items-center gap-2 text-white shadow-xl transition-all hover:scale-105">
+            <ShieldCheck className="w-5 h-5 text-brand-orange shrink-0" />
+            <div className="text-[10px] font-mono font-bold uppercase leading-tight">
+              <div>ISO 9001</div>
+              <div className="text-steel-400 text-[8px]">QUALITY</div>
             </div>
+          </div>
+          <div className="group bg-steel-900/80 backdrop-blur-md border border-steel-700/80 hover:border-brand-orange p-2.5 rounded-lg flex items-center gap-2 text-white shadow-xl transition-all hover:scale-105">
+            <ShieldCheck className="w-5 h-5 text-brand-orange shrink-0" />
+            <div className="text-[10px] font-mono font-bold uppercase leading-tight">
+              <div>ISO 14001</div>
+              <div className="text-steel-400 text-[8px]">ENVIRONMENT</div>
+            </div>
+          </div>
+          <div className="group bg-steel-900/80 backdrop-blur-md border border-steel-700/80 hover:border-brand-orange p-2.5 rounded-lg flex items-center gap-2 text-white shadow-xl transition-all hover:scale-105">
+            <ShieldCheck className="w-5 h-5 text-brand-orange shrink-0" />
+            <div className="text-[10px] font-mono font-bold uppercase leading-tight">
+              <div>ISO 45001</div>
+              <div className="text-steel-400 text-[8px]">SAFETY</div>
+            </div>
+          </div>
+        </div>
 
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white uppercase tracking-tight font-mono leading-[1.1]">
-              ENGINEERED STEEL SOLUTIONS <span className="text-brand-orange">FOR DEMANDING PROJECTS</span>
-            </h1>
+        {/* Main Hero Grid Content */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 py-16 lg:py-24 relative z-20 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          {/* Left Text & Animated Headline */}
+          <div className="lg:col-span-7 space-y-6">
+            <FadeIn direction="up">
+              <div className="inline-flex items-center gap-2 bg-brand-orange/90 text-white px-3.5 py-1.5 rounded text-xs font-mono font-bold uppercase tracking-wider shadow-lg">
+                <Award className="w-4 h-4 text-white" />
+                <span>30+ YEARS OF ENGINEERING EXCELLENCE (EST. 1986)</span>
+              </div>
+            </FadeIn>
 
-            <p className="text-sm sm:text-base text-steel-300 max-w-2xl leading-relaxed">
-              Sharjah-based ISO 9001, ISO 14001, and ISO 45001 certified industrial steel fabricator operating across a 15,000 sqm facility. Delivering heavy structures, mud tank systems, PSL 1 masts, and piping solutions for Oil & Gas, Marine, and Civil Engineering sectors.
-            </p>
+            <FadeIn direction="up" delay={0.1}>
+              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white uppercase tracking-tight font-mono leading-[1.1]">
+                STEEL FABRICATION <span className="text-brand-orange">& SERVICES</span>
+              </h1>
+            </FadeIn>
 
-            <div className="pt-4 flex flex-wrap items-center gap-4">
+            <FadeIn direction="up" delay={0.2}>
+              <p className="text-sm sm:text-base text-steel-200 max-w-2xl leading-relaxed font-sans">
+                Specializing in Oil & Gas, Marine, and Civil Engineering sectors, Al Nawras Steel ME operates across a 15,000 sqm Sharjah plant delivering PSL 1 substructure masts, mud tank systems, skids, structural steelwork, and high-pressure piping solutions.
+              </p>
+            </FadeIn>
+
+            {/* Micro Stats Row inside Hero */}
+            <FadeIn direction="up" delay={0.3} className="pt-2 grid grid-cols-3 gap-4 border-t border-steel-800/80 max-w-xl">
+              <div>
+                <div className="text-xl sm:text-2xl font-black text-white font-mono">15,000</div>
+                <div className="text-[10px] text-brand-orange font-bold uppercase tracking-wider">SQM Plant Area</div>
+              </div>
+              <div>
+                <div className="text-xl sm:text-2xl font-black text-white font-mono">150+</div>
+                <div className="text-[10px] text-brand-orange font-bold uppercase tracking-wider">Skilled Workforce</div>
+              </div>
+              <div>
+                <div className="text-xl sm:text-2xl font-black text-white font-mono">ISO 3x</div>
+                <div className="text-[10px] text-brand-orange font-bold uppercase tracking-wider">QMS Certified</div>
+              </div>
+            </FadeIn>
+
+            {/* Action Buttons */}
+            <FadeIn direction="up" delay={0.4} className="pt-4 flex flex-wrap items-center gap-4">
               <Link
                 href="/request-a-quote"
-                className="bg-brand-orange hover:bg-brand-orange-hover text-white text-xs font-bold uppercase tracking-wider px-6 py-4 rounded shadow-lg hover:shadow-xl transition-all inline-flex items-center gap-2"
+                className="bg-brand-orange hover:bg-brand-orange-hover text-white text-xs font-bold uppercase tracking-wider px-7 py-4 rounded shadow-xl hover:shadow-2xl transition-all inline-flex items-center gap-2 transform hover:-translate-y-0.5"
               >
                 <span>REQUEST A QUOTE</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 href="/services"
-                className="bg-steel-900 border border-steel-700 hover:bg-steel-800 text-white text-xs font-bold uppercase tracking-wider px-6 py-4 rounded transition-all inline-flex items-center gap-2"
+                className="bg-steel-900/90 border border-steel-700 hover:bg-steel-800 text-white text-xs font-bold uppercase tracking-wider px-7 py-4 rounded transition-all inline-flex items-center gap-2 backdrop-blur-sm"
               >
                 <span>EXPLORE CAPABILITIES</span>
                 <ChevronRight className="w-4 h-4 text-steel-400" />
               </Link>
-            </div>
+            </FadeIn>
           </div>
 
-          {/* Hero Form / CTA Card */}
+          {/* Right Lead Capture Form Card */}
           <div className="lg:col-span-5">
-            <LeadForm sourcePage="homepage_hero" />
+            <FadeIn direction="left" delay={0.2}>
+              <LeadForm sourcePage="homepage_hero_video" title="Request Technical Quotation" />
+            </FadeIn>
           </div>
         </div>
       </section>
@@ -86,25 +158,25 @@ export default async function HomePage() {
       {/* Trust & Credibility Stats Counter */}
       <section className="bg-white border-b border-steel-200 py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 grid grid-cols-2 lg:grid-cols-4 gap-8">
-          <div className="border-l-4 border-brand-orange pl-4 space-y-1">
+          <FadeIn direction="up" delay={0.1} className="border-l-4 border-brand-orange pl-4 space-y-1">
             <div className="text-3xl sm:text-4xl font-black text-steel-950 font-mono">30+ YEARS</div>
             <div className="text-xs font-bold text-steel-600 uppercase tracking-wider">Industry Experience (Est. 1986)</div>
-          </div>
+          </FadeIn>
 
-          <div className="border-l-4 border-brand-orange pl-4 space-y-1">
+          <FadeIn direction="up" delay={0.2} className="border-l-4 border-brand-orange pl-4 space-y-1">
             <div className="text-3xl sm:text-4xl font-black text-steel-950 font-mono">15,000 SQM</div>
             <div className="text-xs font-bold text-steel-600 uppercase tracking-wider">Sharjah Plant & Blasting Bay</div>
-          </div>
+          </FadeIn>
 
-          <div className="border-l-4 border-brand-orange pl-4 space-y-1">
+          <FadeIn direction="up" delay={0.3} className="border-l-4 border-brand-orange pl-4 space-y-1">
             <div className="text-3xl sm:text-4xl font-black text-steel-950 font-mono">150+ PROS</div>
             <div className="text-xs font-bold text-steel-600 uppercase tracking-wider">Certified Welders & Engineers</div>
-          </div>
+          </FadeIn>
 
-          <div className="border-l-4 border-brand-orange pl-4 space-y-1">
+          <FadeIn direction="up" delay={0.4} className="border-l-4 border-brand-orange pl-4 space-y-1">
             <div className="text-3xl sm:text-4xl font-black text-steel-950 font-mono">3 ISO CODES</div>
             <div className="text-xs font-bold text-steel-600 uppercase tracking-wider">ISO 9001 • 14001 • 45001</div>
-          </div>
+          </FadeIn>
         </div>
       </section>
 
@@ -125,40 +197,46 @@ export default async function HomePage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            <Link href="/industries/oil-gas" className="group bg-white p-6 rounded border border-steel-200 hover:border-brand-orange shadow-sm hover:shadow-md transition">
-              <Flame className="w-8 h-8 text-brand-orange mb-4 group-hover:scale-110 transition-transform" />
-              <h3 className="text-base font-bold text-steel-950 uppercase font-mono mb-2">OIL & GAS</h3>
-              <p className="text-xs text-steel-600 leading-relaxed mb-4">
-                Manufacturing of PSL 1 substructure masts, mud tank systems, skids, and high-pressure piping.
-              </p>
-              <span className="text-xs font-bold text-brand-orange inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                Explore Sector <ChevronRight className="w-3.5 h-3.5" />
-              </span>
-            </Link>
+          <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <StaggerItem>
+              <Link href="/industries/oil-gas" className="group bg-white p-6 rounded-lg border border-steel-200 hover:border-brand-orange shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 block h-full">
+                <Flame className="w-8 h-8 text-brand-orange mb-4 group-hover:scale-110 transition-transform" />
+                <h3 className="text-base font-bold text-steel-950 uppercase font-mono mb-2">OIL & GAS</h3>
+                <p className="text-xs text-steel-600 leading-relaxed mb-4">
+                  Manufacturing of PSL 1 substructure masts, mud tank systems, skids, and high-pressure piping.
+                </p>
+                <span className="text-xs font-bold text-brand-orange inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                  Explore Sector <ChevronRight className="w-3.5 h-3.5" />
+                </span>
+              </Link>
+            </StaggerItem>
 
-            <Link href="/industries/marine" className="group bg-white p-6 rounded border border-steel-200 hover:border-brand-orange shadow-sm hover:shadow-md transition">
-              <Anchor className="w-8 h-8 text-brand-orange mb-4 group-hover:scale-110 transition-transform" />
-              <h3 className="text-base font-bold text-steel-950 uppercase font-mono mb-2">MARINE & OFFSHORE</h3>
-              <p className="text-xs text-steel-600 leading-relaxed mb-4">
-                Heavy structural steelwork, vessel frames, and specialized SA 2.5 blasting and marine painting.
-              </p>
-              <span className="text-xs font-bold text-brand-orange inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                Explore Sector <ChevronRight className="w-3.5 h-3.5" />
-              </span>
-            </Link>
+            <StaggerItem>
+              <Link href="/industries/marine" className="group bg-white p-6 rounded-lg border border-steel-200 hover:border-brand-orange shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 block h-full">
+                <Anchor className="w-8 h-8 text-brand-orange mb-4 group-hover:scale-110 transition-transform" />
+                <h3 className="text-base font-bold text-steel-950 uppercase font-mono mb-2">MARINE & OFFSHORE</h3>
+                <p className="text-xs text-steel-600 leading-relaxed mb-4">
+                  Heavy structural steelwork, vessel frames, and specialized SA 2.5 blasting and marine painting.
+                </p>
+                <span className="text-xs font-bold text-brand-orange inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                  Explore Sector <ChevronRight className="w-3.5 h-3.5" />
+                </span>
+              </Link>
+            </StaggerItem>
 
-            <Link href="/industries/civil-engineering" className="group bg-white p-6 rounded border border-steel-200 hover:border-brand-orange shadow-sm hover:shadow-md transition">
-              <Building2 className="w-8 h-8 text-brand-orange mb-4 group-hover:scale-110 transition-transform" />
-              <h3 className="text-base font-bold text-steel-950 uppercase font-mono mb-2">CIVIL ENGINEERING</h3>
-              <p className="text-xs text-steel-600 leading-relaxed mb-4">
-                Fabrication drawings, structural steel erection, CNC plasma cutting, and onsite installation.
-              </p>
-              <span className="text-xs font-bold text-brand-orange inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                Explore Sector <ChevronRight className="w-3.5 h-3.5" />
-              </span>
-            </Link>
-          </div>
+            <StaggerItem>
+              <Link href="/industries/civil-engineering" className="group bg-white p-6 rounded-lg border border-steel-200 hover:border-brand-orange shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 block h-full">
+                <Building2 className="w-8 h-8 text-brand-orange mb-4 group-hover:scale-110 transition-transform" />
+                <h3 className="text-base font-bold text-steel-950 uppercase font-mono mb-2">CIVIL ENGINEERING</h3>
+                <p className="text-xs text-steel-600 leading-relaxed mb-4">
+                  Fabrication drawings, structural steel erection, CNC plasma cutting, and onsite installation.
+                </p>
+                <span className="text-xs font-bold text-brand-orange inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                  Explore Sector <ChevronRight className="w-3.5 h-3.5" />
+                </span>
+              </Link>
+            </StaggerItem>
+          </StaggerContainer>
         </div>
       </section>
 
@@ -177,20 +255,24 @@ export default async function HomePage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {services.map((srv) => (
-              <div key={srv.id} className="p-6 bg-steel-50 border border-steel-200 rounded hover:bg-white hover:border-brand-orange shadow-sm transition">
-                <div className="w-8 h-8 bg-steel-950 text-brand-orange rounded flex items-center justify-center font-mono font-bold text-xs mb-4">
-                  {srv.slug.substring(0, 2).toUpperCase()}
+              <StaggerItem key={srv.id}>
+                <div className="p-6 bg-steel-50 border border-steel-200 rounded hover:bg-white hover:border-brand-orange shadow-sm hover:shadow-md transition h-full flex flex-col justify-between">
+                  <div>
+                    <div className="w-8 h-8 bg-steel-950 text-brand-orange rounded flex items-center justify-center font-mono font-bold text-xs mb-4">
+                      {srv.slug.substring(0, 2).toUpperCase()}
+                    </div>
+                    <h3 className="text-base font-bold text-steel-950 font-mono mb-2">{srv.title}</h3>
+                    <p className="text-xs text-steel-600 leading-relaxed mb-4 line-clamp-3">{srv.description}</p>
+                  </div>
+                  <Link href={`/services/${srv.slug}`} className="text-xs font-bold text-brand-orange hover:underline inline-flex items-center gap-1 pt-2">
+                    View Specifications <ArrowRight className="w-3 h-3" />
+                  </Link>
                 </div>
-                <h3 className="text-base font-bold text-steel-950 font-mono mb-2">{srv.title}</h3>
-                <p className="text-xs text-steel-600 leading-relaxed mb-4 line-clamp-3">{srv.description}</p>
-                <Link href={`/services/${srv.slug}`} className="text-xs font-bold text-brand-orange hover:underline inline-flex items-center gap-1">
-                  View Specifications <ArrowRight className="w-3 h-3" />
-                </Link>
-              </div>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerContainer>
         </div>
       </section>
 
@@ -225,24 +307,26 @@ export default async function HomePage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {caseStudies.map((cs) => (
-              <div key={cs.id} className="bg-white border border-steel-200 rounded overflow-hidden shadow-sm hover:shadow-md transition">
-                <div className="p-6 space-y-3">
-                  <span className="inline-block bg-steel-100 text-steel-800 text-[10px] font-mono font-bold px-2.5 py-1 rounded uppercase">
-                    {cs.category}
-                  </span>
-                  <h3 className="text-xl font-bold text-steel-950 font-mono">{cs.title}</h3>
-                  <p className="text-xs text-steel-600 leading-relaxed">{cs.description}</p>
-                  <div className="pt-2">
-                    <Link href={`/case-studies/${cs.slug}`} className="text-xs font-bold text-brand-orange hover:underline inline-flex items-center gap-1">
-                      Read Full Case Study <ArrowRight className="w-3.5 h-3.5" />
-                    </Link>
+              <StaggerItem key={cs.id}>
+                <div className="bg-white border border-steel-200 rounded-lg overflow-hidden shadow-sm hover:shadow-lg hover:border-brand-orange transition">
+                  <div className="p-6 space-y-3">
+                    <span className="inline-block bg-steel-100 text-steel-800 text-[10px] font-mono font-bold px-2.5 py-1 rounded uppercase">
+                      {cs.category}
+                    </span>
+                    <h3 className="text-xl font-bold text-steel-950 font-mono">{cs.title}</h3>
+                    <p className="text-xs text-steel-600 leading-relaxed">{cs.description}</p>
+                    <div className="pt-2">
+                      <Link href={`/case-studies/${cs.slug}`} className="text-xs font-bold text-brand-orange hover:underline inline-flex items-center gap-1">
+                        Read Full Case Study <ArrowRight className="w-3.5 h-3.5" />
+                      </Link>
+                    </div>
                   </div>
                 </div>
-              </div>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerContainer>
         </div>
       </section>
 
