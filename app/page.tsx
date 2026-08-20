@@ -6,7 +6,7 @@ import LeadForm from '@/components/forms/LeadForm';
 import JsonLd from '@/components/seo/JsonLd';
 import { prisma } from '@/lib/db';
 import { FadeIn, StaggerContainer, StaggerItem } from '@/components/ui/Motion';
-import { ShieldCheck, Award, Factory, ChevronRight, CheckCircle2, ArrowRight, Building2, Anchor, HardHat, Flame, Play, Phone, Mail } from 'lucide-react';
+import { ShieldCheck, Award, Factory, ChevronRight, CheckCircle2, ArrowRight, Building2, Anchor, HardHat, Flame } from 'lucide-react';
 
 export const metadata = {
   title: 'Al Nawras Steel ME | Enterprise Steel Fabrication | Sharjah UAE',
@@ -60,10 +60,10 @@ export default async function HomePage() {
         </video>
 
         {/* Dark Cinematic Gradient Overlays for High Legibility */}
-        <div className="absolute inset-0 bg-gradient-to-r from-steel-950/95 via-steel-950/80 to-steel-950/60 z-10" />
+        <div className="absolute inset-0 bg-gradient-to-r from-steel-950/95 via-steel-950/80 to-steel-950/40 z-10" />
         <div className="absolute inset-0 bg-gradient-to-t from-steel-950 via-transparent to-steel-950/40 z-10" />
 
-        {/* Floating Side ISO Badges (Inspired by Reference Site) */}
+        {/* Floating Side ISO Badges */}
         <div className="hidden lg:flex flex-col gap-3 absolute left-6 top-1/2 -translate-y-1/2 z-20">
           <div className="group bg-steel-900/80 backdrop-blur-md border border-steel-700/80 hover:border-brand-orange p-2.5 rounded-lg flex items-center gap-2 text-white shadow-xl transition-all hover:scale-105">
             <ShieldCheck className="w-5 h-5 text-brand-orange shrink-0" />
@@ -88,42 +88,41 @@ export default async function HomePage() {
           </div>
         </div>
 
-        {/* Main Hero Grid Content */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 py-16 lg:py-24 relative z-20 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          {/* Left Text & Animated Headline */}
-          <div className="lg:col-span-7 space-y-6">
+        {/* Main Hero Content (Clean & Expanded) */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 py-20 lg:py-28 relative z-20 w-full">
+          <div className="max-w-3xl space-y-6 lg:pl-8">
             <FadeIn direction="up">
               <div className="inline-flex items-center gap-2 bg-brand-orange/90 text-white px-3.5 py-1.5 rounded text-xs font-mono font-bold uppercase tracking-wider shadow-lg">
                 <Award className="w-4 h-4 text-white" />
-                <span>30+ YEARS OF ENGINEERING EXCELLENCE (EST. 1986)</span>
+                <span>30+ YEARS OF ENGINEERING EXCELLENCE IN</span>
               </div>
             </FadeIn>
 
             <FadeIn direction="up" delay={0.1}>
-              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white uppercase tracking-tight font-mono leading-[1.1]">
+              <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black text-white uppercase tracking-tight font-mono leading-[1.08]">
                 STEEL FABRICATION <span className="text-brand-orange">& SERVICES</span>
               </h1>
             </FadeIn>
 
             <FadeIn direction="up" delay={0.2}>
-              <p className="text-sm sm:text-base text-steel-200 max-w-2xl leading-relaxed font-sans">
-                Specializing in Oil & Gas, Marine, and Civil Engineering sectors, Al Nawras Steel ME operates across a 15,000 sqm Sharjah plant delivering PSL 1 substructure masts, mud tank systems, skids, structural steelwork, and high-pressure piping solutions.
+              <p className="text-base sm:text-lg text-steel-200 leading-relaxed font-sans max-w-2xl">
+                Specializing in oil and gas, marine, and civil engineering sectors, we have been serving clients in the Middle East and internationally since 1986 from our 15,000 sqm Sharjah facility.
               </p>
             </FadeIn>
 
-            {/* Micro Stats Row inside Hero */}
-            <FadeIn direction="up" delay={0.3} className="pt-2 grid grid-cols-3 gap-4 border-t border-steel-800/80 max-w-xl">
+            {/* Micro Stats Row */}
+            <FadeIn direction="up" delay={0.3} className="pt-4 grid grid-cols-3 gap-6 border-t border-steel-800/80 max-w-xl">
               <div>
-                <div className="text-xl sm:text-2xl font-black text-white font-mono">15,000</div>
-                <div className="text-[10px] text-brand-orange font-bold uppercase tracking-wider">SQM Plant Area</div>
+                <div className="text-2xl sm:text-3xl font-black text-white font-mono">15,000</div>
+                <div className="text-[10px] sm:text-xs text-brand-orange font-bold uppercase tracking-wider mt-0.5">SQM Plant Area</div>
               </div>
               <div>
-                <div className="text-xl sm:text-2xl font-black text-white font-mono">150+</div>
-                <div className="text-[10px] text-brand-orange font-bold uppercase tracking-wider">Skilled Workforce</div>
+                <div className="text-2xl sm:text-3xl font-black text-white font-mono">150+</div>
+                <div className="text-[10px] sm:text-xs text-brand-orange font-bold uppercase tracking-wider mt-0.5">Skilled Workforce</div>
               </div>
               <div>
-                <div className="text-xl sm:text-2xl font-black text-white font-mono">ISO 3x</div>
-                <div className="text-[10px] text-brand-orange font-bold uppercase tracking-wider">QMS Certified</div>
+                <div className="text-2xl sm:text-3xl font-black text-white font-mono">ISO 3x</div>
+                <div className="text-[10px] sm:text-xs text-brand-orange font-bold uppercase tracking-wider mt-0.5">QMS Certified</div>
               </div>
             </FadeIn>
 
@@ -131,25 +130,18 @@ export default async function HomePage() {
             <FadeIn direction="up" delay={0.4} className="pt-4 flex flex-wrap items-center gap-4">
               <Link
                 href="/request-a-quote"
-                className="bg-brand-orange hover:bg-brand-orange-hover text-white text-xs font-bold uppercase tracking-wider px-7 py-4 rounded shadow-xl hover:shadow-2xl transition-all inline-flex items-center gap-2 transform hover:-translate-y-0.5"
+                className="bg-brand-orange hover:bg-brand-orange-hover text-white text-xs sm:text-sm font-bold uppercase tracking-wider px-8 py-4 rounded shadow-xl hover:shadow-2xl transition-all inline-flex items-center gap-2 transform hover:-translate-y-0.5"
               >
                 <span>REQUEST A QUOTE</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 href="/services"
-                className="bg-steel-900/90 border border-steel-700 hover:bg-steel-800 text-white text-xs font-bold uppercase tracking-wider px-7 py-4 rounded transition-all inline-flex items-center gap-2 backdrop-blur-sm"
+                className="bg-steel-900/90 border border-steel-700 hover:bg-steel-800 text-white text-xs sm:text-sm font-bold uppercase tracking-wider px-8 py-4 rounded transition-all inline-flex items-center gap-2 backdrop-blur-sm"
               >
                 <span>EXPLORE CAPABILITIES</span>
                 <ChevronRight className="w-4 h-4 text-steel-400" />
               </Link>
-            </FadeIn>
-          </div>
-
-          {/* Right Lead Capture Form Card */}
-          <div className="lg:col-span-5">
-            <FadeIn direction="left" delay={0.2}>
-              <LeadForm sourcePage="homepage_hero_video" title="Request Technical Quotation" />
             </FadeIn>
           </div>
         </div>
@@ -273,6 +265,15 @@ export default async function HomePage() {
               </StaggerItem>
             ))}
           </StaggerContainer>
+        </div>
+      </section>
+
+      {/* Primary Quote Lead Capture Section */}
+      <section className="py-20 bg-steel-900 border-b border-steel-800">
+        <div className="max-w-4xl mx-auto px-4 sm:px-8">
+          <FadeIn direction="up">
+            <LeadForm sourcePage="homepage_quote_section" title="Submit Your Project Inquiry" />
+          </FadeIn>
         </div>
       </section>
 
