@@ -1,5 +1,5 @@
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
@@ -7,19 +7,32 @@ generator client {
   provider = "prisma-client-js"
 }
 
+enum Role {
+  SUPER_ADMIN
+  CONTENT_MANAGER
+  LEAD_MANAGER
+}
+
+enum LeadStatus {
+  PENDING
+  PROCESSING
+  SYNCED
+  FAILED
+}
+
 model User {
   id           String     @id @default(uuid())
   email        String     @unique
   passwordHash String
   name         String
-  role         String     @default("CONTENT_MANAGER") // SUPER_ADMIN | CONTENT_MANAGER | LEAD_MANAGER
+  role         Role       @default(CONTENT_MANAGER)
   createdAt    DateTime   @default(now())
   updatedAt    DateTime   @updatedAt
   auditLogs    AuditLog[]
 }
 
 model Lead {
-  id          String   @id @default(uuid())
+  id          String     @id @default(uuid())
   firstName   String
   lastName    String
   email       String
@@ -30,16 +43,16 @@ model Lead {
   service     String?
   product     String?
   message     String
-  source      String   @default("website")
+  source      String     @default("website")
   utmSource   String?
   utmMedium   String?
   utmCampaign String?
-  status      String   @default("PENDING") // PENDING | PROCESSING | SYNCED | FAILED
+  status      LeadStatus @default(PENDING)
   crmId       String?
   syncError   String?
-  retryCount  Int      @default(0)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  retryCount  Int        @default(0)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
 }
 
 model Industry {
