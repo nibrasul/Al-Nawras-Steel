@@ -11,6 +11,8 @@ enum Role {
   SUPER_ADMIN
   CONTENT_MANAGER
   LEAD_MANAGER
+  SALES
+  SEO_MANAGER
 }
 
 enum LeadStatus {
@@ -32,7 +34,7 @@ model User {
 }
 
 model Lead {
-  id          String     @id @default(uuid())
+  id          String        @id @default(uuid())
   firstName   String
   lastName    String
   email       String
@@ -43,16 +45,17 @@ model Lead {
   service     String?
   product     String?
   message     String
-  source      String     @default("website")
+  source      String        @default("website")
   utmSource   String?
   utmMedium   String?
   utmCampaign String?
-  status      LeadStatus @default(PENDING)
+  status      LeadStatus    @default(PENDING)
   crmId       String?
   syncError   String?
-  retryCount  Int        @default(0)
-  createdAt   DateTime   @default(now())
-  updatedAt   DateTime   @updatedAt
+  retryCount  Int           @default(0)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  syncLogs    CRMSyncLog[]
 }
 
 model Industry {
@@ -66,7 +69,8 @@ model Industry {
   capabilities String
   published    Boolean     @default(true)
   services     Service[]
-  projects     CaseStudy[]
+  projects     Project[]
+  caseStudies  CaseStudy[]
   faqs         Faq[]
   createdAt    DateTime    @default(now())
 }
@@ -81,7 +85,8 @@ model Service {
   published   Boolean     @default(true)
   industryId  String?
   industry    Industry?   @relation(fields: [industryId], references: [id])
-  projects    CaseStudy[]
+  projects    Project[]
+  caseStudies CaseStudy[]
   products    Product[]
   faqs        Faq[]
   createdAt   DateTime    @default(now())
@@ -98,6 +103,26 @@ model Product {
   serviceId      String?
   service        Service? @relation(fields: [serviceId], references: [id])
   createdAt      DateTime @default(now())
+}
+
+model Project {
+  id          String    @id @default(uuid())
+  slug        String    @unique
+  title       String
+  category    String
+  client      String?
+  location    String?
+  year        Int?
+  description String
+  scope       String?
+  imageUrl    String?
+  featured    Boolean   @default(false)
+  published   Boolean   @default(true)
+  industryId  String?
+  industry    Industry? @relation(fields: [industryId], references: [id])
+  serviceId   String?
+  service     Service?  @relation(fields: [serviceId], references: [id])
+  createdAt   DateTime  @default(now())
 }
 
 model CaseStudy {
@@ -144,6 +169,19 @@ model Newsletter {
   createdAt  DateTime @default(now())
 }
 
+model Media {
+  id        String   @id @default(uuid())
+  filename  String
+  url       String
+  mimeType  String
+  size      Int
+  folder    String   @default("uploads")
+  altText   String?
+  caption   String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 model Faq {
   id         String    @id @default(uuid())
   question   String
@@ -152,6 +190,52 @@ model Faq {
   industry   Industry? @relation(fields: [industryId], references: [id])
   serviceId  String?
   service    Service?  @relation(fields: [serviceId], references: [id])
+}
+
+model SiteSettings {
+  id                String   @id @default("default")
+  siteName          String   @default("Al Nawras Steel Middle East FZC")
+  heroTitle         String   @default("ENGINEERED FOR STRENGTH. BUILT FOR INDUSTRY.")
+  heroSubtitle      String   @default("Advanced steel fabrication and engineering solutions.")
+  phone             String   @default("+971 6 527 7885")
+  email             String   @default("admin@alnawrassteel.com")
+  address           String   @default("Hamriyah Free Zone, Plot 1L-28,29, Sharjah, UAE")
+  gaMeasurementId   String?
+  linkedinPartnerId String?
+  gscToken          String?
+  updatedAt         DateTime @updatedAt
+}
+
+model PageSEO {
+  id             String   @id @default(uuid())
+  path           String   @unique
+  metaTitle      String
+  metaDesc       String
+  canonicalUrl   String?
+  ogImage        String?
+  noIndex        Boolean  @default(false)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model CRMSyncLog {
+  id         String   @id @default(uuid())
+  leadId     String
+  lead       Lead     @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  endpoint   String
+  status     Int
+  request    String
+  response   String
+  error      String?
+  createdAt  DateTime @default(now())
+}
+
+model CRMFieldMapping {
+  id           String   @id @default(uuid())
+  websiteField String   @unique
+  crmField     String
+  dataType     String   @default("string")
+  updatedAt    DateTime @updatedAt
 }
 
 model AuditLog {

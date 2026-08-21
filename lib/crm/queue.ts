@@ -37,6 +37,18 @@ export async function processLeadQueue(leadId: string): Promise<boolean> {
 
   const result = await crmAdapter.syncLead(payload);
 
+  // Write detailed audit log to CRMSyncLog
+  await prisma.cRMSyncLog.create({
+    data: {
+      leadId: lead.id,
+      endpoint: process.env.CRM_API_URL || 'STAGING_MOCK_ENDPOINT',
+      status: result.success ? 200 : 500,
+      request: JSON.stringify(payload),
+      response: JSON.stringify(result),
+      error: result.error || null,
+    },
+  });
+
   if (result.success) {
     await prisma.lead.update({
       where: { id: leadId },
