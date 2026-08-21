@@ -68,8 +68,9 @@ export default async function SingleIndustryPage({ params }: { params: { slug: s
       <Header />
 
       <PageHero
-        title={`${industry.title} FABRICATION SOLUTIONS`}
-        eyebrow="SECTOR SPECIFIC ENGINEERING"
+        title={industry.title}
+        subtitle="FABRICATION SOLUTIONS"
+        eyebrow="ENGINEERING EXCELLENCE"
         description={industry.heroText}
         badgeText="SECTOR SPECIFIC"
         bgImage="/images/hero-bg.jpg"
