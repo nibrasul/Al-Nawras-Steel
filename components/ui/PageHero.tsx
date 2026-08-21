@@ -40,25 +40,17 @@ export default function PageHero({
 }: PageHeroProps) {
   return (
     <section className="relative min-h-[55vh] flex items-center bg-industrial-black text-white overflow-hidden border-b border-industrial-border">
-      {/* Background Industrial Image & Parallax Video */}
+      {/* Pure Background Video */}
       <ParallaxBox offset={25} className="absolute inset-0 z-0">
-        <img
-          src={bgImage}
-          alt={title}
-          className="absolute inset-0 w-full h-full object-cover filter brightness-[0.75] contrast-[1.08] saturate-[1.1] scale-105"
-        />
-        {showVideo && (
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            poster={bgImage}
-            className="absolute inset-0 w-full h-full object-cover filter brightness-[0.7] opacity-35 mix-blend-screen scale-105"
-          >
-            <source src={videoUrl} type="video/mp4" />
-          </video>
-        )}
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="absolute inset-0 w-full h-full object-cover filter brightness-[0.8] saturate-[1.1] scale-105"
+        >
+          <source src={videoUrl} type="video/mp4" />
+        </video>
       </ParallaxBox>
 
       {/* Gradient Vignette Overlays for High Legibility */}

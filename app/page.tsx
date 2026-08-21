@@ -66,20 +66,14 @@ export default async function HomePage() {
 
       {/* 01 — HERO SECTION */}
       <section className="relative min-h-[90vh] flex items-center bg-industrial-black text-white overflow-hidden border-b border-industrial-border">
-        {/* Background Industrial Image & Parallax Video */}
+        {/* Pure Background Industrial Video */}
         <ParallaxBox offset={30} className="absolute inset-0 z-0">
-          <img
-            src="/images/hero-bg.jpg"
-            alt="Al Nawras Steel Industrial Fabrication Facility & UAE Skyline"
-            className="absolute inset-0 w-full h-full object-cover filter brightness-[0.82] contrast-[1.08] saturate-[1.1] scale-105 transition-all duration-700"
-          />
           <video
             autoPlay
             loop
             muted
             playsInline
-            poster="/images/hero-bg.jpg"
-            className="absolute inset-0 w-full h-full object-cover filter brightness-[0.7] opacity-25 mix-blend-screen scale-105"
+            className="absolute inset-0 w-full h-full object-cover filter brightness-[0.8] saturate-[1.1] scale-105"
           >
             <source src="/videos/steel.mp4" type="video/mp4" />
           </video>
