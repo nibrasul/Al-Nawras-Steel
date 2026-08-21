@@ -41,17 +41,17 @@ export default function Header() {
   ];
 
   return (
-    <header className="sticky top-0 z-40 bg-industrial-black/95 backdrop-blur-md border-b border-industrial-border">
+    <header className="sticky top-0 z-40 bg-white shadow-md border-b border-gray-200 font-sans">
       {/* Top Utility Bar (Desktop / Tablet) */}
-      <div className="hidden sm:block bg-industrial-dark text-industrial-muted text-[11px] py-2 px-4 sm:px-8 border-b border-industrial-border/60 font-mono">
+      <div className="hidden sm:block bg-[#0A0D12] text-gray-400 text-[11px] py-2 px-4 sm:px-8 border-b border-gray-800 font-mono">
         <div className="max-w-7xl mx-auto flex flex-row justify-between items-center gap-4">
           <div className="flex items-center gap-4">
             <span className="flex items-center gap-1.5 text-gray-300">
-              <Award className="w-3.5 h-3.5 text-industrial-red-bright shrink-0" />
-              <span>ISO 9001 • ISO 14001 • ISO 45001 CERTIFIED</span>
+              <Award className="w-3.5 h-3.5 text-[#EF4444] shrink-0" />
+              <span>ISO 9001:2015 • ISO 14001:2015 • ISO 45001:2018</span>
             </span>
-            <span className="hidden md:inline text-industrial-border">|</span>
-            <span className="hidden md:inline text-industrial-red-bright font-bold">
+            <span className="hidden md:inline text-gray-700">|</span>
+            <span className="hidden md:inline text-[#EF4444] font-bold">
               EST. 1986 • 30+ YEARS EXPERIENCE
             </span>
           </div>
@@ -61,142 +61,129 @@ export default function Header() {
               href="tel:+97165277885"
               className="flex items-center gap-1.5 text-gray-300 hover:text-white transition"
             >
-              <Phone className="w-3.5 h-3.5 text-industrial-red-bright" />
+              <Phone className="w-3.5 h-3.5 text-[#EF4444]" />
               <span>+971 6 527 7885</span>
             </a>
             <a
               href="mailto:admin@alnawrassteel.com"
               className="hidden lg:flex items-center gap-1.5 text-gray-300 hover:text-white transition"
             >
-              <Mail className="w-3.5 h-3.5 text-industrial-red-bright" />
+              <Mail className="w-3.5 h-3.5 text-[#EF4444]" />
               <span>admin@alnawrassteel.com</span>
             </a>
+            <span className="hidden xl:inline text-gray-500">• Sharjah, UAE</span>
           </div>
         </div>
       </div>
 
       {/* Main Navigation Bar */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4 bg-white">
         {/* Brand Logo */}
         <Link href="/" className="flex items-center gap-2.5 sm:gap-3 group shrink-0">
-          <div className="w-9 h-9 sm:w-10 sm:h-10 bg-industrial-dark border-2 border-industrial-red rounded flex items-center justify-center font-black text-white text-base sm:text-lg tracking-tighter shadow-industrial group-hover:bg-industrial-red transition-colors font-mono">
+          <div className="w-9 h-9 sm:w-10 sm:h-10 bg-[#DC2626] text-white rounded flex items-center justify-center font-black text-base sm:text-lg tracking-tighter shadow-md group-hover:bg-[#B91C1C] transition-colors font-mono">
             AN
           </div>
           <div className="flex flex-col">
-            <span className="text-sm sm:text-base lg:text-lg font-extrabold tracking-tight text-white uppercase leading-none font-mono">
+            <span className="text-sm sm:text-base lg:text-lg font-black tracking-tight text-gray-900 uppercase leading-none font-mono">
               AL NAWRAS STEEL
             </span>
-            <span className="text-[8px] sm:text-[9px] font-bold tracking-wider text-industrial-red-bright uppercase leading-tight mt-0.5 font-mono">
+            <span className="text-[8px] sm:text-[9px] font-bold tracking-wider text-[#DC2626] uppercase leading-tight mt-0.5 font-mono">
               MIDDLE EAST FZC • SHARJAH, UAE
             </span>
           </div>
         </Link>
 
         {/* Desktop Links */}
-        <nav className="hidden xl:flex items-center gap-6 text-xs font-mono font-bold text-gray-300 whitespace-nowrap">
-          <Link href="/" className="hover:text-industrial-red-bright transition">
+        <nav className="hidden xl:flex items-center gap-6 text-xs font-mono font-bold text-gray-800 uppercase tracking-wide whitespace-nowrap">
+          <Link href="/" className="hover:text-[#DC2626] transition">
             HOME
           </Link>
-
-          <Link href="/about" className="hover:text-industrial-red-bright transition">
-            ABOUT
+          <Link href="/about" className="hover:text-[#DC2626] transition">
+            ABOUT US
           </Link>
 
           {/* Industries Dropdown */}
-          <div
-            className="relative py-4"
-            onMouseEnter={() => setIndustriesOpen(true)}
-            onMouseLeave={() => setIndustriesOpen(false)}
-          >
-            <Link
-              href="/industries"
-              className="flex items-center gap-1 hover:text-industrial-red-bright transition"
+          <div className="relative group">
+            <button
+              onClick={() => setIndustriesOpen(!industriesOpen)}
+              className="flex items-center gap-1 hover:text-[#DC2626] py-2 transition"
             >
               <span>INDUSTRIES</span>
-              <ChevronDown className="w-3.5 h-3.5 text-industrial-muted" />
-            </Link>
-
-            {industriesOpen && (
-              <div className="absolute top-full left-0 w-64 bg-industrial-dark border border-industrial-border shadow-2xl rounded-b p-3 space-y-1 animate-fadeIn">
-                {industriesList.map((ind) => (
-                  <Link
-                    key={ind.slug}
-                    href={`/industries/${ind.slug}`}
-                    className="p-2 rounded text-xs font-mono text-gray-300 hover:bg-industrial-surface hover:text-industrial-red-bright block transition"
-                  >
-                    {ind.label}
-                  </Link>
-                ))}
-              </div>
-            )}
+              <ChevronDown className="w-3 h-3 text-[#DC2626]" />
+            </button>
+            <div className="absolute top-full left-0 hidden group-hover:block w-64 bg-white border border-gray-200 rounded shadow-xl py-2 z-50 text-gray-800">
+              <Link
+                href="/industries"
+                className="block px-4 py-2 text-xs font-bold text-[#DC2626] border-b border-gray-100 hover:bg-gray-50"
+              >
+                ALL INDUSTRIES OVERVIEW →
+              </Link>
+              {industriesList.map((ind) => (
+                <Link
+                  key={ind.slug}
+                  href={`/industries/${ind.slug}`}
+                  className="block px-4 py-2 text-xs hover:bg-gray-100 hover:text-[#DC2626]"
+                >
+                  {ind.label}
+                </Link>
+              ))}
+            </div>
           </div>
 
           {/* Services Dropdown */}
-          <div
-            className="relative py-4"
-            onMouseEnter={() => setServicesOpen(true)}
-            onMouseLeave={() => setServicesOpen(false)}
-          >
-            <Link
-              href="/services"
-              className="flex items-center gap-1 hover:text-industrial-red-bright transition"
+          <div className="relative group">
+            <button
+              onClick={() => setServicesOpen(!servicesOpen)}
+              className="flex items-center gap-1 hover:text-[#DC2626] py-2 transition"
             >
               <span>SERVICES</span>
-              <ChevronDown className="w-3.5 h-3.5 text-industrial-muted" />
-            </Link>
-
-            {servicesOpen && (
-              <div className="absolute top-full left-0 w-72 bg-industrial-dark border border-industrial-border shadow-2xl rounded-b p-3 space-y-1 animate-fadeIn">
-                {servicesList.map((s) => (
-                  <Link
-                    key={s.slug}
-                    href={`/services/${s.slug}`}
-                    className="p-2 rounded text-xs font-mono text-gray-300 hover:bg-industrial-surface hover:text-industrial-red-bright block transition"
-                  >
-                    {s.label}
-                  </Link>
-                ))}
-                <div className="pt-2 border-t border-industrial-border/60">
-                  <Link
-                    href="/services"
-                    className="p-2 text-[11px] font-mono font-bold text-industrial-red-bright hover:underline block"
-                  >
-                    VIEW ALL 12 SERVICES →
-                  </Link>
-                </div>
-              </div>
-            )}
+              <ChevronDown className="w-3 h-3 text-[#DC2626]" />
+            </button>
+            <div className="absolute top-full left-0 hidden group-hover:block w-72 bg-white border border-gray-200 rounded shadow-xl py-2 z-50 text-gray-800">
+              <Link
+                href="/services"
+                className="block px-4 py-2 text-xs font-bold text-[#DC2626] border-b border-gray-100 hover:bg-gray-50"
+              >
+                ALL SERVICES & CAPABILITIES →
+              </Link>
+              {servicesList.map((srv) => (
+                <Link
+                  key={srv.slug}
+                  href={`/services/${srv.slug}`}
+                  className="block px-4 py-2 text-xs hover:bg-gray-100 hover:text-[#DC2626]"
+                >
+                  {srv.label}
+                </Link>
+              ))}
+            </div>
           </div>
 
-          <Link href="/case-studies" className="hover:text-industrial-red-bright transition">
+          <Link href="/case-studies" className="hover:text-[#DC2626] transition">
             PROJECTS
           </Link>
-
-          <Link href="/products" className="hover:text-industrial-red-bright transition">
+          <Link href="/products" className="hover:text-[#DC2626] transition">
             PRODUCTS
           </Link>
-
-          <Link href="/insights" className="hover:text-industrial-red-bright transition">
+          <Link href="/insights" className="hover:text-[#DC2626] transition">
             INSIGHTS
           </Link>
-
-          <Link href="/contact" className="hover:text-industrial-red-bright transition">
+          <Link href="/contact" className="hover:text-[#DC2626] transition">
             CONTACT
           </Link>
         </nav>
 
-        {/* Primary Quote CTA */}
-        <div className="hidden xl:flex items-center shrink-0">
-          <Button href="/request-a-quote" variant="primary" size="sm" showArrow>
+        {/* CTA Button */}
+        <div className="hidden sm:flex items-center gap-3">
+          <Button href="/request-a-quote" variant="primary" size="md" showArrow className="bg-[#DC2626] hover:bg-[#B91C1C] text-white">
             REQUEST A QUOTE
           </Button>
         </div>
 
-        {/* Mobile Menu Toggle */}
+        {/* Mobile Hamburger Toggle */}
         <button
           onClick={() => setMobileMenuOpen(true)}
-          className="xl:hidden p-2 text-gray-300 hover:text-industrial-red-bright shrink-0"
-          aria-label="Open Navigation Drawer"
+          className="xl:hidden p-2 text-gray-900 hover:text-[#DC2626] transition"
+          aria-label="Open Mobile Menu"
         >
           <Menu className="w-6 h-6" />
         </button>
