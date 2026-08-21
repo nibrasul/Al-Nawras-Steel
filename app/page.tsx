@@ -57,6 +57,16 @@ export default async function HomePage() {
             alt="Al Nawras Steel Industrial Fabrication Facility & UAE Skyline"
             className="absolute inset-0 w-full h-full object-cover filter brightness-[0.72] contrast-[1.1] scale-105"
           />
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            poster="/images/hero-bg.jpg"
+            className="absolute inset-0 w-full h-full object-cover filter brightness-[0.75] opacity-60 scale-105"
+          >
+            <source src="/videos/steel.mp4" type="video/mp4" />
+          </video>
         </ParallaxBox>
 
         {/* High-Contrast Gradient Overlays for 100% White Text Legibility */}
