@@ -1,11 +1,13 @@
 import React from 'react';
 import { notFound } from 'next/navigation';
-import Link from 'next/link';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
-import LeadForm from '@/components/forms/LeadForm';
+import PageHero from '@/components/ui/PageHero';
+import Container from '@/components/ui/Container';
+import QuoteForm from '@/components/forms/QuoteForm';
+import Badge from '@/components/ui/Badge';
 import { prisma } from '@/lib/db';
-import { ArrowLeft, CheckCircle2 } from 'lucide-react';
+import { CheckCircle2, ArrowLeft, ShieldCheck } from 'lucide-react';
 
 export async function generateMetadata({ params }: { params: { slug: string } }) {
   const cs = await prisma.caseStudy.findUnique({
@@ -28,70 +30,80 @@ export default async function SingleCaseStudyPage({ params }: { params: { slug: 
   }
 
   return (
-    <div className="min-h-screen bg-steel-50 font-sans text-steel-900 selection:bg-brand-orange selection:text-white">
+    <div className="min-h-screen bg-industrial-black text-gray-100 font-sans selection:bg-industrial-red selection:text-white">
       <Header />
 
-      {/* Hero */}
-      <section className="bg-steel-950 text-white py-16 border-b-2 border-brand-orange">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-4">
-          <Link href="/case-studies" className="inline-flex items-center gap-1 text-xs font-mono font-bold text-brand-orange hover:underline">
-            <ArrowLeft className="w-3.5 h-3.5" /> BACK TO CASE STUDIES
-          </Link>
-          <span className="block bg-steel-900 text-brand-orange text-[10px] font-mono font-bold px-2.5 py-1 rounded w-max uppercase">
-            {cs.category}
-          </span>
-          <h1 className="text-3xl sm:text-5xl font-black font-mono uppercase tracking-tight">
-            {cs.title}
-          </h1>
-          <p className="text-sm sm:text-base text-steel-300 max-w-3xl leading-relaxed">
-            {cs.description}
-          </p>
-        </div>
-      </section>
+      <PageHero
+        title={cs.title}
+        eyebrow={`PROJECT CASE STUDY: ${cs.category.toUpperCase()}`}
+        description={cs.description}
+        badgeText={cs.category}
+        bgImage={cs.imageUrl || '/images/hero-bg.jpg'}
+        showVideo={true}
+        primaryCtaText="REQUEST A QUOTE"
+        primaryCtaHref="/request-a-quote"
+        secondaryCtaText="VIEW ALL PROJECTS"
+        secondaryCtaHref="/case-studies"
+        breadcrumbs={[
+          { label: 'Case Studies', href: '/case-studies' },
+          { label: cs.title },
+        ]}
+      />
 
-      {/* Narrative */}
-      <section className="py-16 bg-white border-b border-steel-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12">
-          <div className="lg:col-span-7 space-y-8">
-            {cs.challenge && (
-              <div className="space-y-3">
-                <h2 className="text-xl font-bold font-mono text-steel-950 uppercase">THE ENGINEERING CHALLENGE</h2>
-                <div className="p-4 bg-steel-50 border border-steel-200 rounded text-xs sm:text-sm text-steel-800 leading-relaxed font-medium">
-                  {cs.challenge}
+      <section className="py-20 sm:py-28 bg-industrial-black border-b border-industrial-border">
+        <Container size="lg">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+            <div className="lg:col-span-7 space-y-10">
+              {cs.challenge && (
+                <div className="space-y-4">
+                  <div className="border-l-2 border-industrial-red pl-4">
+                    <h2 className="text-xl font-bold font-mono text-white uppercase">THE ENGINEERING CHALLENGE</h2>
+                  </div>
+                  <div className="p-6 bg-industrial-dark border border-industrial-border rounded-lg text-xs sm:text-sm text-gray-200 leading-relaxed font-sans shadow-industrial-subtle">
+                    {cs.challenge}
+                  </div>
                 </div>
-              </div>
-            )}
+              )}
 
-            {cs.solution && (
-              <div className="space-y-3">
-                <h2 className="text-xl font-bold font-mono text-steel-950 uppercase">FABRICATION APPROACH & SOLUTION</h2>
-                <div className="p-4 bg-steel-50 border border-steel-200 rounded text-xs sm:text-sm text-steel-800 leading-relaxed font-medium">
-                  {cs.solution}
+              {cs.solution && (
+                <div className="space-y-4">
+                  <div className="border-l-2 border-industrial-red pl-4">
+                    <h2 className="text-xl font-bold font-mono text-white uppercase">FABRICATION APPROACH & SOLUTION</h2>
+                  </div>
+                  <div className="p-6 bg-industrial-dark border border-industrial-border rounded-lg text-xs sm:text-sm text-gray-200 leading-relaxed font-sans shadow-industrial-subtle">
+                    {cs.solution}
+                  </div>
                 </div>
-              </div>
-            )}
+              )}
 
-            {cs.outcome && (
-              <div className="space-y-3">
-                <h2 className="text-xl font-bold font-mono text-steel-950 uppercase">PROJECT OUTCOME & DELIVERABLES</h2>
-                <div className="p-4 bg-green-50 border border-green-200 text-green-950 rounded text-xs sm:text-sm font-bold flex items-start gap-2">
-                  <CheckCircle2 className="w-5 h-5 text-green-600 shrink-0 mt-0.5" />
-                  <span>{cs.outcome}</span>
+              {cs.outcome && (
+                <div className="space-y-4">
+                  <div className="border-l-2 border-industrial-red pl-4">
+                    <h2 className="text-xl font-bold font-mono text-white uppercase">PROJECT OUTCOME & DELIVERABLES</h2>
+                  </div>
+                  <div className="p-6 bg-industrial-dark border border-industrial-red/50 text-white rounded-lg text-xs sm:text-sm font-mono font-bold flex items-start gap-3 shadow-industrial">
+                    <CheckCircle2 className="w-5 h-5 text-industrial-red-bright shrink-0 mt-0.5" />
+                    <span>{cs.outcome}</span>
+                  </div>
                 </div>
+              )}
+            </div>
+
+            <div className="lg:col-span-5">
+              <div className="sticky top-28">
+                <QuoteForm
+                  sourcePage={`case_study_${cs.slug}`}
+                  title={`INQUIRE ABOUT PROJECTS LIKE THIS`}
+                  subtitle={`Submit your engineering requirements for similar ${cs.category} fabrication.`}
+                />
               </div>
-            )}
+            </div>
           </div>
-
-          <div className="lg:col-span-5">
-            <LeadForm
-              sourcePage={`case_study_${cs.slug}`}
-              title={`Inquire About Projects Like ${cs.title}`}
-            />
-          </div>
-        </div>
+        </Container>
       </section>
 
       <Footer />
     </div>
   );
 }
+

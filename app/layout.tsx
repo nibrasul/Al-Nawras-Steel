@@ -1,5 +1,6 @@
 import './globals.css';
 import AnalyticsProvider from '@/components/analytics/AnalyticsProvider';
+import LinkedInInsightTag from '@/components/analytics/LinkedInInsightTag';
 
 export const metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://www.alnawrassteel.me'),
@@ -21,10 +22,12 @@ export const metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className="scroll-smooth">
-      <body className="bg-steel-50 text-steel-950 font-sans antialiased selection:bg-brand-orange selection:text-white">
+      <body className="bg-industrial-black text-gray-100 font-sans antialiased selection:bg-industrial-red selection:text-white">
         <AnalyticsProvider />
+        <LinkedInInsightTag />
         {children}
       </body>
     </html>
   );
 }
+

@@ -1,7 +1,10 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
-import { ShieldCheck, RefreshCw, AlertCircle, CheckCircle2, Lock, LogOut } from 'lucide-react';
+import React, { useState } from 'react';
+import Link from 'next/link';
+import { ShieldCheck, RefreshCw, AlertCircle, CheckCircle2, LogOut } from 'lucide-react';
+import Badge from '@/components/ui/Badge';
+import Button from '@/components/ui/Button';
 
 interface Lead {
   id: string;
@@ -88,55 +91,52 @@ export default function AdminPage() {
 
   if (!isLoggedIn) {
     return (
-      <div className="min-h-screen bg-steel-950 flex items-center justify-center p-4 font-sans text-white">
-        <div className="bg-steel-900 border border-steel-800 rounded-lg p-8 max-w-md w-full space-y-6 shadow-2xl">
+      <div className="min-h-screen bg-industrial-black flex items-center justify-center p-4 font-sans text-white">
+        <div className="bg-industrial-dark border border-industrial-border rounded-lg p-8 max-w-md w-full space-y-6 shadow-2xl relative overflow-hidden">
+          <div className="absolute top-0 left-0 w-full h-1 bg-industrial-red" />
           <div className="text-center space-y-2">
-            <div className="w-12 h-12 bg-brand-orange text-white rounded flex items-center justify-center font-bold text-xl mx-auto">
+            <div className="w-12 h-12 bg-industrial-surface border border-industrial-red text-white rounded flex items-center justify-center font-mono font-bold text-xl mx-auto">
               AN
             </div>
             <h1 className="text-xl font-bold font-mono uppercase tracking-tight">AL NAWRAS ADMIN PORTAL</h1>
-            <p className="text-xs text-steel-400">Enterprise Content & CRM Lead Queue Administration</p>
+            <p className="text-xs text-industrial-muted">Enterprise CRM Lead Queue & System Administration</p>
           </div>
 
           <form onSubmit={handleLogin} className="space-y-4">
-            <div>
-              <label className="block text-xs font-bold text-steel-300 mb-1">ADMIN EMAIL</label>
+            <div className="space-y-1.5">
+              <label className="block text-xs font-mono font-bold text-gray-200 uppercase">ADMIN EMAIL</label>
               <input
                 type="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="admin@alnawrassteel.com"
-                className="w-full text-xs p-3 bg-steel-950 border border-steel-700 rounded text-white focus:outline-none focus:border-brand-orange"
+                className="w-full text-xs p-3 bg-industrial-surface border border-industrial-border rounded text-white focus:outline-none focus:border-industrial-red transition"
               />
             </div>
 
-            <div>
-              <label className="block text-xs font-bold text-steel-300 mb-1">PASSWORD</label>
+            <div className="space-y-1.5">
+              <label className="block text-xs font-mono font-bold text-gray-200 uppercase">PASSWORD</label>
               <input
                 type="password"
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••••••"
-                className="w-full text-xs p-3 bg-steel-950 border border-steel-700 rounded text-white focus:outline-none focus:border-brand-orange"
+                className="w-full text-xs p-3 bg-industrial-surface border border-industrial-border rounded text-white focus:outline-none focus:border-industrial-red transition"
               />
             </div>
 
             {loginError && (
-              <div className="p-3 bg-red-950 border border-red-800 text-red-300 text-xs rounded flex items-center gap-2">
-                <AlertCircle className="w-4 h-4 shrink-0" />
+              <div className="p-3 bg-red-950/80 border border-industrial-red text-red-200 text-xs rounded flex items-center gap-2 font-mono">
+                <AlertCircle className="w-4 h-4 shrink-0 text-industrial-red-bright" />
                 <span>{loginError}</span>
               </div>
             )}
 
-            <button
-              type="submit"
-              disabled={loading}
-              className="w-full bg-brand-orange hover:bg-brand-orange-hover text-white text-xs font-bold uppercase py-3 rounded tracking-wider shadow-md transition"
-            >
-              {loading ? 'AUTHENTICATING...' : 'SIGN IN TO ADMIN'}
-            </button>
+            <Button type="submit" variant="primary" size="lg" isLoading={loading} className="w-full">
+              SIGN IN TO ADMIN
+            </Button>
           </form>
         </div>
       </div>
@@ -144,39 +144,53 @@ export default function AdminPage() {
   }
 
   return (
-    <div className="min-h-screen bg-steel-50 font-sans text-steel-900">
-      {/* Top Header */}
-      <header className="bg-steel-950 text-white px-8 py-4 flex justify-between items-center border-b-2 border-brand-orange">
-        <div className="flex items-center gap-3">
-          <div className="w-8 h-8 bg-brand-orange text-white rounded flex items-center justify-center font-bold text-sm font-mono">
-            AN
+    <div className="min-h-screen bg-industrial-black text-gray-100 font-sans selection:bg-industrial-red selection:text-white">
+      {/* Top Admin Header */}
+      <header className="bg-industrial-dark border-b border-industrial-border px-6 py-4 flex justify-between items-center font-mono">
+        <div className="flex items-center gap-6">
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 bg-industrial-surface border border-industrial-red text-white rounded flex items-center justify-center font-bold text-sm">
+              AN
+            </div>
+            <div>
+              <h1 className="text-sm font-bold uppercase">AL NAWRAS STEEL — ADMIN DASHBOARD</h1>
+              <div className="text-[10px] text-industrial-red-bright font-bold uppercase">Role: SUPER_ADMIN</div>
+            </div>
           </div>
-          <div>
-            <h1 className="text-sm font-bold font-mono uppercase">AL NAWRAS STEEL — ADMIN DASHBOARD</h1>
-            <p className="text-[10px] text-brand-orange font-bold uppercase">Role: SUPER_ADMIN</p>
+
+          <div className="hidden md:flex items-center gap-3 text-xs">
+            <span className="px-3 py-1 bg-industrial-surface border border-industrial-red text-white rounded">
+              CRM LEADS
+            </span>
+            <Link
+              href="/admin/insights/linkedin"
+              className="px-3 py-1 text-industrial-muted hover:text-white transition"
+            >
+              LINKEDIN HIGHLIGHTS
+            </Link>
           </div>
         </div>
 
         <button
           onClick={() => setIsLoggedIn(false)}
-          className="inline-flex items-center gap-1 text-xs text-steel-400 hover:text-white transition font-mono"
+          className="inline-flex items-center gap-1.5 text-xs text-industrial-muted hover:text-white transition"
         >
-          <LogOut className="w-3.5 h-3.5" /> LOG OUT
+          <LogOut className="w-4 h-4" /> LOG OUT
         </button>
       </header>
 
-      {/* Main Admin Section */}
+      {/* Main Admin Content */}
       <main className="max-w-7xl mx-auto px-4 sm:px-8 py-10 space-y-8">
-        <div className="flex justify-between items-center border-b border-steel-200 pb-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-industrial-border pb-4 font-mono">
           <div>
-            <h2 className="text-xl font-bold font-mono text-steel-950 uppercase">PERSISTENT CRM LEAD QUEUE MONITOR</h2>
-            <p className="text-xs text-steel-600">Track form submissions, queue states, and CRM dispatch responses.</p>
+            <Badge variant="mono">[CRM QUEUE MONITOR]</Badge>
+            <h2 className="text-xl font-bold text-white uppercase pt-1">LEAD & DISPATCH MANAGEMENT</h2>
           </div>
 
           <button
             onClick={fetchLeads}
             disabled={fetchingLeads}
-            className="bg-steel-900 hover:bg-brand-orange text-white text-xs font-bold uppercase px-4 py-2 rounded.inline-flex items-center gap-1.5 transition"
+            className="inline-flex items-center gap-2 bg-industrial-dark hover:bg-industrial-surface border border-industrial-border text-white text-xs font-mono font-bold uppercase px-4 py-2.5 rounded transition"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${fetchingLeads ? 'animate-spin' : ''}`} />
             <span>REFRESH QUEUE</span>
@@ -184,75 +198,75 @@ export default function AdminPage() {
         </div>
 
         {actionMsg && (
-          <div className="p-3 bg-blue-50 border border-blue-200 text-blue-900 text-xs font-mono rounded">
+          <div className="p-3 bg-industrial-surface border border-industrial-border text-industrial-red-bright text-xs font-mono rounded">
             {actionMsg}
           </div>
         )}
 
         {/* Lead Table */}
-        <div className="bg-white border border-steel-200 rounded overflow-hidden shadow-sm">
+        <div className="bg-industrial-dark border border-industrial-border rounded-lg overflow-hidden font-mono shadow-industrial">
           <table className="w-full text-xs text-left">
-            <thead className="bg-steel-950 text-white font-mono uppercase">
+            <thead className="bg-industrial-surface text-industrial-red-bright uppercase border-b border-industrial-border">
               <tr>
-                <th className="p-3">NAME & EMAIL</th>
-                <th className="p-3">PHONE</th>
-                <th className="p-3">SERVICE / REQ</th>
-                <th className="p-3">QUEUE STATUS</th>
-                <th className="p-3">CRM ID / ERROR</th>
-                <th className="p-3">SUBMITTED</th>
-                <th className="p-3">ACTION</th>
+                <th className="p-4 border-r border-industrial-border">CLIENT & EMAIL</th>
+                <th className="p-4 border-r border-industrial-border">PHONE</th>
+                <th className="p-4 border-r border-industrial-border">SERVICE / REQ</th>
+                <th className="p-4 border-r border-industrial-border">STATUS</th>
+                <th className="p-4 border-r border-industrial-border">CRM ID / ERROR</th>
+                <th className="p-4 border-r border-industrial-border">SUBMITTED</th>
+                <th className="p-4">ACTION</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-steel-200">
+            <tbody className="divide-y divide-industrial-border text-gray-300">
               {leads.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="p-8 text-center text-steel-500 font-mono">
-                    No lead records logged in queue yet.
+                  <td colSpan={7} className="p-8 text-center text-industrial-muted font-mono">
+                    No lead records logged in database queue.
                   </td>
                 </tr>
               ) : (
                 leads.map((lead) => (
-                  <tr key={lead.id} className="hover:bg-steel-50">
-                    <td className="p-3">
-                      <div className="font-bold text-steel-950 font-mono">{lead.firstName} {lead.lastName}</div>
-                      <div className="text-steel-500 text-[11px]">{lead.email}</div>
+                  <tr key={lead.id} className="hover:bg-industrial-surface/50 transition">
+                    <td className="p-4 border-r border-industrial-border">
+                      <div className="font-bold text-white">{lead.firstName} {lead.lastName}</div>
+                      <div className="text-industrial-muted text-[11px]">{lead.email}</div>
                     </td>
-                    <td className="p-3 font-mono">{lead.phone}</td>
-                    <td className="p-3">
-                      <div className="font-medium text-steel-900">{lead.service || 'General Inquiry'}</div>
-                      <div className="text-steel-500 text-[11px] truncate max-w-xs">{lead.message}</div>
+                    <td className="p-4 border-r border-industrial-border font-mono">{lead.phone}</td>
+                    <td className="p-4 border-r border-industrial-border">
+                      <div className="font-bold text-white">{lead.service || 'General Inquiry'}</div>
+                      <div className="text-industrial-muted text-[11px] truncate max-w-xs">{lead.message}</div>
                     </td>
-                    <td className="p-3 font-mono font-bold">
+                    <td className="p-4 border-r border-industrial-border font-bold">
                       {lead.status === 'SYNCED' && (
-                        <span className="inline-flex items-center gap-1 text-green-700 bg-green-100 px-2 py-0.5 rounded text-[10px]">
+                        <span className="inline-flex items-center gap-1 text-green-400 bg-green-950/60 border border-green-800 px-2 py-0.5 rounded text-[10px]">
                           <CheckCircle2 className="w-3 h-3" /> SYNCED
                         </span>
                       )}
                       {lead.status === 'PENDING' && (
-                        <span className="inline-flex items-center gap-1 text-amber-700 bg-amber-100 px-2 py-0.5 rounded text-[10px]">
+                        <span className="inline-flex items-center gap-1 text-amber-400 bg-amber-950/60 border border-amber-800 px-2 py-0.5 rounded text-[10px]">
                           PENDING
                         </span>
                       )}
                       {lead.status === 'FAILED' && (
-                        <span className="inline-flex items-center gap-1 text-red-700 bg-red-100 px-2 py-0.5 rounded text-[10px]">
+                        <span className="inline-flex items-center gap-1 text-industrial-red-bright bg-red-950/60 border border-industrial-red px-2 py-0.5 rounded text-[10px]">
                           <AlertCircle className="w-3 h-3" /> FAILED
                         </span>
                       )}
                     </td>
-                    <td className="p-3 font-mono text-[11px]">
+                    <td className="p-4 border-r border-industrial-border text-[11px]">
                       {lead.crmId ? (
-                        <span className="text-steel-800 font-bold">{lead.crmId}</span>
+                        <span className="text-white font-bold">{lead.crmId}</span>
                       ) : (
-                        <span className="text-red-600">{lead.syncError || 'Awaiting sync'}</span>
+                        <span className="text-industrial-red-bright">{lead.syncError || 'Awaiting sync'}</span>
                       )}
                     </td>
-                    <td className="p-3 font-mono text-steel-500 text-[11px]">
+                    <td className="p-4 border-r border-industrial-border text-industrial-muted text-[11px]">
                       {new Date(lead.createdAt).toLocaleString()}
                     </td>
-                    <td className="p-3">
+                    <td className="p-4">
                       <button
                         onClick={() => handleResync(lead.id)}
-                        className="text-[11px] font-bold text-brand-orange hover:underline font-mono"
+                        className="text-[11px] font-bold text-industrial-red-bright hover:text-white uppercase transition"
                       >
                         RE-SYNC
                       </button>

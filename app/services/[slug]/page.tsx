@@ -1,12 +1,14 @@
 import React from 'react';
 import { notFound } from 'next/navigation';
-import Link from 'next/link';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
-import LeadForm from '@/components/forms/LeadForm';
+import PageHero from '@/components/ui/PageHero';
+import Container from '@/components/ui/Container';
+import QuoteForm from '@/components/forms/QuoteForm';
+import Badge from '@/components/ui/Badge';
 import JsonLd from '@/components/seo/JsonLd';
 import { prisma } from '@/lib/db';
-import { CheckCircle2, ArrowRight } from 'lucide-react';
+import { CheckCircle2, ShieldCheck, Layers, Cpu, Wrench } from 'lucide-react';
 
 export async function generateMetadata({ params }: { params: { slug: string } }) {
   const service = await prisma.service.findUnique({
@@ -29,75 +31,97 @@ export default async function SingleServicePage({ params }: { params: { slug: st
   }
 
   return (
-    <div className="min-h-screen bg-steel-50 font-sans text-steel-900 selection:bg-brand-orange selection:text-white">
+    <div className="min-h-screen bg-industrial-black text-gray-100 font-sans selection:bg-industrial-red selection:text-white">
       <JsonLd type="Service" data={service} />
       <Header />
 
-      {/* Hero */}
-      <section className="bg-steel-950 text-white py-16 border-b-2 border-brand-orange">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-4">
-          <div className="text-xs font-mono font-bold text-brand-orange uppercase tracking-widest">
-            AL NAWRAS FABRICATION SOLUTION
-          </div>
-          <h1 className="text-3xl sm:text-5xl font-black font-mono uppercase tracking-tight">
-            {service.title}
-          </h1>
-          <p className="text-sm sm:text-base text-steel-300 max-w-3xl leading-relaxed">
-            {service.description}
-          </p>
-        </div>
-      </section>
+      <PageHero
+        title={service.title}
+        eyebrow="VERIFIED FABRICATION SOLUTION"
+        description={service.description}
+        badgeText="SERVICE SPEC"
+        bgImage="/images/hero-bg.jpg"
+        showVideo={true}
+        primaryCtaText="REQUEST A QUOTE"
+        primaryCtaHref="/request-a-quote"
+        secondaryCtaText="EXPLORE ALL SERVICES"
+        secondaryCtaHref="/services"
+        stats={[
+          { value: '100% NDT', label: 'Testing Compliance' },
+          { value: 'SA 2.5', label: 'Grit Blasting Bay' },
+          { value: '15,000 m²', label: 'Sharjah Facility' },
+        ]}
+        breadcrumbs={[
+          { label: 'Services', href: '/services' },
+          { label: service.title },
+        ]}
+      />
 
-      {/* Content */}
-      <section className="py-16 bg-white border-b border-steel-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12">
-          <div className="lg:col-span-7 space-y-8">
-            <div className="space-y-4">
-              <h2 className="text-2xl font-bold font-mono text-steel-950 uppercase">OVERVIEW & CAPABILITIES</h2>
-              <p className="text-xs sm:text-sm text-steel-700 leading-relaxed">
-                Executed within our 15,000 sqm plant in Hamriyah Free Zone, Sharjah, UAE. Built in compliance with ISO 9001 quality management procedures and backed by experienced fabricators, certified welders, and NDT inspection routines.
-              </p>
-            </div>
-
-            {service.process && (
+      <section className="py-20 sm:py-28 bg-industrial-black border-b border-industrial-border">
+        <Container size="lg">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+            <div className="lg:col-span-7 space-y-10">
               <div className="space-y-4">
-                <h3 className="text-xl font-bold font-mono text-steel-950 uppercase">FABRICATION WORKFLOW & PROCESS</h3>
-                <div className="bg-steel-50 border border-steel-200 rounded p-6">
-                  <div className="text-xs text-steel-800 font-mono font-bold leading-relaxed">
+                <Badge variant="mono">[TECHNICAL OVERVIEW]</Badge>
+                <h2 className="text-2xl sm:text-3xl font-bold font-mono text-white uppercase">
+                  PLANT CAPABILITIES & QUALITY CONTROLS
+                </h2>
+                <p className="text-sm sm:text-base text-industrial-muted leading-relaxed font-sans">
+                  Executed within our 15,000 sqm plant in Hamriyah Free Zone, Sharjah, UAE. Built in strict compliance with ISO 9001 quality management procedures and backed by experienced fabricators, certified welders, and full NDT inspection routines.
+                </p>
+              </div>
+
+              {service.process && (
+                <div className="space-y-4">
+                  <div className="border-l-2 border-industrial-red pl-4">
+                    <h3 className="text-xl font-bold font-mono text-white uppercase">ENGINEERING WORKFLOW</h3>
+                    <p className="text-xs text-industrial-muted">Step-by-step production flow from shop drawing release to final dispatch.</p>
+                  </div>
+                  <div className="bg-industrial-dark border border-industrial-border rounded-lg p-6 font-mono text-xs text-gray-200 leading-relaxed">
                     {service.process}
                   </div>
                 </div>
-              </div>
-            )}
+              )}
 
-            {service.materials && (
-              <div className="space-y-3">
-                <h3 className="text-xl font-bold font-mono text-steel-950 uppercase">MATERIALS & SPECIFICATIONS</h3>
-                <div className="p-4 bg-steel-50 border border-steel-200 rounded text-xs text-steel-800 font-medium">
-                  {service.materials}
+              {service.materials && (
+                <div className="space-y-4">
+                  <div className="border-l-2 border-industrial-red pl-4">
+                    <h3 className="text-xl font-bold font-mono text-white uppercase">MATERIALS & TECHNICAL SPECS</h3>
+                  </div>
+                  <div className="p-5 bg-industrial-dark border border-industrial-border rounded-lg text-xs font-mono text-industrial-red-bright font-bold">
+                    <span className="text-industrial-muted uppercase">HANDLED MATERIALS: </span>
+                    {service.materials}
+                  </div>
                 </div>
-              </div>
-            )}
+              )}
 
-            <div className="p-6 bg-steel-950 text-white rounded border-l-4 border-brand-orange space-y-2">
-              <h4 className="text-sm font-bold font-mono text-white uppercase">ISO 9001 / ISO 14001 / ISO 45001 COMPLIANCE</h4>
-              <p className="text-xs text-steel-300">
-                All fabrication work adheres strictly to QMS procedures established since 2021, guaranteeing reliable structural performance and safety compliance.
-              </p>
+              <div className="p-6 bg-industrial-dark border border-industrial-border rounded-lg border-l-4 border-industrial-red space-y-2">
+                <h4 className="text-sm font-bold font-mono text-white uppercase flex items-center gap-2">
+                  <ShieldCheck className="w-5 h-5 text-industrial-red-bright" />
+                  <span>ISO 9001 / ISO 14001 / ISO 45001 COMPLIANCE</span>
+                </h4>
+                <p className="text-xs text-industrial-muted leading-relaxed font-sans">
+                  All fabrication work adheres strictly to QMS procedures established since 2021, guaranteeing reliable structural performance and safety compliance.
+                </p>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5">
+              <div className="sticky top-28">
+                <QuoteForm
+                  sourcePage={`service_${service.slug}`}
+                  defaultService={service.title}
+                  title={`INQUIRE ABOUT ${service.title.toUpperCase()}`}
+                  subtitle="Submit your engineering specifications directly to our Sharjah technical department."
+                />
+              </div>
             </div>
           </div>
-
-          <div className="lg:col-span-5">
-            <LeadForm
-              sourcePage={`service_${service.slug}`}
-              defaultService={service.title}
-              title={`Inquire About ${service.title}`}
-            />
-          </div>
-        </div>
+        </Container>
       </section>
 
       <Footer />
     </div>
   );
 }
+

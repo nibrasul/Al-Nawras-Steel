@@ -1,10 +1,12 @@
 import React from 'react';
-import Link from 'next/link';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
-import LeadForm from '@/components/forms/LeadForm';
+import PageHero from '@/components/ui/PageHero';
+import Container from '@/components/ui/Container';
+import SectionHeader from '@/components/ui/SectionHeader';
+import CapabilityCard from '@/components/ui/CapabilityCard';
+import QuoteForm from '@/components/forms/QuoteForm';
 import { prisma } from '@/lib/db';
-import { ArrowRight, CheckCircle2 } from 'lucide-react';
 
 export const metadata = {
   title: 'Steel Fabrication Services | Al Nawras Steel ME Sharjah',
@@ -15,63 +17,66 @@ export default async function ServicesPage() {
   const services = await prisma.service.findMany();
 
   return (
-    <div className="min-h-screen bg-steel-50 font-sans text-steel-900 selection:bg-brand-orange selection:text-white">
+    <div className="min-h-screen bg-industrial-black text-gray-100 font-sans selection:bg-industrial-red selection:text-white">
       <Header />
 
-      {/* Hero */}
-      <section className="bg-steel-950 text-white py-16 border-b-2 border-brand-orange">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-4">
-          <div className="text-xs font-mono font-bold text-brand-orange uppercase tracking-widest">
-            ENGINEERING & FABRICATION CAPABILITIES
+      <PageHero
+        title="VERIFIED FABRICATION SERVICES"
+        eyebrow="ENGINEERING & FABRICATION CAPABILITIES"
+        description="12 comprehensive steel fabrication solutions executed inside our 15,000 sqm plant in Sharjah, UAE, backed by ISO 9001, ISO 14001, and ISO 45001 management systems."
+        badgeText="12 VERIFIED SOLUTIONS"
+        bgImage="/images/hero-bg.jpg"
+        showVideo={true}
+        primaryCtaText="REQUEST A QUOTE"
+        primaryCtaHref="/request-a-quote"
+        stats={[
+          { value: '12 SERVICES', label: 'Verified Capabilities' },
+          { value: '15,000 m²', label: 'Sharjah Plant Area' },
+          { value: '3 ISO', label: 'QMS Certifications' },
+        ]}
+        breadcrumbs={[{ label: 'Services' }]}
+      />
+
+      <section className="py-20 sm:py-28 bg-industrial-black border-b border-industrial-border">
+        <Container size="lg">
+          <SectionHeader
+            index="SERVICES"
+            eyebrow="FULL SCOPE FABRICATION"
+            title="OUR CORE FABRICATION & ENGINEERING"
+            titleAccent="SOLUTIONS"
+            description="From initial shop drawings detailing to CNC plasma cutting, high-pressure piping, surface preparation, and onsite structural erection."
+          />
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            {services.map((srv, i) => (
+              <CapabilityCard
+                key={srv.id}
+                slug={srv.slug}
+                title={srv.title}
+                description={srv.description}
+                process={srv.process}
+                materials={srv.materials}
+                index={i < 9 ? `0${i + 1}` : `${i + 1}`}
+                variant={i < 3 ? 'featured' : 'compact'}
+              />
+            ))}
           </div>
-          <h1 className="text-3xl sm:text-5xl font-black font-mono uppercase tracking-tight">
-            VERIFIED FABRICATION SERVICES
-          </h1>
-          <p className="text-sm sm:text-base text-steel-300 max-w-3xl leading-relaxed">
-            12 comprehensive steel fabrication solutions executed inside our 15,000 sqm plant in Sharjah, UAE, backed by ISO 9001, ISO 14001, and ISO 45001 management systems.
-          </p>
-        </div>
-      </section>
-
-      {/* Grid */}
-      <section className="py-16 bg-white border-b border-steel-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {services.map((srv) => (
-            <div key={srv.id} className="bg-steel-50 border border-steel-200 rounded p-6 flex flex-col justify-between hover:border-brand-orange shadow-sm transition">
-              <div className="space-y-3">
-                <div className="text-xs font-mono font-bold text-brand-orange uppercase">
-                  SOLUTIONS / {srv.slug.substring(0, 4).toUpperCase()}
-                </div>
-                <h2 className="text-xl font-bold font-mono text-steel-950">{srv.title}</h2>
-                <p className="text-xs text-steel-600 leading-relaxed">{srv.description}</p>
-                {srv.materials && (
-                  <div className="pt-2 text-[11px] text-steel-500 font-semibold">
-                    <span className="text-steel-900 font-bold">Materials:</span> {srv.materials}
-                  </div>
-                )}
-              </div>
-
-              <div className="pt-6">
-                <Link
-                  href={`/services/${srv.slug}`}
-                  className="w-full bg-steel-900 hover:bg-brand-orange text-white text-xs font-bold uppercase py-3 px-4 rounded text-center block transition"
-                >
-                  VIEW SERVICE DETAILS
-                </Link>
-              </div>
-            </div>
-          ))}
-        </div>
+        </Container>
       </section>
 
       {/* Lead Form CTA */}
-      <section className="py-16 bg-steel-100">
-        <div className="max-w-4xl mx-auto px-4 sm:px-8">
-          <LeadForm sourcePage="services_overview" title="Discuss Your Service Requirements" />
-        </div>
+      <section className="py-20 bg-industrial-dark border-b border-industrial-border">
+        <Container size="md">
+          <QuoteForm
+            sourcePage="services_overview"
+            title="REQUEST A SERVICE QUOTATION"
+            subtitle="Submit your engineering specifications or project scope to our Sharjah team."
+          />
+        </Container>
       </section>
 
       <Footer />
     </div>
   );
 }
+
