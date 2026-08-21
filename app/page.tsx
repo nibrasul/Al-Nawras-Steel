@@ -52,18 +52,12 @@ export default async function HomePage() {
       {/* 01 — HERO SECTION (High-Res Industrial Welder Photo Hero + High Contrast Dark Vignette Overlay) */}
       <section className="relative min-h-[85vh] flex items-center bg-[#07090D] text-white overflow-hidden border-b border-gray-800">
         <ParallaxBox offset={25} className="absolute inset-0 z-0">
-          <img
-            src="/images/hero-bg.jpg"
-            alt="Al Nawras Steel Industrial Fabrication Facility & UAE Skyline"
-            className="absolute inset-0 w-full h-full object-cover filter brightness-[0.72] contrast-[1.1] scale-105"
-          />
           <video
             autoPlay
             loop
             muted
             playsInline
-            poster="/images/hero-bg.jpg"
-            className="absolute inset-0 w-full h-full object-cover filter brightness-[0.75] opacity-60 scale-105"
+            className="absolute inset-0 w-full h-full object-cover filter brightness-[0.8] saturate-[1.1] scale-105"
           >
             <source src="/videos/steel.mp4" type="video/mp4" />
           </video>

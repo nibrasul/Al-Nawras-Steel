@@ -52,21 +52,15 @@ export default function PageHero({
 
   return (
     <section className="relative min-h-[65vh] flex items-center bg-[#07090D] text-white overflow-hidden border-b border-gray-800 font-sans">
-      {/* Background Image & Video Overlay */}
+      {/* Pure Background Video */}
       <ParallaxBox offset={25} className="absolute inset-0 z-0">
-        <img
-          src={bgImage}
-          alt={title}
-          className="absolute inset-0 w-full h-full object-cover filter brightness-[0.7] contrast-[1.1] scale-105"
-        />
         {showVideo && (
           <video
             autoPlay
             loop
             muted
             playsInline
-            poster={bgImage}
-            className="absolute inset-0 w-full h-full object-cover filter brightness-[0.75] opacity-60 scale-105"
+            className="absolute inset-0 w-full h-full object-cover filter brightness-[0.8] saturate-[1.1] scale-105"
           >
             <source src={videoUrl} type="video/mp4" />
           </video>
