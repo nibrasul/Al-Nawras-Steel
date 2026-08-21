@@ -124,37 +124,37 @@ export default async function HomePage() {
         </div>
 
         {/* Hero Content */}
-        <Container size="lg" className="relative z-20 py-24 lg:py-32">
-          <div className="max-w-3xl space-y-6 lg:pl-10">
+        <Container size="lg" className="relative z-20 py-12 sm:py-24 lg:py-32">
+          <div className="max-w-3xl space-y-4 sm:space-y-6 lg:pl-10">
             <FadeIn direction="up" delay={0.1}>
-              <div className="inline-flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <Badge variant="mono">[EST. 1986]</Badge>
-                <span className="text-xs font-mono font-bold text-industrial-red-bright uppercase tracking-widest">
+                <span className="text-[11px] sm:text-xs font-mono font-bold text-industrial-red-bright uppercase tracking-widest">
                   30+ YEARS OF ENGINEERING EXCELLENCE IN UAE
                 </span>
               </div>
             </FadeIn>
 
             <FadeIn direction="up" delay={0.2}>
-              <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black uppercase tracking-tight font-mono leading-[1.05] text-white">
+              <h1 className="text-3xl sm:text-6xl lg:text-7xl font-black uppercase tracking-tight font-mono leading-tight sm:leading-[1.05] text-white">
                 ENGINEERED FOR <span className="text-industrial-red drop-shadow-[0_0_20px_rgba(230,46,46,0.6)]">STRENGTH.</span> <br />
                 BUILT FOR INDUSTRY.
               </h1>
             </FadeIn>
 
             <FadeIn direction="up" delay={0.3}>
-              <p className="text-base sm:text-lg text-gray-300 leading-relaxed font-sans max-w-2xl">
+              <p className="text-xs sm:text-base lg:text-lg text-gray-300 leading-relaxed font-sans max-w-2xl">
                 Advanced steel fabrication and engineering solutions for Oil & Gas, Marine, Industrial, and Infrastructure projects operating out of our 15,000 m² Sharjah facility in Hamriyah Free Zone.
               </p>
             </FadeIn>
 
             {/* Action Buttons */}
             <FadeIn direction="up" delay={0.4}>
-              <div className="pt-6 flex flex-wrap items-center gap-4">
-                <Button href="/request-a-quote" variant="primary" size="lg" showArrow>
+              <div className="pt-2 sm:pt-6 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 w-full sm:w-auto">
+                <Button href="/request-a-quote" variant="primary" size="lg" showArrow className="w-full sm:w-auto text-center justify-center">
                   REQUEST A QUOTE
                 </Button>
-                <Button href="/services" variant="secondary" size="lg">
+                <Button href="/services" variant="secondary" size="lg" className="w-full sm:w-auto text-center justify-center">
                   EXPLORE CAPABILITIES
                 </Button>
               </div>

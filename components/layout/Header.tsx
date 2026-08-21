@@ -31,9 +31,9 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-40 bg-industrial-black/95 backdrop-blur-md border-b border-industrial-border">
-      {/* Top Utility Bar */}
-      <div className="bg-industrial-dark text-industrial-muted text-[11px] py-2 px-4 sm:px-8 border-b border-industrial-border font-mono">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+      {/* Top Utility Bar (Desktop / Tablet) */}
+      <div className="hidden sm:block bg-industrial-dark text-industrial-muted text-[11px] py-2 px-4 sm:px-8 border-b border-industrial-border/60 font-mono">
+        <div className="max-w-7xl mx-auto flex flex-row justify-between items-center gap-4">
           <div className="flex items-center gap-4">
             <span className="flex items-center gap-1.5 text-gray-300">
               <Award className="w-3.5 h-3.5 text-industrial-red-bright shrink-0" />
@@ -45,7 +45,7 @@ export default function Header() {
             </span>
           </div>
 
-          <div className="flex items-center gap-6">
+          <div className="flex items-center gap-4 sm:gap-6 text-[11px]">
             <a
               href="tel:+97165277885"
               className="flex items-center gap-1.5 text-gray-300 hover:text-white transition"
@@ -55,7 +55,7 @@ export default function Header() {
             </a>
             <a
               href="mailto:admin@alnawrassteel.com"
-              className="flex items-center gap-1.5 text-gray-300 hover:text-white transition"
+              className="hidden lg:flex items-center gap-1.5 text-gray-300 hover:text-white transition"
             >
               <Mail className="w-3.5 h-3.5 text-industrial-red-bright" />
               <span>admin@alnawrassteel.com</span>
@@ -65,17 +65,17 @@ export default function Header() {
       </div>
 
       {/* Main Navigation Bar */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
         {/* Brand Logo */}
-        <Link href="/" className="flex items-center gap-3 group shrink-0">
-          <div className="w-10 h-10 bg-industrial-dark border-2 border-industrial-red rounded flex items-center justify-center font-black text-white text-lg tracking-tighter shadow-industrial group-hover:bg-industrial-red transition-colors font-mono">
+        <Link href="/" className="flex items-center gap-2.5 sm:gap-3 group shrink-0">
+          <div className="w-9 h-9 sm:w-10 sm:h-10 bg-industrial-dark border-2 border-industrial-red rounded flex items-center justify-center font-black text-white text-base sm:text-lg tracking-tighter shadow-industrial group-hover:bg-industrial-red transition-colors font-mono">
             AN
           </div>
           <div className="flex flex-col">
-            <span className="text-base sm:text-lg font-extrabold tracking-tight text-white uppercase leading-none font-mono">
+            <span className="text-sm sm:text-base lg:text-lg font-extrabold tracking-tight text-white uppercase leading-none font-mono">
               AL NAWRAS STEEL
             </span>
-            <span className="text-[9px] sm:text-[10px] font-bold tracking-wider text-industrial-red-bright uppercase leading-tight mt-0.5 font-mono">
+            <span className="text-[8px] sm:text-[9px] font-bold tracking-wider text-industrial-red-bright uppercase leading-tight mt-0.5 font-mono">
               MIDDLE EAST FZC • SHARJAH, UAE
             </span>
           </div>

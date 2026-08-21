@@ -115,14 +115,14 @@ export default function PageHero({
           )}
 
           {/* Action CTAs */}
-          <FadeIn direction="up" delay={0.4} className="pt-4 flex flex-wrap items-center gap-4">
+          <FadeIn direction="up" delay={0.4} className="pt-2 sm:pt-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 w-full sm:w-auto">
             {primaryCtaHref && (
-              <Button href={primaryCtaHref} variant="primary" size="md" showArrow>
+              <Button href={primaryCtaHref} variant="primary" size="md" showArrow className="w-full sm:w-auto text-center justify-center">
                 {primaryCtaText}
               </Button>
             )}
             {secondaryCtaHref && secondaryCtaText && (
-              <Button href={secondaryCtaHref} variant="secondary" size="md">
+              <Button href={secondaryCtaHref} variant="secondary" size="md" className="w-full sm:w-auto text-center justify-center">
                 {secondaryCtaText}
               </Button>
             )}
