@@ -205,7 +205,7 @@ export default async function HomePage() {
           </div>
 
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 font-mono">
-            <Link href="/services/engineering-design" className="bg-[#12151E] border border-gray-800 hover:border-[#DC2626] p-6 rounded-xl text-center space-y-3 group transition-all">
+            <Link href="/services/preparation-of-fabrication-drawings" className="bg-[#12151E] border border-gray-800 hover:border-[#DC2626] p-6 rounded-xl text-center space-y-3 group transition-all">
               <div className="w-12 h-12 rounded-lg bg-red-950/60 border border-red-800 text-[#EF4444] flex items-center justify-center mx-auto group-hover:bg-[#DC2626] group-hover:text-white transition">
                 <Wrench className="w-6 h-6" />
               </div>
@@ -240,7 +240,7 @@ export default async function HomePage() {
               <div className="text-xs font-bold text-white group-hover:text-[#EF4444] uppercase tracking-tight">PIPING FABRICATION</div>
             </Link>
 
-            <Link href="/services/steel-structure-fabrication-erection" className="bg-[#12151E] border border-gray-800 hover:border-[#DC2626] p-6 rounded-xl text-center space-y-3 group transition-all">
+            <Link href="/services/installation-and-repair" className="bg-[#12151E] border border-gray-800 hover:border-[#DC2626] p-6 rounded-xl text-center space-y-3 group transition-all">
               <div className="w-12 h-12 rounded-lg bg-red-950/60 border border-red-800 text-[#EF4444] flex items-center justify-center mx-auto group-hover:bg-[#DC2626] group-hover:text-white transition">
                 <Truck className="w-6 h-6" />
               </div>
