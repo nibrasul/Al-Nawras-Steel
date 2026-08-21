@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { Menu, X, ChevronDown, Phone, Mail, Award, ArrowRight } from 'lucide-react';
+import { Menu, X, ChevronDown, ChevronRight, Phone, Mail, Award, ArrowRight } from 'lucide-react';
 import Drawer from '../ui/Drawer';
 import Button from '../ui/Button';
 
@@ -10,6 +10,17 @@ export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [industriesOpen, setIndustriesOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
+
+  const navigationItems = [
+    { href: '/', label: 'HOME' },
+    { href: '/about', label: 'ABOUT US' },
+    { href: '/industries', label: 'INDUSTRIES WE SERVE' },
+    { href: '/services', label: 'CORE SERVICES & CAPABILITIES' },
+    { href: '/case-studies', label: 'PROJECT CASE STUDIES' },
+    { href: '/products', label: 'B2B PRODUCT CATALOGUE' },
+    { href: '/insights', label: 'NEWSLETTERS & INSIGHTS' },
+    { href: '/contact', label: 'CONTACT SHARJAH PLANT' },
+  ];
 
   const industriesList = [
     { slug: 'oil-gas', label: 'Oil & Gas Infrastructure' },
@@ -194,81 +205,39 @@ export default function Header() {
       {/* Slide-out Mobile Navigation Drawer */}
       <Drawer isOpen={mobileMenuOpen} onClose={() => setMobileMenuOpen(false)}>
         <div className="space-y-6 font-mono">
-          <div className="space-y-3">
-            <Link
-              href="/"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block text-sm font-bold text-white hover:text-industrial-red-bright py-2 border-b border-industrial-border"
-            >
-              HOME
-            </Link>
-            <Link
-              href="/about"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block text-sm font-bold text-white hover:text-industrial-red-bright py-2 border-b border-industrial-border"
-            >
-              ABOUT US
-            </Link>
-            <Link
-              href="/industries"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block text-sm font-bold text-white hover:text-industrial-red-bright py-2 border-b border-industrial-border"
-            >
-              INDUSTRIES WE SERVE
-            </Link>
-            <Link
-              href="/services"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block text-sm font-bold text-white hover:text-industrial-red-bright py-2 border-b border-industrial-border"
-            >
-              CORE CAPABILITIES & SERVICES
-            </Link>
-            <Link
-              href="/case-studies"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block text-sm font-bold text-white hover:text-industrial-red-bright py-2 border-b border-industrial-border"
-            >
-              CASE STUDIES & PROJECTS
-            </Link>
-            <Link
-              href="/products"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block text-sm font-bold text-white hover:text-industrial-red-bright py-2 border-b border-industrial-border"
-            >
-              B2B PRODUCTS & EQUIPMENT
-            </Link>
-            <Link
-              href="/insights"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block text-sm font-bold text-white hover:text-industrial-red-bright py-2 border-b border-industrial-border"
-            >
-              NEWSLETTER & INSIGHTS
-            </Link>
-            <Link
-              href="/contact"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block text-sm font-bold text-white hover:text-industrial-red-bright py-2 border-b border-industrial-border"
-            >
-              CONTACT SHARJAH PLANT
-            </Link>
+          <div className="space-y-2">
+            {navigationItems.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className="group flex items-center justify-between p-3.5 bg-industrial-dark hover:bg-industrial-surface border border-industrial-border/70 hover:border-industrial-red rounded-lg transition-all text-white"
+              >
+                <span className="text-xs sm:text-sm font-bold tracking-wide uppercase group-hover:text-industrial-red-bright transition-colors">
+                  {item.label}
+                </span>
+                <ChevronRight className="w-4 h-4 text-industrial-muted group-hover:text-industrial-red-bright group-hover:translate-x-1 transition-all" />
+              </Link>
+            ))}
           </div>
 
-          <div className="pt-4 space-y-4">
+          <div className="pt-2 space-y-4 border-t border-industrial-border">
             <Button
               href="/request-a-quote"
               variant="primary"
               size="lg"
               showArrow
-              className="w-full"
+              className="w-full text-center justify-center py-3.5 text-sm"
               onClick={() => setMobileMenuOpen(false)}
             >
               REQUEST A QUOTE
             </Button>
 
-            <div className="p-4 bg-industrial-surface rounded border border-industrial-border space-y-2 text-xs text-industrial-muted">
-              <div className="font-bold text-white">Hamriyah Free Zone Facility</div>
-              <div>Plot 1L-28,29, Sharjah, UAE</div>
-              <div>Phone: +971 6 527 7885</div>
+            <div className="p-4 bg-industrial-dark rounded-lg border border-industrial-border/60 space-y-2 text-xs font-mono text-industrial-muted">
+              <div className="font-bold text-white uppercase text-xs text-industrial-red-bright">SHARJAH PLANT FACILITY</div>
+              <div>Hamriyah Free Zone, Plot 1L-28,29</div>
+              <div>Tel: <a href="tel:+97165277885" className="text-white hover:underline">+971 6 527 7885</a></div>
+              <div>Email: <a href="mailto:admin@alnawrassteel.com" className="text-white hover:underline">admin@alnawrassteel.com</a></div>
             </div>
           </div>
         </div>
