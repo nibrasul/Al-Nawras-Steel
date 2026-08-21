@@ -52,6 +52,16 @@ export default async function SingleIndustryPage({ params }: { params: { slug: s
     },
   ];
 
+  const videoMap: Record<string, string> = {
+    'oil-gas': '/videos/oil-gas.mp4',
+    'marine': '/videos/marine.mp4',
+    'civil-engineering': '/videos/engiering.mp4',
+    'industrial': '/videos/steel.mp4',
+    'construction': '/videos/steel.mp4',
+    'energy': '/videos/oil-gas.mp4',
+  };
+  const heroVideo = videoMap[params.slug] || '/videos/steel.mp4';
+
   return (
     <div className="min-h-screen bg-industrial-black text-gray-100 font-sans selection:bg-industrial-red selection:text-white">
       <JsonLd type="FAQPage" data={faqs} />
@@ -64,6 +74,7 @@ export default async function SingleIndustryPage({ params }: { params: { slug: s
         badgeText="SECTOR SPECIFIC"
         bgImage="/images/hero-bg.jpg"
         showVideo={true}
+        videoUrl={heroVideo}
         primaryCtaText="REQUEST A QUOTE"
         primaryCtaHref="/request-a-quote"
         secondaryCtaText="EXPLORE ALL SECTORS"

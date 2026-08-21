@@ -15,6 +15,7 @@ interface PageHeroProps {
   badgeText?: string;
   bgImage?: string;
   showVideo?: boolean;
+  videoUrl?: string;
   primaryCtaText?: string;
   primaryCtaHref?: string;
   secondaryCtaText?: string;
@@ -30,6 +31,7 @@ export default function PageHero({
   badgeText,
   bgImage = '/images/hero-bg.jpg',
   showVideo = true,
+  videoUrl = '/videos/steel.mp4',
   primaryCtaText = 'REQUEST A QUOTE',
   primaryCtaHref = '/request-a-quote',
   secondaryCtaText,
@@ -52,12 +54,9 @@ export default function PageHero({
             muted
             playsInline
             poster={bgImage}
-            className="absolute inset-0 w-full h-full object-cover filter brightness-[0.7] opacity-25 mix-blend-screen scale-105"
+            className="absolute inset-0 w-full h-full object-cover filter brightness-[0.7] opacity-35 mix-blend-screen scale-105"
           >
-            <source
-              src="https://assets.mixkit.co/videos/preview/mixkit-welder-working-with-sparks-42861-large.mp4"
-              type="video/mp4"
-            />
+            <source src={videoUrl} type="video/mp4" />
           </video>
         )}
       </ParallaxBox>

@@ -81,10 +81,7 @@ export default async function HomePage() {
             poster="/images/hero-bg.jpg"
             className="absolute inset-0 w-full h-full object-cover filter brightness-[0.7] opacity-25 mix-blend-screen scale-105"
           >
-            <source
-              src="https://assets.mixkit.co/videos/preview/mixkit-welder-working-with-sparks-42861-large.mp4"
-              type="video/mp4"
-            />
+            <source src="/videos/steel.mp4" type="video/mp4" />
           </video>
         </ParallaxBox>
 

@@ -42,6 +42,7 @@ export default async function SingleServicePage({ params }: { params: { slug: st
         badgeText="SERVICE SPEC"
         bgImage="/images/hero-bg.jpg"
         showVideo={true}
+        videoUrl="/videos/engiering.mp4"
         primaryCtaText="REQUEST A QUOTE"
         primaryCtaHref="/request-a-quote"
         secondaryCtaText="EXPLORE ALL SERVICES"
