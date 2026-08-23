@@ -8,7 +8,7 @@ const htmlContent = `<!DOCTYPE html>
   <meta charset="UTF-8">
   <title>Al Nawras Steel ME — Technical & Commercial Project Proposal</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700;800&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
 
     @page {
       size: A4 portrait;
@@ -27,15 +27,15 @@ const htmlContent = `<!DOCTYPE html>
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: #07090D;
       color: #1E293B;
-      font-size: 10.5pt;
-      line-height: 1.5;
+      font-size: 10pt;
+      line-height: 1.55;
     }
 
     /* Page Container */
     .page {
       width: 210mm;
       height: 297mm;
-      padding: 20mm 20mm 20mm 20mm;
+      padding: 22mm 20mm 20mm 20mm;
       position: relative;
       background: #FFFFFF;
       page-break-after: always;
@@ -43,19 +43,19 @@ const htmlContent = `<!DOCTYPE html>
       overflow: hidden;
     }
 
-    /* Dark Page Theme for Cover & End Page */
+    /* Dark Page Theme for Cover & Closing */
     .page-dark {
       background: #07090D !important;
       color: #FFFFFF !important;
     }
 
-    /* Header & Footer for Content Pages */
+    /* Running Header & Footer */
     .page-header {
       position: absolute;
       top: 10mm;
       left: 20mm;
       right: 20mm;
-      height: 10mm;
+      height: 9mm;
       border-bottom: 1.5px solid #E2E8F0;
       display: flex;
       justify-content: space-between;
@@ -65,11 +65,12 @@ const htmlContent = `<!DOCTYPE html>
       font-weight: 700;
       color: #64748B;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.6px;
     }
 
     .page-header .brand {
       color: #DC2626;
+      font-weight: 800;
     }
 
     .page-footer {
@@ -77,7 +78,7 @@ const htmlContent = `<!DOCTYPE html>
       bottom: 10mm;
       left: 20mm;
       right: 20mm;
-      height: 10mm;
+      height: 9mm;
       border-top: 1px solid #E2E8F0;
       display: flex;
       justify-content: space-between;
@@ -92,14 +93,14 @@ const htmlContent = `<!DOCTYPE html>
       color: #475569;
     }
 
-    /* Typography Components */
+    /* Section Titles */
     .section-title {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 16pt;
-      font-weight: 800;
+      font-family: 'Space Grotesk', 'JetBrains Mono', monospace;
+      font-size: 15pt;
+      font-weight: 700;
       color: #0F172A;
       text-transform: uppercase;
-      letter-spacing: -0.5px;
+      letter-spacing: -0.3px;
       margin-top: 0;
       margin-bottom: 4mm;
       padding-bottom: 2mm;
@@ -109,14 +110,32 @@ const htmlContent = `<!DOCTYPE html>
       justify-content: space-between;
     }
 
+    .section-num {
+      color: #DC2626;
+      font-weight: 800;
+    }
+
     .subsection-title {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11pt;
+      font-family: 'Space Grotesk', 'JetBrains Mono', monospace;
+      font-size: 10.5pt;
       font-weight: 700;
       color: #0F172A;
-      margin-top: 4mm;
-      margin-bottom: 2mm;
+      margin-top: 4.5mm;
+      margin-bottom: 2.5mm;
       text-transform: uppercase;
+      letter-spacing: 0.3px;
+      display: flex;
+      align-items: center;
+      gap: 2mm;
+    }
+
+    .subsection-title::before {
+      content: '';
+      display: inline-block;
+      width: 3px;
+      height: 12px;
+      background: #DC2626;
+      border-radius: 1px;
     }
 
     p {
@@ -126,18 +145,21 @@ const htmlContent = `<!DOCTYPE html>
       font-size: 9.5pt;
     }
 
-    /* Callout & Highlight Boxes */
+    /* Callout & Feature Boxes */
     .box-info {
       background: #F8FAFC;
+      border: 1px solid #E2E8F0;
       border-left: 4px solid #0EA5E9;
       border-radius: 4px;
       padding: 3.5mm 4mm;
       margin-bottom: 4mm;
       font-size: 9pt;
+      color: #0369A1;
     }
 
     .box-warning {
       background: #FEF2F2;
+      border: 1px solid #FEE2E2;
       border-left: 4px solid #DC2626;
       border-radius: 4px;
       padding: 3.5mm 4mm;
@@ -150,12 +172,23 @@ const htmlContent = `<!DOCTYPE html>
       background: #0F172A;
       border: 1px solid #1E293B;
       border-radius: 6px;
-      padding: 4mm;
+      padding: 4.5mm;
       color: #F8FAFC;
       margin-bottom: 4mm;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
     }
 
-    /* Grid & Cards */
+    .box-recommended {
+      background: linear-gradient(135deg, #FFF1F2 0%, #FEF2F2 100%);
+      border: 1.5px solid #F43F5E;
+      border-left: 5px solid #DC2626;
+      border-radius: 6px;
+      padding: 5mm;
+      margin-bottom: 5mm;
+      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.08);
+    }
+
+    /* Layout Grids */
     .grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -171,14 +204,15 @@ const htmlContent = `<!DOCTYPE html>
     }
 
     .card {
-      background: #F8FAFC;
+      background: #FFFFFF;
       border: 1px solid #E2E8F0;
       border-radius: 6px;
-      padding: 3.5mm 4mm;
+      padding: 4mm;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.02);
     }
 
     .card-title {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'Space Grotesk', 'JetBrains Mono', monospace;
       font-size: 9.5pt;
       font-weight: 700;
       color: #0F172A;
@@ -192,7 +226,7 @@ const htmlContent = `<!DOCTYPE html>
       margin: 0;
     }
 
-    /* Custom Tables */
+    /* Tables */
     table {
       width: 100%;
       border-collapse: collapse;
@@ -206,9 +240,9 @@ const htmlContent = `<!DOCTYPE html>
       font-family: 'JetBrains Mono', monospace;
       font-weight: 700;
       text-align: left;
-      padding: 2.5mm 3mm;
+      padding: 3mm;
       text-transform: uppercase;
-      font-size: 8pt;
+      font-size: 7.5pt;
       letter-spacing: 0.5px;
       border: 1px solid #0F172A;
     }
@@ -233,16 +267,18 @@ const htmlContent = `<!DOCTYPE html>
     .badge {
       display: inline-block;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 7.5pt;
+      font-size: 7pt;
       font-weight: 700;
-      padding: 1px 6px;
+      padding: 1.5px 6px;
       border-radius: 3px;
       text-transform: uppercase;
+      letter-spacing: 0.3px;
     }
 
     .badge-red {
       background: #FEE2E2;
       color: #DC2626;
+      border: 1px solid #FCA5A5;
     }
 
     .badge-dark {
@@ -253,17 +289,18 @@ const htmlContent = `<!DOCTYPE html>
     /* Code Blocks */
     pre {
       background: #0F172A;
-      color: #E2E8F0;
+      color: #38BDF8;
       font-family: 'JetBrains Mono', monospace;
       font-size: 8pt;
-      padding: 3mm;
-      border-radius: 4px;
+      padding: 3.5mm;
+      border-radius: 5px;
+      border: 1px solid #1E293B;
       overflow: hidden;
       margin-top: 0;
-      margin-bottom: 3mm;
+      margin-bottom: 3.5mm;
+      line-height: 1.45;
     }
 
-    /* Bullet List */
     ul {
       margin-top: 0;
       margin-bottom: 3mm;
@@ -283,43 +320,43 @@ const htmlContent = `<!DOCTYPE html>
   <div class="page page-dark" style="display: flex; flex-direction: column; justify-content: space-between; padding: 25mm 20mm 20mm 20mm;">
     <div>
       <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #1E293B; padding-bottom: 5mm;">
-        <div style="font-family: 'JetBrains Mono', monospace; font-size: 14pt; font-weight: 900;">
-          <span style="background: #DC2626; color: #FFFFFF; padding: 2px 8px; border-radius: 3px; margin-right: 6px;">AN</span>
+        <div style="font-family: 'Space Grotesk', 'JetBrains Mono', monospace; font-size: 15pt; font-weight: 800; letter-spacing: -0.5px;">
+          <span style="background: #DC2626; color: #FFFFFF; padding: 3px 8px; border-radius: 3px; margin-right: 6px;">AN</span>
           AL NAWRAS STEEL <span style="color: #DC2626;">ME</span>
         </div>
-        <div style="font-family: 'JetBrains Mono', monospace; font-size: 8pt; color: #94A3B8; text-transform: uppercase;">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 8pt; color: #94A3B8; text-transform: uppercase; letter-spacing: 1px;">
           SHARJAH — DUBAI — UAE
         </div>
       </div>
 
-      <div style="margin-top: 28mm;">
-        <div style="font-family: 'JetBrains Mono', monospace; font-size: 10pt; font-weight: 700; color: #DC2626; text-transform: uppercase; margin-bottom: 4mm;">
+      <div style="margin-top: 26mm;">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 9.5pt; font-weight: 700; color: #DC2626; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 4mm;">
           // TECHNICAL & COMMERCIAL PROJECT PROPOSAL
         </div>
-        <div style="font-family: 'JetBrains Mono', monospace; font-size: 26pt; font-weight: 900; line-height: 1.15; color: #FFFFFF; text-transform: uppercase; margin-bottom: 6mm;">
+        <div style="font-family: 'Space Grotesk', 'JetBrains Mono', monospace; font-size: 26pt; font-weight: 900; line-height: 1.15; color: #FFFFFF; text-transform: uppercase; margin-bottom: 6mm;">
           EXISTING WEBSITE REVAMP,<br/>
           <span style="color: #DC2626;">ENTERPRISE CMS</span> & CUSTOM<br/>
-          <span style="color: #E2E8F0;">CRM API INTEGRATION</span>
+          <span style="color: #94A3B8;">CRM API INTEGRATION</span>
         </div>
-        <div style="font-size: 11pt; color: #94A3B8; line-height: 1.6;">
+        <div style="font-size: 10.5pt; color: #94A3B8; max-width: 600px; line-height: 1.6;">
           A comprehensive corporate proposal for Al Nawras Steel Middle East FZC, delivering a high-converting web presence, structured case studies system, technical SEO/AEO, and real-time Enterprise CRM synchronization.
         </div>
       </div>
     </div>
 
     <div>
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; background: #0F172A; border: 1px solid #1E293B; border-left: 4px solid #DC2626; border-radius: 6px; padding: 6mm; margin-bottom: 12mm;">
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; background: #0F172A; border: 1px solid #1E293B; border-left: 5px solid #DC2626; border-radius: 6px; padding: 6mm; margin-bottom: 10mm; box-shadow: 0 10px 25px rgba(0,0,0,0.5);">
         <div>
-          <div style="font-family: 'JetBrains Mono', monospace; font-size: 7.5pt; color: #64748B; text-transform: uppercase; margin-bottom: 1mm;">CLIENT ORGANISATION</div>
-          <div style="font-weight: 700; font-size: 10pt; color: #FFFFFF;">Al Nawras Steel Middle East FZC</div>
-          <div style="font-size: 8.5pt; color: #94A3B8;">Hamriyah Free Zone, Sharjah, UAE</div>
-          <div style="font-size: 8.5pt; color: #DC2626; font-family: 'JetBrains Mono', monospace; margin-top: 1mm;">www.alnawrassteel.me</div>
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 7.5pt; color: #64748B; text-transform: uppercase; margin-bottom: 1.5mm;">CLIENT ORGANISATION</div>
+          <div style="font-weight: 700; font-size: 10.5pt; color: #FFFFFF;">Al Nawras Steel Middle East FZC</div>
+          <div style="font-size: 8.5pt; color: #94A3B8; margin-top: 0.5mm;">Hamriyah Free Zone, Sharjah, UAE</div>
+          <div style="font-size: 8.5pt; color: #DC2626; font-family: 'JetBrains Mono', monospace; margin-top: 1.5mm; font-weight: 700;">www.alnawrassteel.me</div>
         </div>
         <div>
-          <div style="font-family: 'JetBrains Mono', monospace; font-size: 7.5pt; color: #64748B; text-transform: uppercase; margin-bottom: 1mm;">DOCUMENT CONTROL</div>
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 7.5pt; color: #64748B; text-transform: uppercase; margin-bottom: 1.5mm;">DOCUMENT CONTROL</div>
           <div style="font-family: 'JetBrains Mono', monospace; font-size: 9.5pt; font-weight: 700; color: #FFFFFF;">REF: AN-PROPOSAL-2026-V1</div>
-          <div style="font-size: 8.5pt; color: #94A3B8;">Date: August 2026</div>
-          <div style="font-size: 8.5pt; color: #22C55E; font-weight: 600;">Validity: 15 Days</div>
+          <div style="font-size: 8.5pt; color: #94A3B8; margin-top: 0.5mm;">Date: August 2026</div>
+          <div style="font-size: 8.5pt; color: #22C55E; font-weight: 700; margin-top: 1.5mm;">Quotation Validity: 15 Days</div>
         </div>
       </div>
 
@@ -339,16 +376,16 @@ const htmlContent = `<!DOCTYPE html>
 
     <div class="section-title">
       <span>01. EXECUTIVE SUMMARY</span>
-      <span style="font-size: 9pt; color: #64748B;">REF: AN-PROPOSAL-2026-V1</span>
+      <span style="font-size: 8.5pt; color: #64748B;">REF: AN-PROPOSAL-2026-V1</span>
     </div>
 
     <p><strong>Al Nawras Steel Middle East FZC</strong> ("Al Nawras Steel ME") is an established industrial engineering and steel fabrication leader operating from a <strong>15,000 m² heavy manufacturing facility</strong> in Hamriyah Free Zone, Sharjah, UAE. Operating continuously since 1986, the company holds ISO 9001, ISO 14001, and ISO 45001 certifications, delivering high-spec structural, marine, and oilfield fabrication across the GCC and international markets.</p>
 
     <div class="box-dark">
-      <div style="font-family: 'JetBrains Mono', monospace; font-size: 10pt; font-weight: 700; color: #DC2626; margin-bottom: 1.5mm; text-transform: uppercase;">
+      <div style="font-family: 'Space Grotesk', 'JetBrains Mono', monospace; font-size: 10pt; font-weight: 700; color: #DC2626; margin-bottom: 1.5mm; text-transform: uppercase;">
         PROPOSAL OBJECTIVE
       </div>
-      <div style="font-size: 9pt; color: #E2E8F0; line-height: 1.5;">
+      <div style="font-size: 9pt; color: #E2E8F0; line-height: 1.55;">
         To deliver a complete technical, aesthetic, and architectural revamp of the existing Al Nawras Steel ME website. This proposal establishes a modern digital presence, deploys an enterprise case-study CMS, executes advanced SEO/AEO, and establishes real-time lead ingestion into the company's custom Enterprise CRM via REST API.
       </div>
     </div>
@@ -375,7 +412,7 @@ const htmlContent = `<!DOCTYPE html>
 
     <div class="subsection-title">CORE REVAMP DELIVERABLES SUMMARY</div>
     <ul>
-      <li><strong>Website UI/UX Revamp</strong>: Premium industrial corporate aesthetic with dark charcoal (#07090D), crisp white containers, and Al Nawras red accents.</li>
+      <li><strong>Website UI/UX Revamp</strong>: Premium industrial corporate aesthetic with dark charcoal (<code>#07090D</code>), crisp white containers, and Al Nawras red accents.</li>
       <li><strong>Sector Landing Pages</strong>: Industry-specific hubs for Steel Structures, Marine Engineering, Oil & Gas, and Heavy Industrial Machinery.</li>
       <li><strong>Case Study System</strong>: Re-architecting static project listings into a structured case study content database with CMS editor.</li>
       <li><strong>Enterprise CRM API Sync</strong>: Direct server-side API integration connecting every lead form, newsletter signup, and quote request into the client's custom CRM.</li>
@@ -397,7 +434,7 @@ const htmlContent = `<!DOCTYPE html>
 
     <div class="section-title">
       <span>02. CLIENT INFORMATION & PROFILE</span>
-      <span style="font-size: 9pt; color: #64748B;">BACKGROUND & ALIGNMENT</span>
+      <span style="font-size: 8.5pt; color: #64748B;">BACKGROUND & ALIGNMENT</span>
     </div>
 
     <p>This proposal is prepared specifically for the management and technical team of Al Nawras Steel Middle East FZC. The primary reference for all work is the company's active website at <code>https://www.alnawrassteel.me/</code>.</p>
@@ -435,19 +472,19 @@ const htmlContent = `<!DOCTYPE html>
     <p>The revamped platform will explicitly highlight four core industrial pillars:</p>
 
     <div class="grid-2">
-      <div class="card" style="border-left: 3px solid #DC2626;">
+      <div class="card" style="border-left: 3.5px solid #DC2626;">
         <div class="card-title">1. Steel Structures</div>
         <div class="card-desc">Industrial warehouses, high-rise structural steelwork, pipe racks, commercial steel framing, and heavy roof trusses.</div>
       </div>
-      <div class="card" style="border-left: 3px solid #DC2626;">
+      <div class="card" style="border-left: 3.5px solid #DC2626;">
         <div class="card-title">2. Marine Engineering</div>
         <div class="card-desc">Shipyard structural repair, barge fabrication, deck equipment, gangways, and offshore vessel structural modifications.</div>
       </div>
-      <div class="card" style="border-left: 3px solid #DC2626;">
+      <div class="card" style="border-left: 3.5px solid #DC2626;">
         <div class="card-title">3. Oil & Gas</div>
         <div class="card-desc">Substructure masts (PSL-1 spec), mud tank systems, high-pressure spools, skid packages, and offshore platform components.</div>
       </div>
-      <div class="card" style="border-left: 3px solid #DC2626;">
+      <div class="card" style="border-left: 3.5px solid #DC2626;">
         <div class="card-title">4. Heavy Machine Manufacturing</div>
         <div class="card-desc">Custom machine frames, industrial processing skids, heavy equipment housings, and specialized pressure vessels.</div>
       </div>
@@ -472,13 +509,13 @@ const htmlContent = `<!DOCTYPE html>
 
     <div class="section-title">
       <span>03. MANDATORY CLIENT CLARIFICATIONS</span>
-      <span style="font-size: 9pt; color: #64748B;">SCOPE BOUNDARIES</span>
+      <span style="font-size: 8.5pt; color: #64748B;">SCOPE BOUNDARIES</span>
     </div>
 
     <p>The technical architecture and commercial terms of this proposal strictly incorporate four mandatory client clarifications:</p>
 
-    <div class="box-dark" style="margin-bottom: 4mm;">
-      <div style="font-family: 'JetBrains Mono', monospace; font-size: 10pt; font-weight: 700; color: #DC2626; margin-bottom: 1mm;">
+    <div class="box-dark" style="margin-bottom: 3.5mm;">
+      <div style="font-family: 'Space Grotesk', 'JetBrains Mono', monospace; font-size: 9.5pt; font-weight: 700; color: #DC2626; margin-bottom: 1mm;">
         CLARIFICATION 1: CUSTOM ENTERPRISE CRM WITH API ACCESS
       </div>
       <p style="color: #E2E8F0; margin: 0; font-size: 8.5pt;">
@@ -487,8 +524,8 @@ const htmlContent = `<!DOCTYPE html>
       </p>
     </div>
 
-    <div class="box-dark" style="margin-bottom: 4mm;">
-      <div style="font-family: 'JetBrains Mono', monospace; font-size: 10pt; font-weight: 700; color: #DC2626; margin-bottom: 1mm;">
+    <div class="box-dark" style="margin-bottom: 3.5mm;">
+      <div style="font-family: 'Space Grotesk', 'JetBrains Mono', monospace; font-size: 9.5pt; font-weight: 700; color: #DC2626; margin-bottom: 1mm;">
         CLARIFICATION 2: "STORE" = CASE STUDY & PROJECT MANAGEMENT
       </div>
       <p style="color: #E2E8F0; margin: 0; font-size: 8.5pt;">
@@ -497,8 +534,8 @@ const htmlContent = `<!DOCTYPE html>
       </p>
     </div>
 
-    <div class="box-dark" style="margin-bottom: 4mm;">
-      <div style="font-family: 'JetBrains Mono', monospace; font-size: 10pt; font-weight: 700; color: #DC2626; margin-bottom: 1mm;">
+    <div class="box-dark" style="margin-bottom: 3.5mm;">
+      <div style="font-family: 'Space Grotesk', 'JetBrains Mono', monospace; font-size: 9.5pt; font-weight: 700; color: #DC2626; margin-bottom: 1mm;">
         CLARIFICATION 3: EXISTING WEBSITE REVAMP (NOT GROUND-UP BUILD)
       </div>
       <p style="color: #E2E8F0; margin: 0; font-size: 8.5pt;">
@@ -508,7 +545,7 @@ const htmlContent = `<!DOCTYPE html>
     </div>
 
     <div class="box-dark">
-      <div style="font-family: 'JetBrains Mono', monospace; font-size: 10pt; font-weight: 700; color: #DC2626; margin-bottom: 1mm;">
+      <div style="font-family: 'Space Grotesk', 'JetBrains Mono', monospace; font-size: 9.5pt; font-weight: 700; color: #DC2626; margin-bottom: 1mm;">
         CLARIFICATION 4: FOUR CORE TARGET INDUSTRY LANDING PAGES
       </div>
       <p style="color: #E2E8F0; margin: 0; font-size: 8.5pt;">
@@ -532,7 +569,7 @@ const htmlContent = `<!DOCTYPE html>
 
     <div class="section-title">
       <span>04. COMPLETE WEBSITE UI/UX REVAMP</span>
-      <span style="font-size: 9pt; color: #64748B;">DESIGN SYSTEM</span>
+      <span style="font-size: 8.5pt; color: #64748B;">DESIGN SYSTEM</span>
     </div>
 
     <p>The redesign establishes a <strong>Premium Industrial Corporate</strong> aesthetic tailored for B2B procurement directors, shipyard managers, and EPC project directors across Dubai, Sharjah, and global markets.</p>
@@ -554,7 +591,7 @@ const htmlContent = `<!DOCTYPE html>
         </tr>
         <tr>
           <td><strong>Typography Pair</strong></td>
-          <td>Header: <code>JetBrains Mono</code> / <code>Inter</code> (Black/Bold)<br/>Body: <code>Inter</code> (Regular/Medium)</td>
+          <td>Header: <code>Space Grotesk</code> / <code>JetBrains Mono</code><br/>Body: <code>Inter</code> (Regular/Medium)</td>
           <td>Technical precision typography paired with clear, human-readable body prose.</td>
         </tr>
         <tr>
@@ -602,7 +639,7 @@ const htmlContent = `<!DOCTYPE html>
 
     <div class="section-title">
       <span>05. RE-ARCHITECTED HOMEPAGE</span>
-      <span style="font-size: 9pt; color: #64748B;">STRUCTURE & SECTIONS</span>
+      <span style="font-size: 8.5pt; color: #64748B;">STRUCTURE & SECTIONS</span>
     </div>
 
     <p>The homepage is structured as a high-converting corporate narrative consisting of 8 distinct visual and functional sections:</p>
@@ -662,7 +699,7 @@ const htmlContent = `<!DOCTYPE html>
 
     <div class="section-title">
       <span>06. INDUSTRY LANDING PAGES (PART 1)</span>
-      <span style="font-size: 9pt; color: #64748B;">STEEL & MARINE</span>
+      <span style="font-size: 8.5pt; color: #64748B;">STEEL & MARINE</span>
     </div>
 
     <p>Custom-built sector landing pages designed to address the specific engineering requirements of target procurement leads:</p>
@@ -708,7 +745,7 @@ const htmlContent = `<!DOCTYPE html>
 
     <div class="section-title">
       <span>06. INDUSTRY LANDING PAGES (PART 2)</span>
-      <span style="font-size: 9pt; color: #64748B;">OIL & GAS / HEAVY MACHINERY</span>
+      <span style="font-size: 8.5pt; color: #64748B;">OIL & GAS / HEAVY MACHINERY</span>
     </div>
 
     <div class="subsection-title">3. OIL & GAS LANDING PAGE (/industries/oil-gas)</div>
@@ -748,7 +785,7 @@ const htmlContent = `<!DOCTYPE html>
 
     <div class="section-title">
       <span>07. SERVICES & CAPABILITIES ARCHITECTURE</span>
-      <span style="font-size: 9pt; color: #64748B;">12 CORE SERVICES</span>
+      <span style="font-size: 8.5pt; color: #64748B;">12 CORE SERVICES</span>
     </div>
 
     <p>The existing service catalog is re-architected into 12 structured service routes with full technical process details:</p>
@@ -830,7 +867,7 @@ const htmlContent = `<!DOCTYPE html>
 
     <div class="section-title">
       <span>08. CASE STUDY CONTENT SYSTEM</span>
-      <span style="font-size: 9pt; color: #64748B;">STRUCTURED ASSET CMS</span>
+      <span style="font-size: 8.5pt; color: #64748B;">STRUCTURED ASSET CMS</span>
     </div>
 
     <p>In accordance with client clarification, the "store" requirement is implemented as a <strong>structured Project & Case Study Content System</strong>:</p>
@@ -897,7 +934,7 @@ const htmlContent = `<!DOCTYPE html>
 
     <div class="section-title">
       <span>09. FUTURE CASE STUDIES CMS</span>
-      <span style="font-size: 9pt; color: #64748B;">ADMIN CONTROL</span>
+      <span style="font-size: 8.5pt; color: #64748B;">ADMIN CONTROL</span>
     </div>
 
     <p>Authorized Al Nawras Steel ME staff can add, update, and manage future case studies without developer intervention using the /admin/projects portal:</p>
@@ -953,7 +990,7 @@ model CaseStudy {
 
     <div class="section-title">
       <span>10. NEWSLETTER & INSIGHTS PLATFORM</span>
-      <span style="font-size: 9pt; color: #64748B;">CORPORATE FEED</span>
+      <span style="font-size: 8.5pt; color: #64748B;">CORPORATE FEED</span>
     </div>
 
     <p>A dedicated corporate knowledge hub showcasing official quarterly newsletters and technical engineering articles:</p>
@@ -975,7 +1012,7 @@ model CaseStudy {
         <span class="badge badge-red">Q1 2024 NEWSLETTER</span>
         <span style="font-size: 8pt; color: #94A3B8;">PDF DOCUMENT (2.4 MB)</span>
       </div>
-      <div style="font-family: 'JetBrains Mono', monospace; font-size: 11pt; font-weight: 700; color: #FFFFFF; margin-bottom: 1.5mm;">
+      <div style="font-family: 'Space Grotesk', 'JetBrains Mono', monospace; font-size: 11pt; font-weight: 700; color: #FFFFFF; margin-bottom: 1.5mm;">
         AL NAWRAS STEEL INDUSTRIAL QUARTERLY REPORT
       </div>
       <div style="font-size: 8.5pt; color: #94A3B8; margin-bottom: 3mm;">
@@ -1002,7 +1039,7 @@ model CaseStudy {
 
     <div class="section-title">
       <span>11. LINKEDIN STAFF CONTENT INTEGRATION</span>
-      <span style="font-size: 9pt; color: #64748B;">SOCIAL PROOF</span>
+      <span style="font-size: 8.5pt; color: #64748B;">SOCIAL PROOF</span>
     </div>
 
     <p>Display short excerpts and direct links to LinkedIn posts published by executive leadership and senior technical staff:</p>
@@ -1052,7 +1089,7 @@ model CaseStudy {
 
     <div class="section-title">
       <span>12 & 13. TECHNICAL SEO & AEO ARCHITECTURE</span>
-      <span style="font-size: 9pt; color: #64748B;">SEARCH DISCOVERABILITY</span>
+      <span style="font-size: 8.5pt; color: #64748B;">SEARCH DISCOVERABILITY</span>
     </div>
 
     <p>Comprehensive search engine and answer engine optimization designed for Google, Bing, ChatGPT, Gemini, and Perplexity:</p>
@@ -1125,7 +1162,7 @@ model CaseStudy {
 
     <div class="section-title">
       <span>14-16. GA4, GSC & LINKEDIN INSIGHT TAG</span>
-      <span style="font-size: 9pt; color: #64748B;">CONVERSION TRACKING</span>
+      <span style="font-size: 8.5pt; color: #64748B;">CONVERSION TRACKING</span>
     </div>
 
     <p>Integration of official analytics and B2B tracking tools to measure visitor traffic, form conversions, and campaign ROI:</p>
@@ -1169,7 +1206,7 @@ model CaseStudy {
 
     <div class="section-title">
       <span>17. ENTERPRISE CRM API INTEGRATION</span>
-      <span style="font-size: 9pt; color: #64748B;">CORE PIPELINE</span>
+      <span style="font-size: 8.5pt; color: #64748B;">CORE PIPELINE</span>
     </div>
 
     <p>A decoupled, zero-lead-loss lead ingestion pipeline connecting website forms directly to the client's custom Enterprise CRM API:</p>
@@ -1218,7 +1255,7 @@ model CaseStudy {
 
     <div class="section-title">
       <span>18 & 19. CRM QUEUE & ERROR HANDLING</span>
-      <span style="font-size: 9pt; color: #64748B;">RETRY & AUDIT LOGS</span>
+      <span style="font-size: 8.5pt; color: #64748B;">RETRY & AUDIT LOGS</span>
     </div>
 
     <div class="subsection-title">1. AUTOMATED RETRY WORKER (processLeadQueue)</div>
@@ -1259,7 +1296,7 @@ model CRMSyncLog {
 
     <div class="section-title">
       <span>20. REQUEST A QUOTE CONVERSION ENGINE</span>
-      <span style="font-size: 9pt; color: #64748B;">LEAD CAPTURE</span>
+      <span style="font-size: 8.5pt; color: #64748B;">LEAD CAPTURE</span>
     </div>
 
     <p>A multi-step quotation request engine available via global header button, pre-footer banners, and dedicated route (/request-a-quote):</p>
@@ -1332,7 +1369,7 @@ model CRMSyncLog {
 
     <div class="section-title">
       <span>21. CMS & ADMIN CONTROL PLATFORM</span>
-      <span style="font-size: 9pt; color: #64748B;">PORTAL MODULARITY</span>
+      <span style="font-size: 8.5pt; color: #64748B;">PORTAL MODULARITY</span>
     </div>
 
     <p>A secure administrative control center (/admin) for authorized Al Nawras Steel ME team members:</p>
@@ -1381,7 +1418,7 @@ model CRMSyncLog {
 
     <div class="section-title">
       <span>22-24. PERFORMANCE & ACCESSIBILITY</span>
-      <span style="font-size: 9pt; color: #64748B;">CORE METRICS</span>
+      <span style="font-size: 8.5pt; color: #64748B;">CORE METRICS</span>
     </div>
 
     <div class="subsection-title">1. PERFORMANCE OPTIMIZATION GOALS</div>
@@ -1418,7 +1455,7 @@ model CRMSyncLog {
 
     <div class="section-title">
       <span>25 & 26. QA & DEPLOYMENT PROTOCOL</span>
-      <span style="font-size: 9pt; color: #64748B;">LAUNCH GATEWAYS</span>
+      <span style="font-size: 8.5pt; color: #64748B;">LAUNCH GATEWAYS</span>
     </div>
 
     <div class="subsection-title">QUALITY ASSURANCE TESTING MATRIX</div>
@@ -1470,7 +1507,7 @@ model CRMSyncLog {
 
     <div class="section-title">
       <span>27. 7-WEEK PROJECT TIMELINE</span>
-      <span style="font-size: 9pt; color: #64748B;">DELIVERY SCHEDULE</span>
+      <span style="font-size: 8.5pt; color: #64748B;">DELIVERY SCHEDULE</span>
     </div>
 
     <table>
@@ -1535,7 +1572,7 @@ model CRMSyncLog {
 
     <div class="section-title">
       <span>28 & 29. COMMERCIAL PRICING OPTIONS</span>
-      <span style="font-size: 9pt; color: #64748B;">PROPOSAL OPTIONS</span>
+      <span style="font-size: 8.5pt; color: #64748B;">PROPOSAL OPTIONS</span>
     </div>
 
     <p>Two commercial package options tailored to Al Nawras Steel ME's internal workflows:</p>
@@ -1543,7 +1580,7 @@ model CRMSyncLog {
     <div class="grid-2">
       <div class="card" style="border-top: 4px solid #64748B;">
         <div class="card-title">OPTION A: CLIENT PROVIDES CONTENT</div>
-        <div style="font-family: 'JetBrains Mono', monospace; font-size: 16pt; font-weight: 900; color: #0F172A; margin: 2mm 0;">
+        <div style="font-family: 'Space Grotesk', 'JetBrains Mono', monospace; font-size: 16pt; font-weight: 900; color: #0F172A; margin: 2mm 0;">
           ₹1,00,000 INR
         </div>
         <div class="card-desc" style="margin-bottom: 3mm;">
@@ -1557,18 +1594,18 @@ model CRMSyncLog {
         </ul>
       </div>
 
-      <div class="card" style="border-top: 4px solid #DC2626; background: #FEF2F2;">
+      <div class="box-recommended">
         <div style="display: flex; justify-content: space-between; align-items: center;">
           <div class="card-title" style="color: #DC2626;">OPTION B: RECOMMENDED PACKAGE</div>
           <span class="badge badge-red">RECOMMENDED</span>
         </div>
-        <div style="font-family: 'JetBrains Mono', monospace; font-size: 16pt; font-weight: 900; color: #DC2626; margin: 2mm 0;">
+        <div style="font-family: 'Space Grotesk', 'JetBrains Mono', monospace; font-size: 17pt; font-weight: 900; color: #DC2626; margin: 2mm 0;">
           ₹1,25,000 INR
         </div>
-        <div class="card-desc" style="margin-bottom: 3mm; color: #7F1D1D;">
+        <div class="card-desc" style="margin-bottom: 3mm; color: #7F1D1D; font-size: 9pt; font-weight: 500;">
           Includes Option A <strong>PLUS</strong> complete review of existing website content, content structuring, sector copywriting assistance, case study organization, and migration support.
         </div>
-        <ul style="margin: 0; padding-left: 4mm; font-size: 8pt; color: #7F1D1D;">
+        <ul style="margin: 0; padding-left: 4mm; font-size: 8.5pt; color: #7F1D1D;">
           <li><strong>All technical & UI/UX scope included</strong></li>
           <li><strong>Content structuring & sector copywriting</strong></li>
           <li><strong>Case study asset organization</strong></li>
@@ -1592,7 +1629,7 @@ model CRMSyncLog {
 
     <div class="section-title">
       <span>30. DETAILED COST BREAKDOWN (OPTION B)</span>
-      <span style="font-size: 9pt; color: #64748B;">ITEMIZED INVENTORY</span>
+      <span style="font-size: 8.5pt; color: #64748B;">ITEMIZED INVENTORY</span>
     </div>
 
     <p>Itemized commercial investment breakdown for the **Recommended Package B (₹1,25,000 INR)**:</p>
@@ -1657,8 +1694,8 @@ model CRMSyncLog {
           <td style="text-align: right; font-family: 'JetBrains Mono', monospace; font-weight: 700;">₹12,000</td>
         </tr>
         <tr style="background: #0F172A; color: #FFFFFF; font-size: 10pt;">
-          <td colspan="2" style="font-family: 'JetBrains Mono', monospace; font-weight: 800; text-align: right; border-color: #0F172A;">TOTAL COMMERCIAL INVESTMENT</td>
-          <td style="text-align: right; font-family: 'JetBrains Mono', monospace; font-weight: 900; color: #DC2626; border-color: #0F172A;">₹1,25,000</td>
+          <td colspan="2" style="font-family: 'Space Grotesk', 'JetBrains Mono', monospace; font-weight: 800; text-align: right; border-color: #0F172A;">TOTAL COMMERCIAL INVESTMENT</td>
+          <td style="text-align: right; font-family: 'JetBrains Mono', monospace; font-weight: 900; color: #DC2626; border-color: #0F172A; font-size: 11pt;">₹1,25,000</td>
         </tr>
       </tbody>
     </table>
@@ -1678,7 +1715,7 @@ model CRMSyncLog {
 
     <div class="section-title">
       <span>31 & 32. PAYMENT SCHEDULE & TERMS</span>
-      <span style="font-size: 9pt; color: #64748B;">MILESTONES & RESPONSIBILITIES</span>
+      <span style="font-size: 8.5pt; color: #64748B;">MILESTONES & RESPONSIBILITIES</span>
     </div>
 
     <div class="subsection-title">PAYMENT DISBURSEMENT SCHEDULE</div>
@@ -1696,25 +1733,25 @@ model CRMSyncLog {
           <td><strong>Milestone 1</strong></td>
           <td>Project Commencement & Contract Signing</td>
           <td><strong>40%</strong></td>
-          <td style="text-align: right; font-family: 'JetBrains Mono', monospace;">₹50,000</td>
+          <td style="text-align: right; font-family: 'JetBrains Mono', monospace; font-weight: 700;">₹50,000</td>
         </tr>
         <tr>
           <td><strong>Milestone 2</strong></td>
           <td>UI/UX Design System Approval & Core Frontend Build</td>
           <td><strong>30%</strong></td>
-          <td style="text-align: right; font-family: 'JetBrains Mono', monospace;">₹37,500</td>
+          <td style="text-align: right; font-family: 'JetBrains Mono', monospace; font-weight: 700;">₹37,500</td>
         </tr>
         <tr>
           <td><strong>Milestone 3</strong></td>
           <td>Feature Completion (CMS, Sector Pages, CRM API Integration) & UAT</td>
           <td><strong>20%</strong></td>
-          <td style="text-align: right; font-family: 'JetBrains Mono', monospace;">₹25,000</td>
+          <td style="text-align: right; font-family: 'JetBrains Mono', monospace; font-weight: 700;">₹25,000</td>
         </tr>
         <tr>
           <td><strong>Milestone 4</strong></td>
           <td>Final QA, Production Deployment & Client Sign-Off</td>
           <td><strong>10%</strong></td>
-          <td style="text-align: right; font-family: 'JetBrains Mono', monospace;">₹12,500</td>
+          <td style="text-align: right; font-family: 'JetBrains Mono', monospace; font-weight: 700;">₹12,500</td>
         </tr>
       </tbody>
     </table>
@@ -1742,7 +1779,7 @@ model CRMSyncLog {
 
     <div class="section-title">
       <span>33-36. EXCLUSIONS & GOVERNANCE</span>
-      <span style="font-size: 9pt; color: #64748B;">TERMS & WARRANTY</span>
+      <span style="font-size: 8.5pt; color: #64748B;">TERMS & WARRANTY</span>
     </div>
 
     <div class="subsection-title">1. EXPLICIT SCOPE EXCLUSIONS</div>
@@ -1775,7 +1812,7 @@ model CRMSyncLog {
     <div>
       <div class="section-title" style="color: #FFFFFF; border-color: #DC2626;">
         <span>27. ACCEPTANCE & AUTHORIZATION</span>
-        <span style="font-size: 9pt; color: #94A3B8;">SIGN-OFF GATEWAY</span>
+        <span style="font-size: 8.5pt; color: #94A3B8;">SIGN-OFF GATEWAY</span>
       </div>
 
       <p style="color: #94A3B8; margin-bottom: 6mm;">
@@ -1811,7 +1848,7 @@ model CRMSyncLog {
 
     <div>
       <div style="text-align: center; background: #0F172A; border: 1px solid #1E293B; border-top: 3px solid #DC2626; border-radius: 6px; padding: 6mm; margin-bottom: 6mm;">
-        <div style="font-family: 'JetBrains Mono', monospace; font-size: 14pt; font-weight: 900; color: #FFFFFF; text-transform: uppercase; margin-bottom: 2mm;">
+        <div style="font-family: 'Space Grotesk', 'JetBrains Mono', monospace; font-size: 14pt; font-weight: 900; color: #FFFFFF; text-transform: uppercase; margin-bottom: 2mm;">
           THANK YOU FOR YOUR PARTNERSHIP
         </div>
         <div style="font-size: 9pt; color: #94A3B8;">
