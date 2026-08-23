@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Al Nawras Steel ME — Editable Project Proposal & Quotation</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@400;600;700;800;900&display=swap');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #1E293B;
+      background-color: #0F172A;
+      line-height: 1.6;
+      padding: 20px;
+    }
+
+    /* Fixed Edit Bar */
+    .edit-toolbar {
+      position: sticky;
+      top: 10px;
+      z-index: 9999;
+      background-color: #1E293B;
+      color: #FFFFFF;
+      padding: 12px 20px;
+      border-radius: 8px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+      border: 1px solid #334155;
+    }
+
+    .toolbar-title {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 11pt;
+      color: #DC2626;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-edit {
+      background-color: #DC2626;
+      color: #FFFFFF;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 9pt;
+      cursor: pointer;
+      font-family: 'JetBrains Mono', monospace;
+      text-transform: uppercase;
+      transition: background 0.2s;
+    }
+
+    .btn-edit:hover {
+      background-color: #B91C1C;
+    }
+
+    .btn-secondary {
+      background-color: #334155;
+      color: #F8FAFC;
+    }
+
+    .btn-secondary:hover {
+      background-color: #475569;
+    }
+
+    /* Document Sheet Container */
+    .document-sheet {
+      background-color: #FFFFFF;
+      max-width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto;
+      padding: 25mm 20mm;
+      box-shadow: 0 0 30px rgba(0,0,0,0.4);
+      border-radius: 4px;
+      color: #1E293B;
+      outline: none;
+    }
+
+    /* Typography & Content Styles */
+    h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 20pt;
+      font-weight: 800;
+      color: #0F172A;
+      margin-top: 25px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      border-left: 4px solid #DC2626;
+      padding-left: 10px;
+    }
+
+    h2 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 13pt;
+      font-weight: 700;
+      color: #1E293B;
+      margin-top: 18px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    h3 {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10pt;
+      font-weight: 700;
+      color: #DC2626;
+      margin-top: 12px;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+
+    p {
+      margin-bottom: 12px;
+      color: #334155;
+      font-size: 10pt;
+    }
+
+    ul, ol {
+      margin-left: 20px;
+      margin-bottom: 15px;
+      color: #334155;
+      font-size: 10pt;
+    }
+
+    li { margin-bottom: 4px; }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0;
+      font-size: 9pt;
+    }
+
+    th {
+      background-color: #0F172A;
+      color: #FFFFFF;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 8pt;
+      padding: 10px;
+      text-align: left;
+      border: 1px solid #0F172A;
+    }
+
+    td {
+      padding: 9px 10px;
+      border: 1px solid #E2E8F0;
+      color: #334155;
+      vertical-align: top;
+    }
+
+    tr:nth-child(even) td { background-color: #F8FAFC; }
+
+    .total-row td {
+      background-color: #FEF2F2;
+      font-weight: 800;
+      color: #991B1B;
+      border-top: 2px solid #DC2626;
+    }
+
+    .callout-box {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-left: 4px solid #0F172A;
+      padding: 14px;
+      border-radius: 4px;
+      margin: 15px 0;
+    }
+
+    .callout-box.alert-important {
+      background-color: #FEF2F2;
+      border-color: #FCA5A5;
+      border-left-color: #DC2626;
+    }
+
+    .callout-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #0F172A;
+      margin-bottom: 4px;
+    }
+
+    .callout-box.alert-important .callout-title { color: #991B1B; }
+
+    .cover-block {
+      background-color: #07090D;
+      color: #FFFFFF;
+      padding: 35px;
+      border-radius: 8px;
+      margin-bottom: 30px;
+    }
+
+    .cover-badge {
+      display: inline-block;
+      background-color: #DC2626;
+      color: #FFFFFF;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 800;
+      font-size: 10pt;
+      padding: 4px 12px;
+      border-radius: 4px;
+      margin-bottom: 15px;
+    }
+
+    .cover-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 24pt;
+      font-weight: 900;
+      line-height: 1.15;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .cover-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11pt;
+      color: #EF4444;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    @media print {
+      body { background-color: #FFFFFF; padding: 0; }
+      .edit-toolbar { display: none; }
+      .document-sheet { box-shadow: none; padding: 0; max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Edit Toolbar -->
+  <div class="edit-toolbar">
+    <div class="toolbar-title">Al Nawras Steel ME — Interactive Editable Quotation</div>
+    <div class="toolbar-actions">
+      <button class="btn-edit btn-secondary" onclick="toggleEditMode()">Toggle Live Edit</button>
+      <button class="btn-edit" onclick="window.print()">Print / Export PDF</button>
+    </div>
+  </div>
+
+  <!-- Editable Document Sheet -->
+  <div class="document-sheet" id="editableDoc" contenteditable="true">
+    
+    <!-- COVER BLOCK -->
+    <div class="cover-block">
+      <div class="cover-badge">AL NAWRAS STEEL ME</div>
+      <div class="cover-title">Technical & Commercial Project Proposal</div>
+      <div class="cover-sub">Website Revamp, CMS, SEO/AEO & Enterprise CRM Integration</div>
+      <p style="color: #94A3B8; font-size: 9.5pt;">
+        Ref: AN-PROPOSAL-2026-V1 | Client: Al Nawras Steel Middle East FZC (Sharjah / Dubai, UAE) | Date: August 2026
+      </p>
+    </div>
+
+    <!-- SECTION 1 -->
+    <h1>1. Executive Summary & Corporate Rationale</h1>
+    <p>
+      <strong>Al Nawras Steel Middle East FZC ("Al Nawras Steel ME")</strong> is an established industrial leader operating from a 15,000 m² heavy steel fabrication plant in Hamriyah Free Zone, Sharjah, UAE. Operating since 1986, the company delivers certified fabrication and engineering solutions across key sectors, including Steel Structures, Marine Engineering, Oil & Gas, and Heavy Industrial Machine Manufacturing.
+    </p>
+    <p>
+      To align Al Nawras Steel ME's digital presence with its position in the Middle East and international markets, this project delivers a <strong>comprehensive revamp and enhancement of the existing website</strong>. Rather than abandoning established assets, this engagement reviews, preserves, and builds upon the existing platform—radically improving UI/UX design, mobile responsiveness, sector-specific landing pages, structured case study management, quarterly newsletter distribution, staff LinkedIn content integration, technical SEO/AEO architecture, and direct API synchronization with the company's custom Enterprise CRM.
+    </p>
+
+    <!-- SECTION 2 -->
+    <h1>2. Mandatory Client Clarifications</h1>
+    <div class="callout-box alert-important">
+      <div class="callout-title">1. ENTERPRISE CRM INTEGRATION</div>
+      The client operates a custom-made Enterprise CRM equipped with API access. The scope is strictly the technical integration of website lead capture forms with the client's existing custom Enterprise CRM via REST/JSON API endpoints provided by the client. Building a new CRM is explicitly excluded.
+    </div>
+
+    <div class="callout-box alert-important">
+      <div class="callout-title">2. "STORE" DEFINITION — CASE STUDY STORAGE</div>
+      The client clarified that "store" does NOT mean an e-commerce store. It means a structured content storage and management system for projects and future case studies. E-commerce functionality (shopping carts, checkout, payment gateways, product purchasing) is strictly excluded.
+    </div>
+
+    <div class="callout-box">
+      <div class="callout-title">3. MAJOR TARGET INDUSTRIES</div>
+      The client identified the major target industries as: Steel Structures, Marine Engineering, Oil & Gas, and Heavy Industrial Machine Manufacturing. Dedicated landing pages must be built for each of these four sectors.
+    </div>
+
+    <div class="callout-box">
+      <div class="callout-title">4. EXISTING WEBSITE REVAMP</div>
+      The project is an Existing Website Revamp & Enhancement. Established content, URLs, and corporate information will be preserved and upgraded rather than built ground-up independently.
+    </div>
+
+    <!-- SECTION 3 -->
+    <h1>3. Commercial Investment Options</h1>
+    <div class="callout-box">
+      <div class="callout-title">OPTION A — CLIENT PROVIDES CONTENT & ASSETS</div>
+      <div style="font-size: 14pt; font-weight: 800; color: #0F172A;">₹1,00,000 INR (One Lakh Indian Rupees)</div>
+      Al Nawras Steel ME provides all finalized copy, industry texts, service details, project descriptions, high-res photos, and corporate material. Developer executes UI/UX redesign, frontend development, CMS setup, CRM API integration, SEO/AEO, analytics, QA, and deployment.
+    </div>
+
+    <div class="callout-box alert-important">
+      <div class="callout-title">RECOMMENDED — OPTION B (CONTENT PREPARATION INCLUDED)</div>
+      <div style="font-size: 16pt; font-weight: 900; color: #DC2626;">₹1,25,000 INR (One Lakh Twenty-Five Thousand Indian Rupees)</div>
+      Includes everything in Option A PLUS comprehensive review of existing website content, content structuring and rewriting for sector landing pages, case study organization, newsletter formatting, content migration assistance, and professional presentation formatting.
+    </div>
+
+    <!-- SECTION 4 -->
+    <h1>4. Itemized Cost Breakdown (Option B)</h1>
+    <table>
+      <thead>
+        <tr>
+          <th>Item Deliverable</th>
+          <th>Scope Description</th>
+          <th>Investment (INR)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>01. UI/UX Redesign & Design System</strong></td><td>Industrial corporate visual redesign, typography system, color tokens, responsive navigation.</td><td>₹25,000</td></tr>
+        <tr><td><strong>02. Existing Website Frontend Revamp</strong></td><td>Next.js 14 App Router migration, homepage layout revamp, stats bar, about section.</td><td>₹28,000</td></tr>
+        <tr><td><strong>03. Industry & Service Pages</strong></td><td>4 sector landing pages + 12 service catalog pages.</td><td>₹12,000</td></tr>
+        <tr><td><strong>04. Case Study Management System</strong></td><td>Projects database, case study listing, detail page architecture, CMS editor.</td><td>₹10,000</td></tr>
+        <tr><td><strong>05. Newsletter, Insights & LinkedIn</strong></td><td>Quarterly newsletter archive, PDF download tracking, CMS LinkedIn highlights.</td><td>₹6,000</td></tr>
+        <tr><td><strong>06. Enterprise CRM API Integration</strong></td><td>Decoupled CRM API proxy, PostgreSQL lead queue (PENDING/SYNCED/FAILED), retry worker, audit log.</td><td>₹12,000</td></tr>
+        <tr><td><strong>07. Analytics & Tracking Setup</strong></td><td>Google Analytics 4 event tracking, Google Search Console verification, LinkedIn Insight Tag.</td><td>₹6,000</td></tr>
+        <tr><td><strong>08. Technical SEO & AEO Architecture</strong></td><td>Dynamic sitemap generator, robots.txt, canonical URLs, Schema.org JSON-LD data.</td><td>₹9,000</td></tr>
+        <tr><td><strong>09. Responsive & Performance</strong></td><td>Core Web Vitals optimization, image compression, WCAG accessibility standards.</td><td>₹5,000</td></tr>
+        <tr><td><strong>10. QA, Deployment & Support</strong></td><td>End-to-end quotation smoke testing, server setup, SSL, 30-day post-launch warranty.</td><td>₹12,000</td></tr>
+        <tr class="total-row">
+          <td colspan="2"><strong>TOTAL COMMERCIAL INVESTMENT (RECOMMENDED PACKAGE B)</strong></td>
+          <td><strong>₹1,25,000 INR</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- SECTION 5 -->
+    <h1>5. Payment Schedule & Terms</h1>
+    <table>
+      <thead>
+        <tr>
+          <th>Milestone</th>
+          <th>Deliverable Trigger</th>
+          <th>Percentage</th>
+          <th>Amount (INR)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Milestone 1</strong></td><td>Project Commencement & Contract Signing</td><td><strong>40%</strong></td><td><strong>₹50,000</strong></td></tr>
+        <tr><td><strong>Milestone 2</strong></td><td>UI/UX Design System Approval & Core Build</td><td><strong>30%</strong></td><td><strong>₹37,500</strong></td></tr>
+        <tr><td><strong>Milestone 3</strong></td><td>Feature Completion (CMS, Sector Pages, CRM) & UAT</td><td><strong>20%</strong></td><td><strong>₹25,000</strong></td></tr>
+        <tr><td><strong>Milestone 4</strong></td><td>Final QA, Deployment & Launch Sign-Off</td><td><strong>10%</strong></td><td><strong>₹12,500</strong></td></tr>
+      </tbody>
+    </table>
+
+    <!-- SECTION 6 -->
+    <h1>6. Scope Exclusions & Acceptance Sign-Off</h1>
+    <p>
+      Scope excludes domain purchase, third-party server hosting, custom CRM internal development, third-party API fees, professional photo/video shoots, multi-language translation, and e-commerce carts.
+    </p>
+    <p>
+      Includes 30 days of complimentary post-launch technical warranty. Quotation valid for 15 days from issue date.
+    </p>
+
+    <div style="margin-top: 40px; display: grid; grid-template-cols: 1fr 1fr; gap: 30px;">
+      <div style="border-top: 1.5px solid #94A3B8; padding-top: 10px;">
+        <strong>PREPARED BY:</strong> Antigravity Technical Engineering Team<br/>
+        Date: August 2026
+      </div>
+      <div style="border-top: 1.5px solid #94A3B8; padding-top: 10px;">
+        <strong>ACCEPTED BY:</strong> Al Nawras Steel Middle East FZC<br/>
+        Authorized Signatory / Date
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function toggleEditMode() {
+      const doc = document.getElementById('editableDoc');
+      const isEditable = doc.getAttribute('contenteditable') === 'true';
+      doc.setAttribute('contenteditable', isEditable ? 'false' : 'true');
+      alert(isEditable ? 'Live Editing DISABLED (Read-Only Mode)' : 'Live Editing ENABLED. You can now click any text, price, or table to edit directly!');
+    }
+  </script>
+</body>
+</html>
