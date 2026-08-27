@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Al Nawras Steel — Technical Decisions & Execution Handbook</title>
+    <style>
+        /* =========================================================
+           A4 & PRINT CSS ENGINE
+        ========================================================= */
+        @page {
+            size: A4 portrait;
+            margin: 18mm 15mm 18mm 15mm;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: #334155;
+            background: #ffffff;
+            font-size: 10.5pt;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4, h5 {
+            color: #0f172a;
+            font-weight: 800;
+            line-height: 1.25;
+            page-break-after: avoid;
+            break-after: avoid;
+        }
+
+        h1 {
+            font-size: 22pt;
+            letter-spacing: -0.5px;
+            border-bottom: 2px solid #dc2626;
+            padding-bottom: 8px;
+            margin-bottom: 16px;
+        }
+
+        h2 {
+            font-size: 14pt;
+            margin-top: 22px;
+            margin-bottom: 10px;
+            padding-bottom: 4px;
+            border-bottom: 1px solid #e2e8f0;
+            color: #0f172a;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        h3 {
+            font-size: 11.5pt;
+            margin-top: 14px;
+            margin-bottom: 6px;
+            color: #1e293b;
+        }
+
+        p {
+            margin-bottom: 10px;
+        }
+
+        ul, ol {
+            margin-bottom: 12px;
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 4px;
+        }
+
+        strong {
+            color: #0f172a;
+        }
+
+        /* Utility Classes & Elements */
+        .cover-container {
+            background: #0f172a;
+            color: #ffffff;
+            padding: 36px 30px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+            border-left: 6px solid #dc2626;
+        }
+
+        .cover-badge {
+            display: inline-block;
+            background: #dc2626;
+            color: #ffffff;
+            font-size: 8pt;
+            font-weight: 800;
+            text-transform: uppercase;
+            padding: 3px 8px;
+            border-radius: 4px;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .cover-title {
+            font-size: 20pt;
+            font-weight: 900;
+            color: #ffffff;
+            border: none;
+            padding: 0;
+            margin-bottom: 8px;
+            line-height: 1.15;
+        }
+
+        .cover-subtitle {
+            font-size: 11pt;
+            color: #94a3b8;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .cover-meta-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.06);
+            padding: 12px 16px;
+            border-radius: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .cover-meta-item span {
+            display: block;
+            font-size: 7.5pt;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 700;
+        }
+
+        .cover-meta-item strong {
+            display: block;
+            font-size: 9pt;
+            color: #ffffff;
+            margin-top: 2px;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 16px;
+            font-size: 9pt;
+            page-break-inside: auto;
+        }
+
+        tr {
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+
+        th {
+            background: #0f172a;
+            color: #ffffff;
+            text-align: left;
+            padding: 8px 10px;
+            font-weight: 700;
+            font-size: 8.5pt;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border: 1px solid #0f172a;
+        }
+
+        td {
+            padding: 7px 10px;
+            border: 1px solid #e2e8f0;
+            vertical-align: top;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        /* Alert Callouts */
+        .alert-box {
+            padding: 12px 16px;
+            border-radius: 6px;
+            margin-bottom: 14px;
+            font-size: 9.5pt;
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+
+        .alert-important {
+            background-color: #fef2f2;
+            border-left: 4px solid #dc2626;
+            color: #991b1b;
+        }
+
+        .alert-important strong {
+            color: #7f1d1d;
+        }
+
+        .alert-tip {
+            background-color: #f0fdf4;
+            border-left: 4px solid #16a34a;
+            color: #166534;
+        }
+
+        .alert-tip strong {
+            color: #14532d;
+        }
+
+        .alert-warning {
+            background-color: #fffbeb;
+            border-left: 4px solid #d97706;
+            color: #92400e;
+        }
+
+        .alert-warning strong {
+            color: #78350f;
+        }
+
+        .alert-note {
+            background-color: #f0f9ff;
+            border-left: 4px solid #0284c7;
+            color: #075985;
+        }
+
+        .alert-note strong {
+            color: #0c4a6e;
+        }
+
+        /* Visual Diagrams / Boxes */
+        .diagram-box {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 14px;
+            margin-bottom: 16px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 8.5pt;
+            color: #0f172a;
+            line-height: 1.45;
+            white-space: pre-wrap;
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 7.5pt;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .status-blocked { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+        .status-risk { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+        .status-ontrack { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+
+        .toc-container {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 16px 20px;
+            margin-bottom: 24px;
+        }
+
+        .toc-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px 24px;
+            font-size: 8.5pt;
+        }
+
+        .toc-item {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px dotted #cbd5e1;
+            padding-bottom: 2px;
+        }
+
+        .toc-item span.num {
+            font-weight: 700;
+            color: #dc2626;
+            margin-right: 6px;
+        }
+
+        .page-break {
+            page-break-before: always;
+            break-before: always;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =========================================================
+         COVER HEADER BLOCK
+    ========================================================= -->
+    <div class="cover-container">
+        <div class="cover-badge">Internal Technical Reference & Project Handbook</div>
+        <h1 class="cover-title">AL NAWRAS STEEL — TECHNICAL DECISIONS & EXECUTION HANDBOOK</h1>
+        <div class="cover-subtitle">Website Revamp • Enterprise CRM API • SEO/AEO Architecture • GA4/GSC Analytics • LinkedIn Automation</div>
+        <div class="cover-meta-grid">
+            <div class="cover-meta-item">
+                <span>CLIENT</span>
+                <strong>Al Nawras Steel ME FZC</strong>
+            </div>
+            <div class="cover-meta-item">
+                <span>PROJECT CODE</span>
+                <strong>ANS-WEB-2026</strong>
+            </div>
+            <div class="cover-meta-item">
+                <span>AUTHOR / ROLE</span>
+                <strong>Mohammed Nibrasul Haqq</strong>
+            </div>
+            <div class="cover-meta-item">
+                <span>EFFECTIVE DATE</span>
+                <strong>Monday Kickoff (2026)</strong>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         TABLE OF CONTENTS
+    ========================================================= -->
+    <div class="toc-container">
+        <h3 style="margin-top:0; border-bottom: 1px solid #cbd5e1; padding-bottom:4px; margin-bottom:10px;">DOCUMENT STRUCTURE & TABLE OF CONTENTS</h3>
+        <div class="toc-grid">
+            <div class="toc-item"><span class="num">01.</span><span>Project Overview & Core Scope</span></div>
+            <div class="toc-item"><span class="num">18.</span><span>LinkedIn Data Schema Checklist</span></div>
+            <div class="toc-item"><span class="num">02.</span><span>Purpose of this Handbook</span></div>
+            <div class="toc-item"><span class="num">19.</span><span>LinkedIn Client Credentials Checklist</span></div>
+            <div class="toc-item"><span class="num">03.</span><span>Day 1 Execution & Kickoff Plan</span></div>
+            <div class="toc-item"><span class="num">20.</span><span>LinkedIn Week 2 Proof of Concept</span></div>
+            <div class="toc-item"><span class="num">04.</span><span>Access & Credentials Protocol</span></div>
+            <div class="toc-item"><span class="num">21.</span><span>Week 1 Day-by-Day Execution Plan</span></div>
+            <div class="toc-item"><span class="num">05.</span><span>Content Fact-Checking Framework</span></div>
+            <div class="toc-item"><span class="num">22.</span><span>Week 2 Day-by-Day Execution Plan</span></div>
+            <div class="toc-item"><span class="num">06.</span><span>Content Verification Matrix</span></div>
+            <div class="toc-item"><span class="num">23.</span><span>Full 9-Week Visual Roadmap</span></div>
+            <div class="toc-item"><span class="num">07.</span><span>SEO & AEO Content Risk Analysis</span></div>
+            <div class="toc-item"><span class="num">24.</span><span>Enterprise CRM API Architecture</span></div>
+            <div class="toc-item"><span class="num">08.</span><span>Industry Page Content Strategy</span></div>
+            <div class="toc-item"><span class="num">25.</span><span>Analytics & Conversion Tracking</span></div>
+            <div class="toc-item"><span class="num">09.</span><span>Content Approval Tracker Engine</span></div>
+            <div class="toc-item"><span class="num">26.</span><span>SEO & AEO Technical Standards</span></div>
+            <div class="toc-item"><span class="num">10.</span><span>Repository Documentation Mapping</span></div>
+            <div class="toc-item"><span class="num">27.</span><span>Structured Data / Schema Matrix</span></div>
+            <div class="toc-item"><span class="num">11.</span><span>Weekly Meeting Cadence (3x/Week)</span></div>
+            <div class="toc-item"><span class="num">28.</span><span>Performance & Core Web Vitals</span></div>
+            <div class="toc-item"><span class="num">12.</span><span>Weekly Progress Report Template</span></div>
+            <div class="toc-item"><span class="num">29.</span><span>Scope Creep Protection Protocol</span></div>
+            <div class="toc-item"><span class="num">13.</span><span>Meeting Minutes & Decision Log</span></div>
+            <div class="toc-item"><span class="num">30.</span><span>Blocker & Dependency System</span></div>
+            <div class="toc-item"><span class="num">14.</span><span>LinkedIn Integration Requirement</span></div>
+            <div class="toc-item"><span class="num">31.</span><span>Client vs Developer RACI Matrix</span></div>
+            <div class="toc-item"><span class="num">15.</span><span>LinkedIn Integration Architecture</span></div>
+            <div class="toc-item"><span class="num">32.</span><span>Project Risk Register (13+ Risks)</span></div>
+            <div class="toc-item"><span class="num">16.</span><span>LinkedIn "Live" Sync Realities</span></div>
+            <div class="toc-item"><span class="num">33.</span><span>Pre-Launch Verification Checklist</span></div>
+            <div class="toc-item"><span class="num">17.</span><span>LinkedIn Solutions Analysis (A-E)</span></div>
+            <div class="toc-item"><span class="num">34.</span><span>14 Golden Operating Principles</span></div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         SECTION 1: PROJECT OVERVIEW
+    ========================================================= -->
+    <h2>01. PROJECT OVERVIEW & CORE SCOPE</h2>
+    <p>The <strong>Al Nawras Steel Website Revamp & Digital Integration Project</strong> is a complete overhaul of the digital infrastructure for Al Nawras Steel Middle East FZC (Hamriyah Free Zone, Sharjah, UAE). The project transitions the company from a legacy online presence into a high-converting, enterprise-grade B2B web platform built on Next.js 14, PostgreSQL (Prisma), custom CRM integrations, automated LinkedIn publishing, and structured Search & AI Engine Optimization (SEO/AEO).</p>
+    
+    <div class="diagram-box">
+[FULL CORE PROJECT SCOPE BREAKDOWN]
+├── 1. UI/UX Redesign & Design System (Tailwind CSS, Industrial Theme, Responsive Mobile/Desktop)
+├── 2. Core Frontend & Page Architecture (Home, About, Contact, RFQ, Products, Services, Case Studies)
+├── 3. Sector-Specific Industry Pages (Oil & Gas, Marine, Civil, Construction, Manufacturing, Energy)
+├── 4. B2B Product & Project Case Study Management System (PostgreSQL / Prisma Database Engine)
+├── 5. Insights & Newsletters Hub (Quarterly PDFs, Gated Lead Capture, Technical Papers)
+├── 6. Enterprise CRM API Integration (Lead Queue, Server-Side Proxy, Retry Worker Engine)
+├── 7. LinkedIn Company Page Integration (Automated Post Mirroring & Feed Synchronization)
+├── 8. SEO / AEO Architecture (JSON-LD Schemas, Dynamic Sitemap, Robots.txt, Canonical Tags)
+├── 9. Analytics & Conversion Tracking (GA4 Custom Events, GSC Submission, LinkedIn Insight Tag)
+└── 10. QA, Security Audit, Core Web Vitals Optimization, & Production Staging Deployment
+    </div>
+
+    <div class="alert-note">
+        <strong>Project Timeline & Cadence:</strong> Work starts officially on <strong>Monday</strong>. Execution involves <strong>3 client meetings per week</strong> (Monday Kickoff, Wednesday Progress Review, Friday Review & Demo) and <strong>1 formal Weekly Progress Report</strong> submitted every Friday.
+    </div>
+
+    <!-- =========================================================
+         SECTION 2: PURPOSE OF THIS HANDBOOK
+    ========================================================= -->
+    <h2>02. PURPOSE OF THIS HANDBOOK</h2>
+    <p>This handbook is <strong>NOT a proposal and NOT a quotation</strong>. It is an internal, practical project-management and technical reference guide created to eliminate ambiguity, enforce strict engineering standards, safeguard content integrity, and establish clear operating protocols throughout the 9-week lifecycle.</p>
+    
+    <p>This document directly resolves the following core operational questions:</p>
+    <ul>
+        <li><strong>Day 1 Focus:</strong> What exact tasks, access requests, and agendas must be executed on Day 1 kickoff?</li>
+        <li><strong>Content Guardrails:</strong> How to handle client concerns regarding SEO/AEO without publishing fabricated copy or generic AI hallucinations?</li>
+        <li><strong>LinkedIn Strategy:</strong> How to evaluate, select, build, and deploy the LinkedIn automated integration while navigating third-party API restrictions?</li>
+        <li><strong>Cadence & Governance:</strong> How to run 3 weekly meetings, log decision approvals, manage client dependencies, and enforce scope protection?</li>
+    </ul>
+
+    <!-- =========================================================
+         SECTION 3: DAY 1 EXECUTION PLAN
+    ========================================================= -->
+    <h2>03. DAY 1 EXECUTION PLAN & KICKOFF</h2>
+    <p>Day 1 establishes project velocity. The primary goal of Day 1 is to execute the initial Client Kickoff Meeting, establish single-source-of-truth communication, and issue all technical access & asset collection requests.</p>
+
+    <h3>A. Client Kickoff Meeting Agenda (45 Minutes)</h3>
+    <ol>
+        <li><strong>Scope & Feature Baseline:</strong> Confirm signed pages, dynamic databases, CRM requirements, and target deployment schedule.</li>
+        <li><strong>Governance & Approval Owner:</strong> Confirm who holds final decision authority on behalf of Al Nawras Steel (e.g., General Manager / Marketing Lead).</li>
+        <li><strong>Communication Channels:</strong> Establish primary communication (Email for formal approvals, dedicated WhatsApp group for daily syncs, Google Meet for meetings).</li>
+        <li><strong>Design Discovery:</strong> Review brand assets, high-resolution vector logos, color codes, preferred visual tone, and corporate references.</li>
+    </ol>
+
+    <h3>B. Information & Asset Collection Requests</h3>
+    <ul>
+        <li><strong>Corporate Info:</strong> Official company background, HFZ plant acreage, equipment list (CNC plasma cutters, blasting booths, cranes), ISO certificates (9001, 14001, 45001).</li>
+        <li><strong>Product & Service Data:</strong> Complete product spec sheets, rig substructure mast capabilities (PSL 1), mud tank system specs, high-pressure piping grades.</li>
+        <li><strong>Case Studies & Projects:</strong> List of completed regional projects (UAE, KSA, Oman), client names (if non-confidential), project locations, structural tonnages, and site photos.</li>
+        <li><strong>Marketing Assets:</strong> PDF brochures, corporate videos, high-res facility photography, existing marketing flyers.</li>
+    </ul>
+
+    <!-- =========================================================
+         SECTION 4: ACCESS CHECKLIST
+    ========================================================= -->
+    <h2>04. ACCESS CHECKLIST & CREDENTIAL SECURITY PROTOCOL</h2>
+    <p>All third-party access credentials must be collected during Day 1 using encrypted, secure transmission methods. Plain text passwords via WhatsApp or unencrypted email are strictly prohibited.</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>System / Platform</th>
+                <th>Access Level Required</th>
+                <th>Status</th>
+                <th>Responsible Party</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Existing Website / CMS</strong></td>
+                <td>Full Admin Access / CPanel / FTP</td>
+                <td><span class="status-badge status-blocked">Pending</span></td>
+                <td>Client IT Lead</td>
+            </tr>
+            <tr>
+                <td><strong>Hosting & Server</strong></td>
+                <td>Vercel / VPS / SSH / Environment Portal</td>
+                <td><span class="status-badge status-blocked">Pending</span></td>
+                <td>Client IT / Developer</td>
+            </tr>
+            <tr>
+                <td><strong>Domain Name (DNS)</strong></td>
+                <td>Cloudflare / Domain Registrar DNS Access</td>
+                <td><span class="status-badge status-blocked">Pending</span></td>
+                <td>Client Admin</td>
+            </tr>
+            <tr>
+                <td><strong>Enterprise CRM</strong></td>
+                <td>API Base URL, API Keys / OAuth Credentials, Sandbox Docs</td>
+                <td><span class="status-badge status-blocked">Pending</span></td>
+                <td>Client CRM Manager</td>
+            </tr>
+            <tr>
+                <td><strong>Google Analytics 4</strong></td>
+                <td>Admin / Editor Access to GA4 Property</td>
+                <td><span class="status-badge status-blocked">Pending</span></td>
+                <td>Client Marketing</td>
+            </tr>
+            <tr>
+                <td><strong>Google Search Console</strong></td>
+                <td>Owner / Full Access to GSC Property</td>
+                <td><span class="status-badge status-blocked">Pending</span></td>
+                <td>Client Marketing</td>
+            </tr>
+            <tr>
+                <td><strong>LinkedIn Company Page</strong></td>
+                <td>Super Admin Access (for API Application Authorization)</td>
+                <td><span class="status-badge status-blocked">Pending</span></td>
+                <td>Client Executive</td>
+            </tr>
+            <tr>
+                <td><strong>LinkedIn Developer Portal</strong></td>
+                <td>App Creation Access (`Share on LinkedIn` & `Sign In with LinkedIn`)</td>
+                <td><span class="status-badge status-blocked">Pending</span></td>
+                <td>Developer / Client IT</td>
+            </tr>
+            <tr>
+                <td><strong>Brand Assets & Media</strong></td>
+                <td>Vector Logo (.AI / .EPS / .SVG), High-Res Plant Photos, PDF Catalogs</td>
+                <td><span class="status-badge status-blocked">Pending</span></td>
+                <td>Client Marketing</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="alert-important">
+        <strong>Security Credential Rule:</strong> Passwords, API tokens, and private keys MUST be shared via 1Password, Bitwarden, or OneTimeSecret. Comply with ISO 27001 data handling best practices.
+    </div>
+
+    <!-- =========================================================
+         SECTION 5: CONTENT CONCERN — FACT-CHECKING FRAMEWORK
+    ========================================================= -->
+    <div class="page-break"></div>
+    <h2>05. CONTENT CONCERN & FACT-CHECKING FRAMEWORK</h2>
+    <p>The client has expressed explicit concern regarding website copy quality, technical accuracy, and potential search/AI penalty risks. In B2B heavy industrial manufacturing, inaccurate specs or fake claims destroy buyer trust and invite liability.</p>
+
+    <div class="alert-important">
+        <strong>CORE GOVERNING PRINCIPLE:</strong> Never publish generic, inaccurate, fabricated, or unverified content simply to fill pages or target keywords. AI is a drafting tool—NOT a source of factual truth.
+    </div>
+
+    <div class="diagram-box">
+[SAFE & VERIFIED CONTENT WORKFLOW PIPELINE]
+
+┌────────────────────────┐
+│ Client Factual Inputs  │ (Plant specs, ISO certs, actual project lists, real equipment)
+└───────────┬────────────┘
+            │
+            ▼
+┌────────────────────────┐
+│ Structural Architecture │ (Sitemap, Page Hierarchy, Wireframes, UX Schema)
+└───────────┬────────────┘
+            │
+            ▼
+┌────────────────────────┐
+│ SEO / AEO Copy Drafting│ (AI-assisted drafting using ONLY verified client facts)
+└───────────┬────────────┘
+            │
+            ▼
+┌────────────────────────┐
+│ Internal Fact Audit    │ (Developer verifies zero hallucinations / zero fake specs)
+└───────────┬────────────┘
+            │
+            ▼
+┌────────────────────────┐
+│ Client Sign-Off        │ (Formal sign-off by Al Nawras technical representative)
+└───────────┬────────────┘
+            │
+            ▼
+┌────────────────────────┐
+│ Production Deployment  │ (Live website publishing + Schema JSON-LD markup)
+└────────────────────────┘
+    </div>
+
+    <!-- =========================================================
+         SECTION 6: CONTENT VERIFICATION MATRIX
+    ========================================================= -->
+    <h2>06. CONTENT VERIFICATION MATRIX</h2>
+    <p>Every piece of copy published on the website must have a clearly designated authoritative source and sign-off owner.</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Content Element</th>
+                <th>Authoritative Data Source</th>
+                <th>Drafting Responsibility</th>
+                <th>Final Approval</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Company History & Infrastructure</strong></td>
+                <td>Client Official Records</td>
+                <td>Developer / AI Refinement</td>
+                <td>Client Management</td>
+            </tr>
+            <tr>
+                <td><strong>ISO Certifications & Rig PSL Grades</strong></td>
+                <td>Client Quality Assurance Dept</td>
+                <td>Developer (Strict Transcription)</td>
+                <td>Client QA Lead</td>
+            </tr>
+            <tr>
+                <td><strong>Product Line Technical Specifications</strong></td>
+                <td>Client Engineering Specs</td>
+                <td>Developer / Structural Copywriting</td>
+                <td>Client Technical Team</td>
+            </tr>
+            <tr>
+                <td><strong>Case Studies & Project Tonnages</strong></td>
+                <td>Client Past Project Logs</td>
+                <td>Developer Copywriting</td>
+                <td>Client Project Manager</td>
+            </tr>
+            <tr>
+                <td><strong>Client Testimonials & Logos</strong></td>
+                <td>Signed Client Approvals</td>
+                <td>Client Provided</td>
+                <td>Client Management</td>
+            </tr>
+            <tr>
+                <td><strong>SEO Target Keywords & Search Intent</strong></td>
+                <td>Ahrefs / SEMrush Research</td>
+                <td>Developer SEO Lead</td>
+                <td>Developer Internal Review</td>
+            </tr>
+            <tr>
+                <td><strong>AEO (AI Engine) Q&A Copy</strong></td>
+                <td>Industry Standards + Client Specs</td>
+                <td>Developer Content Specialist</td>
+                <td>Client Technical Sign-off</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- =========================================================
+         SECTION 7: SEO/AEO CONTENT RISKS & FORMULA
+    ========================================================= -->
+    <h2>07. SEO & AEO CONTENT RISK ANALYSIS</h2>
+    <p>Modern search engines (Google Helpful Content System) and AI search platforms (ChatGPT, Perplexity, Google Overviews) aggressively penalize websites that publish mass-generated, low-quality, or fabricated content.</p>
+
+    <h3>A. Critical Content Risks to Avoid</h3>
+    <ul>
+        <li><strong>Fabricated Locations/Branches:</strong> Creating fake office addresses in non-existent cities to trick local SEO destroys Google Business profile standing.</li>
+        <li><strong>Mass Low-Value Industry Pages:</strong> Generating 20 industry pages using identical boilerplate text where only the city/industry name is replaced (Doorway Pages violation).</li>
+        <li><strong>Unverified Technical Claims:</strong> Claiming fabrication tolerances or steel yield strengths that the Sharjah facility cannot back up technically.</li>
+        <li><strong>AI Hallucinations:</strong> Publishing AI-generated text mentioning non-existent machinery, fake client projects, or fictitious certifications.</li>
+    </ul>
+
+    <div class="alert-tip">
+        <strong>THE WINNING QUALITY FORMULA:</strong><br>
+        <span style="font-size: 11pt; font-weight: 800;">Accurate + Useful + Original + Relevant + Verifiable &gt;&gt; Mass Keyword Volume</span>
+    </div>
+
+    <!-- =========================================================
+         SECTION 8: INDUSTRY PAGE CONTENT STRATEGY
+    ========================================================= -->
+    <div class="page-break"></div>
+    <h2>08. INDUSTRY PAGE CONTENT STRATEGY</h2>
+    <p>To avoid doorway page penalties and deliver genuine commercial value, each sector page must follow a rigorous, industry-specific content structure tailored to that sector's unique engineering requirements.</p>
+
+    <div class="diagram-box">
+[RECOMMENDED SECTOR LANDING PAGE ARCHITECTURE]
+
+┌────────────────────────────────────────────────────────────────────────┐
+│ 1. Hero Banner: Sector-Specific Headline, Certified Capabilities & CTA │
+├────────────────────────────────────────────────────────────────────────┤
+│ 2. Industry Challenges: Specific structural/environmental pain points │
+├────────────────────────────────────────────────────────────────────────┤
+│ 3. Al Nawras Engineering Solution: How HFZ plant solves those pains    │
+├────────────────────────────────────────────────────────────────────────┤
+│ 4. Applicable Product Lines: Direct links to relevant fabrications     │
+├────────────────────────────────────────────────────────────────────────┤
+│ 5. Technical Specifications: Material grades, blasting, testing specs  │
+├────────────────────────────────────────────────────────────────────────┤
+│ 6. Featured Case Studies: Real completed projects in this sector       │
+├────────────────────────────────────────────────────────────────────────┤
+│ 7. Industry FAQ / AEO Section: Structured Q&A targeting search intent  │
+├────────────────────────────────────────────────────────────────────────┤
+│ 8. Conversion CTA Block: Request Sector RFQ / Contact Technical Sales   │
+└────────────────────────────────────────────────────────────────────────┘
+    </div>
+
+    <!-- =========================================================
+         SECTION 9: CONTENT APPROVAL TRACKER ENGINE
+    ========================================================= -->
+    <h2>09. CONTENT APPROVAL TRACKER ENGINE</h2>
+    <p>To prevent content bottlenecks from delaying technical development, all pages will be tracked using an explicit state machine.</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Target Page / Module</th>
+                <th>Current Status</th>
+                <th>Client Input Required</th>
+                <th>Internal Review</th>
+                <th>Client Sign-Off</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Home Page Core Copy</strong></td>
+                <td><span class="status-badge status-ontrack">Drafting</span></td>
+                <td>Company Stats & Banner Taglines</td>
+                <td>Passed</td>
+                <td>Pending</td>
+            </tr>
+            <tr>
+                <td><strong>About Us & Facility Overview</strong></td>
+                <td><span class="status-badge status-blocked">Info Required</span></td>
+                <td>Equipment List & Yard Photos</td>
+                <td>Pending</td>
+                <td>Pending</td>
+            </tr>
+            <tr>
+                <td><strong>Oil & Gas Industry Page</strong></td>
+                <td><span class="status-badge status-ontrack">Drafting</span></td>
+                <td>PSL 1 Rig Specs</td>
+                <td>Pending</td>
+                <td>Pending</td>
+            </tr>
+            <tr>
+                <td><strong>Substructure Masts Service Page</strong></td>
+                <td><span class="status-badge status-blocked">Info Required</span></td>
+                <td>API Spec Certifications</td>
+                <td>Pending</td>
+                <td>Pending</td>
+            </tr>
+            <tr>
+                <td><strong>Case Studies (Top 5 Projects)</strong></td>
+                <td><span class="status-badge status-risk">At Risk</span></td>
+                <td>Project Tonnages & Client Names</td>
+                <td>Pending</td>
+                <td>Pending</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="alert-note">
+        <strong>Status Engine Definitions:</strong> <code>Not Started</code> ➔ <code>Info Required</code> ➔ <code>Drafting</code> ➔ <code>Internal Review</code> ➔ <code>Client Review</code> ➔ <code>Changes Requested</code> ➔ <code>Approved</code> ➔ <code>Published</code>.
+    </div>
+
+    <!-- =========================================================
+         SECTION 10: REPOSITORY DOCUMENTATION MAPPING
+    ========================================================= -->
+    <h2>10. REPOSITORY DOCUMENTATION MAPPING</h2>
+    <p>All planning specifications in the repository transition directly into execution. Do NOT create duplicate doc structures; maintain existing files as authoritative technical blueprints.</p>
+
+    <ul>
+        <li><a href="file:///Users/mohammednibrasulhaqq/Documents/Web/Clients/Steel_Fabrication_Services/PROJECT_AUDIT.md">PROJECT_AUDIT.md</a> — Legacy code audit & structural baseline.</li>
+        <li><a href="file:///Users/mohammednibrasulhaqq/Documents/Web/Clients/Steel_Fabrication_Services/REQUIREMENT_GAP_ANALYSIS.md">REQUIREMENT_GAP_ANALYSIS.md</a> — Client scope verification checklist.</li>
+        <li><a href="file:///Users/mohammednibrasulhaqq/Documents/Web/Clients/Steel_Fabrication_Services/ARCHITECTURE.md">ARCHITECTURE.md</a> — Full Next.js 14 App Router & API proxy architecture.</li>
+        <li><a href="file:///Users/mohammednibrasulhaqq/Documents/Web/Clients/Steel_Fabrication_Services/DATABASE_SCHEMA.md">DATABASE_SCHEMA.md</a> — Prisma PostgreSQL data models (Leads, Projects, Products, LinkedIn).</li>
+        <li><a href="file:///Users/mohammednibrasulhaqq/Documents/Web/Clients/Steel_Fabrication_Services/CRM_INTEGRATION.md">CRM_INTEGRATION.md</a> — Server-side CRM API proxy & retry worker specs.</li>
+        <li><a href="file:///Users/mohammednibrasulhaqq/Documents/Web/Clients/Steel_Fabrication_Services/SEO_AEO_ARCHITECTURE.md">SEO_AEO_ARCHITECTURE.md</a> — Structured data, JSON-LD, and AI engine optimization roadmap.</li>
+    </ul>
+
+    <!-- =========================================================
+         SECTION 11: WEEKLY PROJECT CADENCE & SYSTEM
+    ========================================================= -->
+    <h2>11. WEEKLY PROJECT CADENCE & MEETING SYSTEM</h2>
+    <p>To ensure tight alignment and rapid resolution of blockers, the project enforces a mandatory <strong>3 meetings per week + 1 weekly report</strong> schedule.</p>
+
+    <h3>Monday Kickoff & Planning Meeting (30–45 Mins)</h3>
+    <ul>
+        <li>Review previous week's completed milestones.</li>
+        <li>Establish current week's explicit deliverables and sprint objectives.</li>
+        <li>Identify required client inputs, approvals, or technical data required for the week.</li>
+        <li>Log immediate blockers and assign responsibility.</li>
+    </ul>
+
+    <h3>Wednesday Mid-Week Progress Review (20–30 Mins)</h3>
+    <ul>
+        <li>Demonstrate live working software / staging UI components built Mon–Wed.</li>
+        <li>Review content draft status and collect immediate mid-sprint feedback.</li>
+        <li>Address technical API integration challenges (CRM / LinkedIn).</li>
+    </ul>
+
+    <h3>Friday Weekly Review & Demo (30 Mins)</h3>
+    <ul>
+        <li>Formal demonstration of completed week sprint deliverables.</li>
+        <li>Review signed client approvals for content, wireframes, or code.</li>
+        <li>Submit formal Weekly Progress Report document.</li>
+        <li>Preview upcoming week's focus areas.</li>
+    </ul>
+
+    <!-- =========================================================
+         SECTION 12: WEEKLY PROGRESS REPORT TEMPLATE
+    ========================================================= -->
+    <div class="page-break"></div>
+    <h2>12. WEEKLY PROGRESS REPORT TEMPLATE</h2>
+    <p>The following standardized template will be filled and delivered to Al Nawras Steel management every Friday afternoon.</p>
+
+    <div class="diagram-box">
+================================================================================
+AL NAWRAS STEEL WEBSITE REVAMP — WEEKLY PROGRESS REPORT
+================================================================================
+Project: Al Nawras Steel Website Revamp & Digital Integration
+Report Date: [Date]                Reporting Period: Week [X] of 9
+Prepared By: Mohammed Nibrasul Haqq Overall Status: [🟢 ON TRACK / 🟡 AT RISK / 🔴 BLOCKED]
+--------------------------------------------------------------------------------
+
+1. EXECUTIVE SUMMARY
+   [Brief 3-sentence high-level summary of sprint accomplishments and health]
+
+2. COMPLETED THIS WEEK
+   • [Deliverable 1: e.g., Homepage Next.js layout completed & responsive]
+   • [Deliverable 2: e.g., CRM API lead proxy route engineered and tested]
+
+3. WORK IN PROGRESS (WIP)
+   • [Task 1: Industry landing pages copywriting and component wiring]
+   • [Task 2: LinkedIn API integration proof of concept setup]
+
+4. CLIENT INPUTS & APPROVALS REQUIRED
+   • [Input 1: Official sign-off on Oil & Gas industry page copy]
+   • [Input 2: LinkedIn Developer Portal App Admin approval]
+
+5. TRACKING BY DOMAIN
+   • Technical Development: [XX% Complete]
+   • Content & Copywriting: [XX% Complete]
+   • SEO / AEO Architecture: [XX% Complete]
+   • CRM / LinkedIn APIs:    [XX% Complete]
+
+6. RISKS, BLOCKERS & DECISION LOG
+   • [Blocker 1: Status & mitigation plan]
+
+7. NEXT WEEK'S SPRINT PLAN
+   • [Key Objective 1 for upcoming sprint]
+================================================================================
+    </div>
+
+    <!-- =========================================================
+         SECTION 13: MEETING MINUTES & DECISION LOG
+    ========================================================= -->
+    <h2>13. MEETING MINUTES & DECISION LOG</h2>
+    <p>Every client meeting must be documented immediately in a centralized Decision Log. Verbal agreements that alter scope, design, or functionality are invalid until recorded in the Decision Log.</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Meeting Type</th>
+                <th>Key Decision / Scope Adjustment</th>
+                <th>Impact on Timeline / Cost</th>
+                <th>Approved By</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Day 1</td>
+                <td>Kickoff</td>
+                <td>Confirmed dynamic industry pages (6 core sectors).</td>
+                <td>Included in Base Scope</td>
+                <td>Client GM</td>
+            </tr>
+            <tr>
+                <td>Week 2</td>
+                <td>Wed Sync</td>
+                <td>Approved LinkedIn API scheduled polling (15-min sync window).</td>
+                <td>No Impact (Solution B)</td>
+                <td>Client IT Lead</td>
+            </tr>
+            <tr>
+                <td>Week 3</td>
+                <td>Friday Demo</td>
+                <td>Added gated PDF brochure lead capture popup on Products page.</td>
+                <td>Approved Change Request</td>
+                <td>Client Marketing</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- =========================================================
+         SECTION 14: LINKEDIN INTEGRATION REQUIREMENT
+    ========================================================= -->
+    <h2>14. LINKEDIN INTEGRATION TECHNICAL REQUIREMENT</h2>
+    <p>The client requires the website to automatically feature real-time corporate updates published on the official <strong>Al Nawras Steel LinkedIn Company Page</strong>. Updates must appear on the website with minimal delay to reinforce active corporate operations.</p>
+
+    <!-- =========================================================
+         SECTION 15: LINKEDIN EXPECTED ARCHITECTURE
+    ========================================================= -->
+    <h2>15. LINKEDIN INTEGRATION ARCHITECTURE</h2>
+    <p>To deliver a resilient, high-performance LinkedIn integration that never breaks the public website frontend, the architecture follows an asynchronous backend cache model.</p>
+
+    <div class="diagram-box">
+[LINKEDIN INTEGRATION SYSTEM ARCHITECTURE]
+
+┌────────────────────────┐
+│ Al Nawras LinkedIn Page│ (Official Corporate Social Channel)
+└───────────┬────────────┘
+            │ (New Post Published)
+            ▼
+┌────────────────────────┐
+│ LinkedIn REST API v2   │ (Official OAuth 2.0 / Organization Share API)
+└───────────┬────────────┘
+            │
+            ├────────────────────────────────────────┐
+            ▼ (Option A: Webhook Delivery)          ▼ (Option B: 15-Min Cron Job)
+┌────────────────────────────────────────────────────────┐
+│ Next.js Backend Sync Route (`/api/admin/linkedin/sync`) │
+└───────────┬────────────────────────────────────────────┘
+            │ (Validates, Extracts Media URLs, Sanitizes Text)
+            ▼
+┌────────────────────────────────────────────────────────┐
+│ PostgreSQL Database (`LinkedInHighlight` Table)         │
+└───────────┬────────────────────────────────────────────┘
+            │ (Cached Storage — Zero External Client API Dependency)
+            ▼
+┌────────────────────────────────────────────────────────┐
+│ Frontend UI Feed Component (`/insights` Page & Home)   │
+└────────────────────────────────────────────────────────┘
+    </div>
+
+    <!-- =========================================================
+         SECTION 16: LINKEDIN "LIVE" SYNC REALITIES
+    ========================================================= -->
+    <div class="page-break"></div>
+    <h2>16. LINKEDIN "LIVE" SYNC SLA & TECHNICAL REALITIES</h2>
+    <p>In web architecture, "live" must be defined technically as <strong>near-real-time synchronization</strong>. External API rate limits and token refresh windows prevent literal 0-second socket streams without enterprise webhook approvals.</p>
+
+    <div class="alert-warning">
+        <strong>SLA Expectations Rule:</strong> Target sync latency is <strong>5 to 15 minutes</strong> via scheduled cron polling. Do NOT promise literal zero-second sync to the client until LinkedIn Webhook permissions are granted by LinkedIn's developer review team.
+    </div>
+
+    <!-- =========================================================
+         SECTION 17: LINKEDIN TECHNICAL SOLUTIONS ANALYSIS
+    ========================================================= -->
+    <h2>17. LINKEDIN TECHNICAL SOLUTIONS ANALYSIS</h2>
+    <p>Below is a thorough engineering comparison of all 5 possible implementation routes for the LinkedIn feed requirement.</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Solution Route</th>
+                <th>Technical Architecture</th>
+                <th>Advantages</th>
+                <th>Risks & Drawbacks</th>
+                <th>Recommendation</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Solution A:<br>Official API + Webhooks</strong></td>
+                <td>LinkedIn pushes push-events to Next.js API endpoint on post publish.</td>
+                <td>Near-instantaneous sync (&lt;10s), zero unnecessary API polling calls.</td>
+                <td>Requires advanced LinkedIn Developer app review & webhook permissions approval.</td>
+                <td><span class="status-badge status-ontrack">Primary Target</span></td>
+            </tr>
+            <tr>
+                <td><strong>Solution B:<br>Official API + Cron Polling</strong></td>
+                <td>Server-side cron job queries LinkedIn API every 15 mins and updates Prisma DB.</td>
+                <td>Highly reliable, easy to build, bypasses strict webhook approvals, 100% stable.</td>
+                <td>5–15 minute sync delay (perfectly acceptable for B2B company news).</td>
+                <td><span class="status-badge status-ontrack">Recommended Baseline</span></td>
+            </tr>
+            <tr>
+                <td><strong>Solution C:<br>Manual Admin Publishing</strong></td>
+                <td>Admin pastes LinkedIn URL in website `/admin` portal to feature posts.</td>
+                <td>Zero API dependencies, total control over which posts appear on website.</td>
+                <td>Requires manual effort from client staff; not automated.</td>
+                <td><span class="status-badge status-risk">Emergency Fallback</span></td>
+            </tr>
+            <tr>
+                <td><strong>Solution D:<br>LinkedIn Iframe Embed</strong></td>
+                <td>Embed official LinkedIn widget iframe directly on front-end.</td>
+                <td>Instant setup, no backend code required.</td>
+                <td>Poor visual styling (cannot customize CSS), terrible page load speed, ad-trackers.</td>
+                <td><span class="status-badge status-blocked">NOT Recommended</span></td>
+            </tr>
+            <tr>
+                <td><strong>Solution E:<br>HTML Web Scraping</strong></td>
+                <td>Headless scraper scrapes public LinkedIn page HTML.</td>
+                <td>Bypasses API approval process entirely.</td>
+                <td><strong>STRICTLY PROHIBITED:</strong> Violates LinkedIn TOS, breaks constantly, IP gets banned.</td>
+                <td><span class="status-badge status-blocked">STRICTLY REJECTED</span></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- =========================================================
+         SECTION 18: LINKEDIN DATA SCHEMA CHECKLIST
+    ========================================================= -->
+    <h2>18. LINKEDIN DATA SCHEMA CHECKLIST</h2>
+    <p>The backend database schema must support all rich media formats published on the corporate LinkedIn page.</p>
+    <ul>
+        <li>[x] <strong>Post Text Content:</strong> Complete text body with auto-linked hashtags.</li>
+        <li>[x] <strong>Media Assets:</strong> Single high-res images, multi-image carousels, video preview URLs.</li>
+        <li>[x] <strong>Publication Timestamp:</strong> ISO date-time string for chronological sorting.</li>
+        <li>[x] <strong>Author Metadata:</strong> Al Nawras Steel corporate badge & poster title.</li>
+        <li>[x] <strong>Canonical Link:</strong> Direct permalink back to the original post on LinkedIn.</li>
+        <li>[x] <strong>Engagement Metrics:</strong> Like & comment counts (if API scopes grant access).</li>
+    </ul>
+
+    <!-- =========================================================
+         SECTION 19: LINKEDIN CLIENT CREDENTIALS CHECKLIST
+    ========================================================= -->
+    <h2>19. LINKEDIN CLIENT CREDENTIALS CHECKLIST</h2>
+    <p>The following items must be executed by the client during Week 1 to enable developer app configuration:</p>
+    <ul>
+        <li>[ ] Provide Super Admin authorization for the Al Nawras Steel LinkedIn Company Page.</li>
+        <li>[ ] Access to <a href="https://www.linkedin.com/developers/">LinkedIn Developer Portal</a> to create the project app.</li>
+        <li>[ ] Verification of Organization ID (`urn:li:organization:XXXXXX`).</li>
+        <li>[ ] Client Secret & Client ID token generation for OAuth 2.0.</li>
+    </ul>
+
+    <!-- =========================================================
+         SECTION 20: LINKEDIN WEEK 2 PROOF OF CONCEPT
+    ========================================================= -->
+    <h2>20. LINKEDIN WEEK 2 PROOF OF CONCEPT (POC)</h2>
+    <div class="alert-important">
+        <strong>POC MANDATE:</strong> Do NOT wait until Week 5 to build third-party integrations. Execute the LinkedIn integration Proof of Concept (POC) during <strong>Week 2</strong> to identify API permissions issues early.
+    </div>
+    <p><strong>POC Success Criteria:</strong> Authenticate with LinkedIn API ➔ Fetch latest 3 company posts ➔ Save payload to PostgreSQL ➔ Render responsive post card on staging server `/insights` route.</p>
+
+    <!-- =========================================================
+         SECTION 21: WEEK 1 DAY-BY-DAY EXECUTION PLAN
+    ========================================================= -->
+    <div class="page-break"></div>
+    <h2>21. WEEK 1 DAY-BY-DAY EXECUTION PLAN</h2>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>Day</th>
+                <th>Core Focus Area</th>
+                <th>Detailed Engineering & Operational Tasks</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Day 1 (Mon)</strong></td>
+                <td>Kickoff & Discovery</td>
+                <td>Execute Client Kickoff Meeting; issue Access & Content requests; set up project repo & Slack/WhatsApp channels.</td>
+            </tr>
+            <tr>
+                <td><strong>Day 2 (Tue)</strong></td>
+                <td>Audit & Research</td>
+                <td>Perform legacy site audit; technical debt audit; SEO keyword research; competitor UX analysis (regional steel fabricators).</td>
+            </tr>
+            <tr>
+                <td><strong>Day 3 (Wed)</strong></td>
+                <td>Architecture & Sitemap</td>
+                <td>Finalize 28-page site map; define page JSON schemas; conduct Wed Progress Sync; review content tracker status with client.</td>
+            </tr>
+            <tr>
+                <td><strong>Day 4 (Thu)</strong></td>
+                <td>UI System & Wireframes</td>
+                <td>Establish Tailwind CSS industrial design system tokens (colors, typography, spacing); build homepage low-fi wireframes.</td>
+            </tr>
+            <tr>
+                <td><strong>Day 5 (Fri)</strong></td>
+                <td>Review & Report #1</td>
+                <td>Present homepage UI design to client; secure formal design direction sign-off; submit Weekly Progress Report #1.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- =========================================================
+         SECTION 22: WEEK 2 DAY-BY-DAY EXECUTION PLAN
+    ========================================================= -->
+    <h2>22. WEEK 2 DAY-BY-DAY EXECUTION PLAN</h2>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>Day</th>
+                <th>Core Focus Area</th>
+                <th>Detailed Engineering & Operational Tasks</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Day 6 (Mon)</strong></td>
+                <td>Repo & DB Setup</td>
+                <td>Initialize Next.js 14 App Router codebase; configure Prisma ORM with PostgreSQL; set up environment variables & Vercel staging.</td>
+            </tr>
+            <tr>
+                <td><strong>Day 7 (Tue)</strong></td>
+                <td>Component Library</td>
+                <td>Build core UI components (`Header.tsx`, `Footer.tsx`, `Button.tsx`, `Drawer.tsx`, `Card.tsx`, `RFQModal.tsx`).</td>
+            </tr>
+            <tr>
+                <td><strong>Day 8 (Wed)</strong></td>
+                <td>Homepage Development</td>
+                <td>Engineer homepage hero section, certified capabilities bar, product carousel, and plant location specs; run Wed Sync.</td>
+            </tr>
+            <tr>
+                <td><strong>Day 9 (Thu)</strong></td>
+                <td>Industry Template Engine</td>
+                <td>Build dynamic route engine for `/industries/[slug]`; construct reusable industry section layout templates.</td>
+            </tr>
+            <tr>
+                <td><strong>Day 10 (Fri)</strong></td>
+                <td>Integration POCs</td>
+                <td>Execute CRM API POC & LinkedIn API POC; test API proxy routes; conduct Friday review demo; submit Weekly Report #2.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- =========================================================
+         SECTION 23: FULL 9-WEEK VISUAL ROADMAP
+    ========================================================= -->
+    <h2>23. FULL 9-WEEK VISUAL PROJECT ROADMAP</h2>
+    
+    <div class="diagram-box">
+================================================================================
+FULL 9-WEEK ENGINEERING & DEPLOYMENT ROADMAP
+================================================================================
+
+WEEK 1: DISCOVERY & UX SYSTEM ────► Kickoff, Access, Sitemap, UI Design Tokens
+                                     
+WEEK 2: FOUNDATION & POCS ────────► Next.js 14 Setup, DB Schema, Header/Footer, POCs
+                                     
+WEEK 3: SECTOR & SERVICE PAGES ───► 6 Industry Pages, 6 Core Services, Products DB
+                                     
+WEEK 4: CASE STUDIES & INSIGHTS ──► Projects Engine, PDF Download Hub, Newsletters
+                                     
+WEEK 5: CRM & LINKEDIN INTEGRATION ► CRM Proxy, Lead Queue Retry Worker, LinkedIn Sync
+                                     
+WEEK 6: SEO / AEO & SCHEMAS ──────► JSON-LD Schema, Metas, Dynamic Sitemap, Speed
+                                     
+WEEK 7: QA & MOBILE HARDENING ────► Cross-Browser, Mobile UX, Security Audit, CWV
+                                     
+WEEK 8: UAT & REVISIONS ──────────► Client Review, Fact Sign-Off, Content Finalization
+                                     
+WEEK 9: GO-LIVE & DEPLOYMENT ─────► DNS Cutover, GA4/GSC Live Tracking, Post-Launch
+================================================================================
+    </div>
+
+    <!-- =========================================================
+         SECTION 24: ENTERPRISE CRM API ARCHITECTURE
+    ========================================================= -->
+    <div class="page-break"></div>
+    <h2>24. ENTERPRISE CRM API ARCHITECTURE</h2>
+    <p>Client leads generated across the website (RFQ forms, contact forms, newsletter popups, gated PDF downloads) must be processed securely without exposing CRM credentials or failing during external API downtime.</p>
+
+    <div class="diagram-box">
+[SERVER-SIDE CRM LEAD PROCESSING PIPELINE]
+
+┌────────────────────────┐
+│ Client Website Form    │ (User submits RFQ or Contact inquiry)
+└───────────┬────────────┘
+            │ (POST Payload: Name, Email, Phone, Scope, UTM Parameters)
+            ▼
+┌────────────────────────┐
+│ Next.js API Route      │ (`/api/lead` — Server-side validation & sanitization)
+└───────────┬────────────┘
+            │
+            ▼
+┌────────────────────────┐
+│ PostgreSQL Lead Queue  │ (Lead stored locally with `PENDING` status & unique UUID)
+└───────────┬────────────┘
+            │
+            ▼
+┌────────────────────────┐
+│ Server CRM Proxy       │ (Dispatches lead payload to Enterprise CRM API)
+└───────────┬────────────┘
+            │
+      ┌─────┴────────────────────────┐
+      │                              │
+(200 OK Response)             (API Downtime / Error)
+      │                              │
+      ▼                              ▼
+┌────────────────────────┐    ┌────────────────────────┐
+│ Mark Lead `SYNCED`     │    │ Mark Lead `FAILED`     │ (Retry worker retries 3x)
+└────────────────────────┘    └────────────────────────┘
+    </div>
+
+    <!-- =========================================================
+         SECTION 25: ANALYTICS & CONVERSION TRACKING
+    ========================================================= -->
+    <h2>25. ANALYTICS & CONVERSION TRACKING MATRIX</h2>
+    <p>To quantify commercial ROI, the platform incorporates full-funnel conversion tracking across Google Analytics 4, Search Console, and LinkedIn Insight Tag.</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Analytics Platform</th>
+                <th>Target Event Name</th>
+                <th>Trigger Action</th>
+                <th>Commercial Purpose</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Google Analytics 4</strong></td>
+                <td>`rfq_form_submit`</td>
+                <td>User completes Request for Quote form</td>
+                <td>Primary Lead Conversion</td>
+            </tr>
+            <tr>
+                <td><strong>Google Analytics 4</strong></td>
+                <td>`brochure_pdf_download`</td>
+                <td>User downloads technical PDF catalog</td>
+                <td>Secondary Interest Indicator</td>
+            </tr>
+            <tr>
+                <td><strong>Google Analytics 4</strong></td>
+                <td>`phone_click` / `email_click`</td>
+                <td>Clicking header/footer contact links</td>
+                <td>Direct Contact Intent</td>
+            </tr>
+            <tr>
+                <td><strong>Google Search Console</strong></td>
+                <td>`sitemap.xml` Indexing</td>
+                <td>Automated sitemap submission</td>
+                <td>Search Coverage Monitoring</td>
+            </tr>
+            <tr>
+                <td><strong>LinkedIn Insight Tag</strong></td>
+                <td>`Conversion_RFQ`</td>
+                <td>User reaches RFQ Thank-You page</td>
+                <td>LinkedIn B2B Campaign Attribution</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- =========================================================
+         SECTION 26: SEO & AEO IMPLEMENTATION GUIDE
+    ========================================================= -->
+    <h2>26. SEO & AEO TECHNICAL STANDARDS</h2>
+    <p>Search & AI Engine Optimization must be built into the core page architecture rather than retrofitted post-launch.</p>
+
+    <h3>A. Traditional SEO Standards</h3>
+    <ul>
+        <li><strong>Unique Meta Titles & Descriptions:</strong> Every page features customized `<title>` (under 60 chars) and `meta-description` (under 155 chars) targeting high-intent commercial keywords.</li>
+        <li><strong>Strict Heading Hierarchy:</strong> Exactly ONE `<h1>` per page, followed by logical `<h2>` and `<h3>` nesting.</li>
+        <li><strong>Canonical Tag Enforcement:</strong> Self-referencing `<link rel="canonical" href="...">` on all pages to prevent duplicate content indexing.</li>
+        <li><strong>Dynamic XML Sitemap:</strong> Auto-generated via `app/sitemap.ts` pulling live routes and dynamic database slugs.</li>
+    </ul>
+
+    <h3>B. AI Engine Optimization (AEO) Standards</h3>
+    <p>To rank in AI search tools (ChatGPT, Perplexity, Google Gemini), pages must incorporate structured, factual Q&A blocks addressing specific procurement queries (e.g., <em>"What PSL grades are required for offshore rig substructures in UAE?"</em>).</p>
+
+    <!-- =========================================================
+         SECTION 27: STRUCTURED DATA MATRIX
+    ========================================================= -->
+    <h2>27. STRUCTURED DATA / SCHEMA MATRIX</h2>
+    <p>All pages will output validated JSON-LD schema scripts to provide explicit machine-readable context to search engines.</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Page Type</th>
+                <th>Target Schema.org Type</th>
+                <th>Key Properties Included</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Global Site Header</strong></td>
+                <td>`Organization` & `LocalBusiness`</td>
+                <td>Legal Name, HFZ Sharjah Address, Geo Coordinates, ISO Certs, Contact Points.</td>
+            </tr>
+            <tr>
+                <td><strong>Global Website</strong></td>
+                <td>`WebSite` & `SearchAction`</td>
+                <td>Site URL, Internal Sitelinks Search Box target.</td>
+            </tr>
+            <tr>
+                <td><strong>Industry & Service Pages</strong></td>
+                <td>`Service` & `FAQPage`</td>
+                <td>Service Type, Provider, Area Served, Question & Answer MainEntity array.</td>
+            </tr>
+            <tr>
+                <td><strong>B2B Product Pages</strong></td>
+                <td>`Product`</td>
+                <td>Product Name, Image, Description, Category, Manufacturer.</td>
+            </tr>
+            <tr>
+                <td><strong>Case Study Pages</strong></td>
+                <td>`Article` / `TechArticle`</td>
+                <td>Headline, Image, DatePublished, Author, Publisher, ArticleBody.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- =========================================================
+         SECTION 28: PERFORMANCE & CORE WEB VITALS
+    ========================================================= -->
+    <div class="page-break"></div>
+    <h2>28. PERFORMANCE & CORE WEB VITALS CHECKLIST</h2>
+    <p>Industrial B2B clients demand fast page loads, particularly on mobile devices in low-connectivity field environments.</p>
+
+    <ul>
+        <li>[ ] <strong>Lighthouse Performance Target:</strong> &gt;90 score on Desktop and &gt;85 on Mobile.</li>
+        <li>[ ] <strong>Largest Contentful Paint (LCP):</strong> &lt;2.5 seconds.</li>
+        <li>[ ] <strong>First Input Delay (FID) / INP:</strong> &lt;100 milliseconds.</li>
+        <li>[ ] <strong>Cumulative Layout Shift (CLS):</strong> &lt;0.1.</li>
+        <li>[ ] <strong>Image Optimization:</strong> All images converted to WebP/AVIF format with explicit `width` and `height` dimensions.</li>
+        <li>[ ] <strong>Font Loading:</strong> `next/font` with `display: swap` to eliminate layout flash.</li>
+    </ul>
+
+    <!-- =========================================================
+         SECTION 29: SCOPE CREEP PROTECTION PROTOCOL
+    ========================================================= -->
+    <h2>29. SCOPE CREEP PROTECTION PROTOCOL</h2>
+    <p>To keep the project on schedule and protect profitability, any client request falling outside the signed quotation must follow the formal Change Control Protocol.</p>
+
+    <div class="diagram-box">
+[FORMAL CHANGE CONTROL PROTOCOL]
+
+┌────────────────────────┐
+│ Client Request Received│ (Client requests feature/page not in signed scope)
+└───────────┬────────────┘
+            │
+            ▼
+┌────────────────────────┐
+│ Scope Alignment Check  │ (Check request against Signed Quotation & SOW)
+└───────────┬────────────┘
+            │
+      ┌─────┴────────────────────────┐
+      │                              │
+(In Base Scope)              (Out of Base Scope)
+      │                              │
+      ▼                              ▼
+┌────────────────────────┐    ┌────────────────────────┐
+│ Execute Task           │    │ Issue Change Request   │ (Estimate Hours & Cost impact)
+└────────────────────────┘    └───────────┬────────────┘
+                                          │
+                                          ▼
+                               ┌────────────────────────┐
+                               │ Client Sign-Off        │ (Approved ➔ Execute | Rejected ➔ Shelved)
+                               └────────────────────────┘
+    </div>
+
+    <!-- =========================================================
+         SECTION 30: BLOCKER & DEPENDENCY MANAGEMENT
+    ========================================================= -->
+    <h2>30. BLOCKER & DEPENDENCY MANAGEMENT SYSTEM</h2>
+    <p>Blockers are classified using a traffic-light status system and reported immediately in daily updates and weekly reports.</p>
+
+    <ul>
+        <li><span class="status-badge status-blocked">🔴 BLOCKED</span> — Development CANNOT proceed without external dependency (e.g., Missing CRM API keys or DNS domain access).</li>
+        <li><span class="status-badge status-risk">🟡 AT RISK</span> — Milestone is delayed but an internal workaround exists (e.g., Client content approval pending; developer uses verified placeholder text).</li>
+        <li><span class="status-badge status-ontrack">🟢 ON TRACK</span> — Task is progressing strictly within schedule with zero dependencies.</li>
+    </ul>
+
+    <!-- =========================================================
+         SECTION 31: CLIENT VS DEVELOPER RACI MATRIX
+    ========================================================= -->
+    <h2>31. CLIENT VS DEVELOPER RACI MATRIX</h2>
+    <p>Clarifies explicit responsibilities (Responsible, Accountable, Consulted, Informed) to avoid operational confusion.</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Project Deliverable / Activity</th>
+                <th>Client Responsibility</th>
+                <th>Developer Responsibility</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Company Facts & ISO Certifications</strong></td>
+                <td><strong>Accountable & Responsible</strong> (Provides true facts)</td>
+                <td>Informed (Transcribes accurately)</td>
+            </tr>
+            <tr>
+                <td><strong>Product Specs & Yard Equipment Specs</strong></td>
+                <td><strong>Accountable & Responsible</strong> (Provides spec sheets)</td>
+                <td>Consulted (Formats copy)</td>
+            </tr>
+            <tr>
+                <td><strong>UI/UX Design & Component Architecture</strong></td>
+                <td>Consulted (Provides feedback)</td>
+                <td><strong>Accountable & Responsible</strong> (Designs & builds)</td>
+            </tr>
+            <tr>
+                <td><strong>Frontend & Backend Development</strong></td>
+                <td>Informed</td>
+                <td><strong>Accountable & Responsible</strong> (Engineers codebase)</td>
+            </tr>
+            <tr>
+                <td><strong>CRM Credentials & API Access</strong></td>
+                <td><strong>Accountable & Responsible</strong> (Issues API keys)</td>
+                <td>Responsible (Integrates proxy)</td>
+            </tr>
+            <tr>
+                <td><strong>LinkedIn Developer App Admin Approval</strong></td>
+                <td><strong>Accountable & Responsible</strong> (Grants OAuth)</td>
+                <td>Responsible (Builds sync engine)</td>
+            </tr>
+            <tr>
+                <td><strong>Final Content Sign-off</strong></td>
+                <td><strong>Accountable & Responsible</strong> (Signs off copy)</td>
+                <td>Informed (Deploys approved copy)</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- =========================================================
+         SECTION 32: PROJECT RISK REGISTER
+    ========================================================= -->
+    <div class="page-break"></div>
+    <h2>32. PROJECT RISK REGISTER & MITIGATION STRATEGY</h2>
+    <p>Identifies 13 technical, operational, and commercial risks along with pre-planned mitigation protocols.</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Risk Event Description</th>
+                <th>Probability</th>
+                <th>Impact</th>
+                <th>Pre-Planned Mitigation Strategy</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>1. Delayed Client Content</strong></td>
+                <td>High</td>
+                <td>High</td>
+                <td>Deploy verified technical fallback copy; maintain dev velocity; track in Weekly Report.</td>
+            </tr>
+            <tr>
+                <td><strong>2. Delayed Content Sign-Off</strong></td>
+                <td>Medium</td>
+                <td>High</td>
+                <td>Require written sign-off by Friday review; highlight blocked pages in Red status.</td>
+            </tr>
+            <tr>
+                <td><strong>3. CRM API Endpoint Downtime</strong></td>
+                <td>Medium</td>
+                <td>Medium</td>
+                <td>Build PostgreSQL Lead Queue; store leads locally; run automated background retry worker.</td>
+            </tr>
+            <tr>
+                <td><strong>4. LinkedIn API Permission Denial</strong></td>
+                <td>Medium</td>
+                <td>Medium</td>
+                <td>Pivot to Solution B (15-min scheduled cron polling) or Solution C (Admin portal upload).</td>
+            </tr>
+            <tr>
+                <td><strong>5. Scope Creep Requests</strong></td>
+                <td>High</td>
+                <td>Medium</td>
+                <td>Strictly enforce Change Control Protocol; issue formal cost/time estimates.</td>
+            </tr>
+            <tr>
+                <td><strong>6. AI Content Hallucinations</strong></td>
+                <td>Medium</td>
+                <td>High</td>
+                <td>Mandate strict human fact-checking workflow; client technical sign-off on all specs.</td>
+            </tr>
+            <tr>
+                <td><strong>7. Broken Old Website URLs</strong></td>
+                <td>Medium</td>
+                <td>High</td>
+                <td>Map legacy site URLs; configure 301 permanent redirects in `next.config.js`.</td>
+            </tr>
+            <tr>
+                <td><strong>8. Mobile Viewport Layout Breakage</strong></td>
+                <td>Low</td>
+                <td>High</td>
+                <td>Mobile-first Tailwind CSS implementation; daily testing on actual iOS/Android devices.</td>
+            </tr>
+            <tr>
+                <td><strong>9. Core Web Vitals Performance Drop</strong></td>
+                <td>Low</td>
+                <td>Medium</td>
+                <td>Automate WebP compression; use `next/font`; strict bundle size monitoring.</td>
+            </tr>
+            <tr>
+                <td><strong>10. Cross-Site Scripting (XSS) / Security</strong></td>
+                <td>Low</td>
+                <td>High</td>
+                <td>Sanitize all form inputs; use HTTP-only cookies; enforce Content Security Policy.</td>
+            </tr>
+            <tr>
+                <td><strong>11. Third-Party API Breaking Changes</strong></td>
+                <td>Low</td>
+                <td>Medium</td>
+                <td>Decouple frontend from API via server-side abstraction layer (`app/api/...`).</td>
+            </tr>
+            <tr>
+                <td><strong>12. DNS Migration Downtime</strong></td>
+                <td>Low</td>
+                <td>High</td>
+                <td>Set low DNS TTL 48 hours prior to launch; test staging environment thoroughly.</td>
+            </tr>
+            <tr>
+                <td><strong>13. Loss of Key Project Assets</strong></td>
+                <td>Low</td>
+                <td>High</td>
+                <td>Daily Git commits to private repository; automated database backups.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- =========================================================
+         SECTION 33: PRE-LAUNCH VERIFICATION CHECKLIST
+    ========================================================= -->
+    <h2>33. PRE-LAUNCH VERIFICATION CHECKLIST</h2>
+    <p>The website will not be pointed to the live domain until every item on this checklist passes verification.</p>
+
+    <h3>A. Content & Factual Accuracy</h3>
+    <ul>
+        <li>[ ] All page copy approved in writing by Al Nawras Steel technical team.</li>
+        <li>[ ] Zero placeholder text ("Lorem Ipsum"), zero unverified machinery claims, zero fake client reviews.</li>
+        <li>[ ] All downloadable PDF catalogs link to valid files.</li>
+    </ul>
+
+    <h3>B. Technical & Security</h3>
+    <ul>
+        <li>[ ] SSL Certificate active (`https://www.alnawrassteel.me`).</li>
+        <li>[ ] All form inputs sanitized; CORS policy configured; API keys secured in environment variables.</li>
+        <li>[ ] `next.config.js` includes all 301 redirects from legacy website URLs.</li>
+    </ul>
+
+    <h3>C. Integrations & Analytics</h3>
+    <ul>
+        <li>[ ] CRM API test lead submitted and successfully verified in client CRM dashboard.</li>
+        <li>[ ] LinkedIn feed component displaying verified company posts cleanly.</li>
+        <li>[ ] GA4 real-time tracking verified; GSC sitemap submitted; LinkedIn Insight Tag active.</li>
+    </ul>
+
+    <!-- =========================================================
+         SECTION 34: FINAL OPERATING PRINCIPLES
+    ========================================================= -->
+    <h2>34. 14 GOLDEN OPERATING PRINCIPLES</h2>
+    <ol>
+        <li><strong>Never publish unverified company facts.</strong> Accuracy overrides copywriting flair.</li>
+        <li><strong>AI is a drafting tool, not a source of truth.</strong> Human verification is mandatory.</li>
+        <li><strong>Client sign-off is required for all technical copy.</strong> Protect buyer trust.</li>
+        <li><strong>Zero doorway pages or fake locations.</strong> Build high-value, unique industry landing pages.</li>
+        <li><strong>Engineered reusable component systems.</strong> Avoid duplicate inline code.</li>
+        <li><strong>Test risky integrations early.</strong> Execute CRM & LinkedIn POCs in Week 2.</li>
+        <li><strong>Document every scope adjustment.</strong> Verbal agreements are invalid until logged.</li>
+        <li><strong>Maintain traffic-light blocker visibility.</strong> Report red blockers immediately.</li>
+        <li><strong>Deliver 1 Weekly Progress Report every Friday without fail.</strong></li>
+        <li><strong>Maintain 3 weekly meetings (Mon/Wed/Fri).</strong> Keep sprints disciplined.</li>
+        <li><strong>Never expose API keys or credentials in client-side JS bundles.</strong> Use server proxies.</li>
+        <li><strong>Strictly enforce Change Control Protocol for out-of-scope requests.</strong></li>
+        <li><strong>Prioritize Core Web Vitals and mobile performance above heavy animations.</strong></li>
+        <li><strong>The signed quotation and repository specs remain the single source of technical truth.</strong></li>
+    </ol>
+
+    <!-- =========================================================
+         IMMEDIATE ACTIONS BEFORE MONDAY
+    ========================================================= -->
+    <div class="page-break"></div>
+    <h2>IMMEDIATE ACTIONS BEFORE MONDAY KICKOFF</h2>
+    <p>To maximize momentum prior to the official Monday start date, complete the following pre-kickoff checklist:</p>
+
+    <div class="alert-important">
+        <strong>PRE-KICKOFF PREPARATION CHECKLIST:</strong>
+        <ul style="margin-top: 8px; margin-bottom: 0;">
+            <li>[ ] <strong>Finalize Meeting Schedule:</strong> Send Google Calendar invites to Al Nawras management for Monday Kickoff (10:00 AM GST), Wednesday Sync, and Friday Review.</li>
+            <li>[ ] <strong>Prepare Day 1 Access Request Pack:</strong> Package the Access Checklist table into a clean PDF/email ready to send during the Monday meeting.</li>
+            <li>[ ] <strong>Set Up Communication Channels:</strong> Create the dedicated WhatsApp project group and invite client stakeholders.</li>
+            <li>[ ] <strong>Prepare Kickoff Presentation Slide Deck:</strong> Summarize scope, 9-week visual roadmap, and content verification workflow for Monday's meeting.</li>
+            <li>[ ] <strong>Initialize Local Staging Repository:</strong> Verify Next.js 14, Tailwind CSS, Prisma, and PostgreSQL local dev environments are operational.</li>
+        </ul>
+    </div>
+
+    <div style="margin-top: 30px; border-top: 2px solid #0f172a; padding-top: 12px; font-size: 8pt; color: #64748b; text-align: center;">
+        AL NAWRAS STEEL MIDDLE EAST FZC • TECHNICAL DECISIONS & EXECUTION HANDBOOK<br>
+        CONFIDENTIAL & PROPRIETARY — PREPARED FOR INTERNAL PROJECT MANAGEMENT & CLIENT ALIGNMENT
+    </div>
+
+</body>
+</html>
