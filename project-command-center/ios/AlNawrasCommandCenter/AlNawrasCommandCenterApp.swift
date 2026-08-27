@@ -8,16 +8,26 @@ public struct AlNawrasCommandCenterApp: App {
     @StateObject private var speechManager = SpeechRecognizerManager()
     @StateObject private var notificationManager = NotificationManager()
 
+    @State private var isShowingSplash: Bool = true
+
     public init() {}
 
     public var body: some Scene {
         WindowGroup {
-            MainTabView()
-                .environmentObject(apiService)
-                .environmentObject(networkMonitor)
-                .environmentObject(offlineManager)
-                .environmentObject(speechManager)
-                .environmentObject(notificationManager)
+            ZStack {
+                MainTabView()
+                    .environmentObject(apiService)
+                    .environmentObject(networkMonitor)
+                    .environmentObject(offlineManager)
+                    .environmentObject(speechManager)
+                    .environmentObject(notificationManager)
+
+                if isShowingSplash {
+                    SplashScreenView(isShowingSplash: $isShowingSplash)
+                        .transition(.opacity.combined(with: .scale(scale: 1.05)))
+                        .zIndex(1)
+                }
+            }
         }
     }
 }
