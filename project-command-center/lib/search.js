@@ -1,21 +1,32 @@
-const { readDb } = require('./store');
+const {
+  getMemories,
+  getDoubts,
+  getDecisions,
+  getTasks,
+  getMeetings,
+  getRisks
+} = require('./neon_store');
 const { getIndexedPages } = require('./pdf_indexer');
 
-function searchEverything(query) {
+async function searchEverythingAsync(query) {
   if (!query || typeof query !== 'string' || query.trim() === '') {
     return { query: '', results: [] };
   }
 
   const q = query.toLowerCase().trim();
-  const db = readDb();
+  const memories = await getMemories();
+  const doubts = await getDoubts();
+  const decisions = await getDecisions();
+  const tasks = await getTasks();
+  const meetings = await getMeetings();
+  const risks = await getRisks();
   const handbookPages = getIndexedPages();
   const results = [];
 
-  // Helper matching function
   const matches = (text) => text && typeof text === 'string' && text.toLowerCase().includes(q);
 
-  // 1. Search Project Memory
-  (db.memories || []).forEach(m => {
+  // 1. Search Memories
+  (memories || []).forEach(m => {
     if (matches(m.title) || matches(m.content) || matches(m.problem) || matches(m.solution) || (m.tags && m.tags.some(t => matches(t)))) {
       results.push({
         id: m.id,
@@ -31,8 +42,8 @@ function searchEverything(query) {
     }
   });
 
-  // 2. Search Doubts & Solutions
-  (db.doubts || []).forEach(d => {
+  // 2. Search Doubts
+  (doubts || []).forEach(d => {
     if (matches(d.question) || matches(d.answer) || matches(d.problem) || matches(d.finalSolution) || matches(d.context)) {
       results.push({
         id: d.id,
@@ -49,7 +60,7 @@ function searchEverything(query) {
   });
 
   // 3. Search Decisions
-  (db.decisions || []).forEach(dec => {
+  (decisions || []).forEach(dec => {
     if (matches(dec.decision) || matches(dec.reason) || matches(dec.impact)) {
       results.push({
         id: dec.id,
@@ -66,7 +77,7 @@ function searchEverything(query) {
   });
 
   // 4. Search Tasks
-  (db.tasks || []).forEach(t => {
+  (tasks || []).forEach(t => {
     if (matches(t.title) || matches(t.description) || matches(t.notes) || matches(t.category)) {
       results.push({
         id: t.id,
@@ -83,7 +94,7 @@ function searchEverything(query) {
   });
 
   // 5. Search Meetings
-  (db.meetings || []).forEach(mtg => {
+  (meetings || []).forEach(mtg => {
     if (matches(mtg.title) || matches(mtg.discussion) || matches(mtg.decisions) || matches(mtg.actionItems)) {
       results.push({
         id: mtg.id,
@@ -99,8 +110,8 @@ function searchEverything(query) {
     }
   });
 
-  // 6. Search Risks & Blockers
-  (db.risks || []).forEach(r => {
+  // 6. Search Risks
+  (risks || []).forEach(r => {
     if (matches(r.risk) || matches(r.mitigation) || matches(r.owner)) {
       results.push({
         id: r.id,
@@ -116,7 +127,7 @@ function searchEverything(query) {
     }
   });
 
-  // 7. Search Indexed Handbook PDF Pages
+  // 7. Search Handbook PDF Pages
   (handbookPages || []).forEach(p => {
     if (matches(p.section) || matches(p.content)) {
       results.push({
@@ -141,5 +152,5 @@ function searchEverything(query) {
 }
 
 module.exports = {
-  searchEverything
+  searchEverything: searchEverythingAsync
 };

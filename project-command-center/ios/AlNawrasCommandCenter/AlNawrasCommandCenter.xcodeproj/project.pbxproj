@@ -1,0 +1,239 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		110000012800000100000001 /* AlNawrasCommandCenterApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110000012800000000000001 /* AlNawrasCommandCenterApp.swift */; };
+		110000012800000100000002 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110000012800000000000002 /* Models.swift */; };
+		110000012800000100000003 /* APIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110000012800000000000003 /* APIService.swift */; };
+		110000012800000100000004 /* NetworkMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110000012800000000000004 /* NetworkMonitor.swift */; };
+		110000012800000100000005 /* OfflineQueueManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110000012800000000000005 /* OfflineQueueManager.swift */; };
+		110000012800000100000006 /* SpeechRecognizerManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110000012800000000000006 /* SpeechRecognizerManager.swift */; };
+		110000012800000100000007 /* NotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110000012800000000000007 /* NotificationManager.swift */; };
+		110000012800000100000008 /* MainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110000012800000000000008 /* MainTabView.swift */; };
+		110000012800000100000009 /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110000012800000000000009 /* DashboardView.swift */; };
+		110000012800000100000010 /* TasksView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110000012800000000000010 /* TasksView.swift */; };
+		110000012800000100000011 /* MemoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110000012800000000000011 /* MemoryView.swift */; };
+		110000012800000100000012 /* AiAssistantView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110000012800000000000012 /* AiAssistantView.swift */; };
+		110000012800000100000013 /* StuckModeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110000012800000000000013 /* StuckModeView.swift */; };
+		110000012800000100000014 /* PDFKitView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110000012800000000000014 /* PDFKitView.swift */; };
+		110000012800000100000015 /* MeetingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110000012800000000000015 /* MeetingsView.swift */; };
+		110000012800000100000016 /* SubModulesViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110000012800000000000016 /* SubModulesViews.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		110000012800000000000001 /* AlNawrasCommandCenterApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlNawrasCommandCenterApp.swift; sourceTree = "<group>"; };
+		110000012800000000000002 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models/Models.swift; sourceTree = "<group>"; };
+		110000012800000000000003 /* APIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/APIService.swift; sourceTree = "<group>"; };
+		110000012800000000000004 /* NetworkMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/NetworkMonitor.swift; sourceTree = "<group>"; };
+		110000012800000000000005 /* OfflineQueueManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/OfflineQueueManager.swift; sourceTree = "<group>"; };
+		110000012800000000000006 /* SpeechRecognizerManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/SpeechRecognizerManager.swift; sourceTree = "<group>"; };
+		110000012800000000000007 /* NotificationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/NotificationManager.swift; sourceTree = "<group>"; };
+		110000012800000000000008 /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/MainTabView.swift; sourceTree = "<group>"; };
+		110000012800000000000009 /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/DashboardView.swift; sourceTree = "<group>"; };
+		110000012800000000000010 /* TasksView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/TasksView.swift; sourceTree = "<group>"; };
+		110000012800000000000011 /* MemoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/MemoryView.swift; sourceTree = "<group>"; };
+		110000012800000000000012 /* AiAssistantView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/AiAssistantView.swift; sourceTree = "<group>"; };
+		110000012800000000000013 /* StuckModeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/StuckModeView.swift; sourceTree = "<group>"; };
+		110000012800000000000014 /* PDFKitView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/PDFKitView.swift; sourceTree = "<group>"; };
+		110000012800000000000015 /* MeetingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/MeetingsView.swift; sourceTree = "<group>"; };
+		110000012800000000000016 /* SubModulesViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/SubModulesViews.swift; sourceTree = "<group>"; };
+		110000012800000000000099 /* AlNawrasCommandCenter.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AlNawrasCommandCenter.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		1100000128000000000000F1 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		1100000128000000000000G1 = {
+			isa = PBXGroup;
+			children = (
+				110000012800000000000001 /* AlNawrasCommandCenterApp.swift */,
+				110000012800000000000002 /* Models.swift */,
+				110000012800000000000003 /* APIService.swift */,
+				110000012800000000000004 /* NetworkMonitor.swift */,
+				110000012800000000000005 /* OfflineQueueManager.swift */,
+				110000012800000000000006 /* SpeechRecognizerManager.swift */,
+				110000012800000000000007 /* NotificationManager.swift */,
+				110000012800000000000008 /* MainTabView.swift */,
+				110000012800000000000009 /* DashboardView.swift */,
+				110000012800000000000010 /* TasksView.swift */,
+				110000012800000000000011 /* MemoryView.swift */,
+				110000012800000000000012 /* AiAssistantView.swift */,
+				110000012800000000000013 /* StuckModeView.swift */,
+				110000012800000000000014 /* PDFKitView.swift */,
+				110000012800000000000015 /* MeetingsView.swift */,
+				110000012800000000000016 /* SubModulesViews.swift */,
+				110000012800000000000099 /* AlNawrasCommandCenter.app */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		1100000128000000000000T1 /* AlNawrasCommandCenter */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1100000128000000000000CL /* Build configuration list for PBXNativeTarget "AlNawrasCommandCenter" */;
+			buildPhases = (
+				1100000128000000000000S1 /* Sources */,
+				1100000128000000000000F1 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = AlNawrasCommandCenter;
+			productName = AlNawrasCommandCenter;
+			productReference = 110000012800000000000099 /* AlNawrasCommandCenter.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		1100000128000000000000P1 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					1100000128000000000000T1 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+				};
+			};
+			buildConfigurationList = 1100000128000000000000PCL /* Build configuration list for PBXProject "AlNawrasCommandCenter" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 1100000128000000000000G1;
+			productRefGroup = 1100000128000000000000G1;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				1100000128000000000000T1 /* AlNawrasCommandCenter */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		1100000128000000000000S1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				110000012800000100000001 /* AlNawrasCommandCenterApp.swift in Sources */,
+				110000012800000100000002 /* Models.swift in Sources */,
+				110000012800000100000003 /* APIService.swift in Sources */,
+				110000012800000100000004 /* NetworkMonitor.swift in Sources */,
+				110000012800000100000005 /* OfflineQueueManager.swift in Sources */,
+				110000012800000100000006 /* SpeechRecognizerManager.swift in Sources */,
+				110000012800000100000007 /* NotificationManager.swift in Sources */,
+				110000012800000100000008 /* MainTabView.swift in Sources */,
+				110000012800000100000009 /* DashboardView.swift in Sources */,
+				110000012800000100000010 /* TasksView.swift in Sources */,
+				110000012800000100000011 /* MemoryView.swift in Sources */,
+				110000012800000100000012 /* AiAssistantView.swift in Sources */,
+				110000012800000100000013 /* StuckModeView.swift in Sources */,
+				110000012800000100000014 /* PDFKitView.swift in Sources */,
+				110000012800000100000015 /* MeetingsView.swift in Sources */,
+				110000012800000100000016 /* SubModulesViews.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		1100000128000000000000C1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Command Center";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Microphone access is required for voice note dictation.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Speech recognition is required to convert voice notes to editable text.";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.alnawras.commandcenter;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		1100000128000000000000C2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Command Center";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Microphone access is required for voice note dictation.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Speech recognition is required to convert voice notes to editable text.";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.alnawras.commandcenter;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		1100000128000000000000P1C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				SDKROOT = iphoneos;
+			};
+			name = Debug;
+		};
+		1100000128000000000000P2C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				SDKROOT = iphoneos;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1100000128000000000000CL /* Build configuration list for PBXNativeTarget "AlNawrasCommandCenter" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1100000128000000000000C1 /* Debug */,
+				1100000128000000000000C2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		1100000128000000000000PCL /* Build configuration list for PBXProject "AlNawrasCommandCenter" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1100000128000000000000P1C /* Debug */,
+				1100000128000000000000P2C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 1100000128000000000000P1 /* Project object */;
+}

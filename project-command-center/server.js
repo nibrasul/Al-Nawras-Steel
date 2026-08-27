@@ -1,3 +1,4 @@
+require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const path = require('path');
@@ -7,11 +8,9 @@ const os = require('os');
 let qrcodeTerminal = null;
 try {
   qrcodeTerminal = require('qrcode-terminal');
-} catch (e) {
-  // qrcode-terminal optional fallback
-}
+} catch (e) {}
 
-const { readDb, writeDb, DB_PATH } = require('./lib/store');
+const neonStore = require('./lib/neon_store');
 const { indexPdfPages, getIndexedPages } = require('./lib/pdf_indexer');
 const { searchEverything } = require('./lib/search');
 const { askAssistant } = require('./lib/ai_assistant');
@@ -29,7 +28,6 @@ function broadcastEvent(eventType, payload = {}) {
   sseClients.forEach(res => res.write(data));
 }
 
-// Function to detect local IPv4 network address
 function getLanIp() {
   const interfaces = os.networkInterfaces();
   for (const devName in interfaces) {
@@ -44,23 +42,28 @@ function getLanIp() {
   return '127.0.0.1';
 }
 
-// CORS policy
 app.use(cors());
 app.use(express.json());
 
 // Serve static frontend UI, PWA manifest, service worker, and PDF handbook
 app.use(express.static(path.join(__dirname, 'public')));
 
-// Initialize PDF indexing on boot
+// Boot initialization: ensure Neon tables exist and PDF index loaded
+neonStore.initNeonTables().catch(err => console.error('[Server] Neon initialization error:', err));
 indexPdfPages();
 
 // -------------------------------------------------------------
-// 1. HEALTH & DASHBOARD API
+// V1 API ROUTER (/api/v1)
 // -------------------------------------------------------------
-app.get('/api/health', (req, res) => {
+const v1Router = express.Router();
+
+// 1. Health & Status
+v1Router.get('/health', async (req, res) => {
   res.json({
     status: 'OK',
     system: 'Al Nawras Steel Project Command Center',
+    database: 'Neon PostgreSQL (Primary)',
+    version: 'v1',
     port: PORT,
     host: HOST,
     lanIp: getLanIp(),
@@ -68,78 +71,25 @@ app.get('/api/health', (req, res) => {
   });
 });
 
-app.get('/api/dashboard', (req, res) => {
-  const db = readDb();
-  const tasks = db.tasks || [];
-  const doubts = db.doubts || [];
-  const memories = db.memories || [];
-  const meetings = db.meetings || [];
-  const risks = db.risks || [];
-  const dependencies = db.dependencies || [];
-  const reports = db.reports || [];
-  const decisions = db.decisions || [];
-  const contentItems = db.contentItems || [];
-
-  const completedTasks = tasks.filter(t => t.status === 'COMPLETED').length;
-  const totalTasks = tasks.length;
-  const progressPercent = totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 68;
-
-  const openDoubts = doubts.filter(d => d.status === 'OPEN' || d.status === 'INVESTIGATING').length;
-  const resolvedDoubts = doubts.filter(d => d.status === 'SOLVED').length;
-  const openBlockers = risks.filter(r => r.status === 'OPEN' && (r.severity === 'CRITICAL' || r.severity === 'HIGH')).length;
-  const pendingApprovals = contentItems.filter(c => c.clientReview === 'PENDING').length;
-  const upcomingMeetings = meetings.filter(m => m.status === 'UPCOMING').length;
-  const clientDependencies = dependencies.filter(d => d.status === 'REQUESTED' || d.status === 'BLOCKED').length;
-
-  // Mask sensitive credentials in config responses
-  const safeCrmConfig = {
-    ...db.crmConfig,
-    endpoint: db.crmConfig?.endpoint ? '••••••••' : '',
-    hasCredentials: Boolean(db.crmConfig?.endpoint)
-  };
-
-  const safeLinkedinConfig = {
-    ...db.linkedinConfig,
-    hasAuthToken: Boolean(db.linkedinConfig?.hasAuthToken)
-  };
-
-  res.json({
-    settings: db.settings,
-    progressPercent,
-    stats: {
-      totalTasks,
-      completedTasks,
-      pendingTasks: totalTasks - completedTasks,
-      openDoubts,
-      resolvedDoubts,
-      totalMemories: memories.length,
-      verifiedMemories: memories.filter(m => m.verificationStatus === 'CLIENT_CONFIRMED').length,
-      openBlockers,
-      clientDependencies,
-      pendingApprovals,
-      upcomingMeetings,
-      totalDecisions: decisions.length,
-      totalReports: reports.length
-    },
-    recentTasks: tasks.slice(0, 10),
-    recentMemories: memories.slice(0, 10),
-    recentDoubts: doubts.slice(0, 10),
-    recentDecisions: decisions.slice(0, 5),
-    crmConfig: safeCrmConfig,
-    linkedinConfig: safeLinkedinConfig
-  });
+// 2. Dashboard Metrics
+v1Router.get('/dashboard', async (req, res) => {
+  try {
+    const data = await neonStore.getDashboardData();
+    res.json(data);
+  } catch (err) {
+    console.error('Error fetching dashboard from Neon:', err);
+    res.status(500).json({ error: 'Failed to retrieve project metrics' });
+  }
 });
 
-// -------------------------------------------------------------
-// 2. REAL-TIME SERVER-SENT EVENTS (SSE) & BATCH SYNC
-// -------------------------------------------------------------
-app.get('/api/events', (req, res) => {
+// 3. Real-Time SSE Stream
+v1Router.get('/events', (req, res) => {
   res.setHeader('Content-Type', 'text/event-stream');
   res.setHeader('Cache-Control', 'no-cache');
   res.setHeader('Connection', 'keep-alive');
   res.flushHeaders();
 
-  res.write(`data: ${JSON.stringify({ type: 'CONNECTED', timestamp: new Date().toISOString() })}\n\n`);
+  res.write(`data: ${JSON.stringify({ type: 'CONNECTED', database: 'Neon PostgreSQL', timestamp: new Date().toISOString() })}\n\n`);
   sseClients.push(res);
 
   req.on('close', () => {
@@ -147,500 +97,447 @@ app.get('/api/events', (req, res) => {
   });
 });
 
-app.post('/api/sync/batch', (req, res) => {
+// 4. Batch Offline Sync
+v1Router.post('/sync/batch', async (req, res) => {
   const { operations } = req.body;
   if (!Array.isArray(operations)) {
-    return res.status(400).json({ error: 'Operations array is required' });
+    return res.status(400).json({ error: 'Validation Error: operations array is required' });
   }
 
-  const db = readDb();
   let syncCount = 0;
+  try {
+    for (const op of operations) {
+      const { entityType, action, payload } = op;
+      if (!payload || !payload.title && !payload.question && !payload.decision && !payload.item) continue;
 
-  operations.forEach(op => {
-    const { entityType, action, payload } = op;
-    if (!payload) return;
-
-    if (entityType === 'task') {
-      if (action === 'create') {
-        const exists = (db.tasks || []).some(t => t.id === payload.id || t.title === payload.title);
-        if (!exists) {
-          const newTask = {
-            id: payload.id || `TSK-${String((db.tasks || []).length + 1).padStart(3, '0')}`,
-            status: payload.status || 'TODO',
-            priority: payload.priority || 'MEDIUM',
-            dueDate: payload.dueDate || new Date(Date.now() + 7 * 86400000).toISOString().split('T')[0],
-            category: payload.category || 'General',
-            ...payload
-          };
-          db.tasks = [newTask, ...(db.tasks || [])];
-          syncCount++;
-        }
-      }
-    } else if (entityType === 'doubt') {
-      if (action === 'create') {
-        const exists = (db.doubts || []).some(d => d.id === payload.id || d.question === payload.question);
-        if (!exists) {
-          const newDoubt = {
-            id: payload.id || `DBT-${String((db.doubts || []).length + 1).padStart(3, '0')}`,
-            createdDate: new Date().toISOString(),
-            status: payload.status || 'OPEN',
-            priority: payload.priority || 'MEDIUM',
-            ...payload
-          };
-          db.doubts = [newDoubt, ...(db.doubts || [])];
-          syncCount++;
-        }
-      }
-    } else if (entityType === 'memory') {
-      if (action === 'create') {
-        const exists = (db.memories || []).some(m => m.id === payload.id || m.title === payload.title);
-        if (!exists) {
-          const newMem = {
-            id: payload.id || `MEM-${String((db.memories || []).length + 1).padStart(3, '0')}`,
-            createdDate: new Date().toISOString(),
-            updatedDate: new Date().toISOString(),
-            verificationStatus: payload.verificationStatus || 'INTERNALLY_VERIFIED',
-            clientConfirmed: false,
-            tags: [],
-            ...payload
-          };
-          db.memories = [newMem, ...(db.memories || [])];
-          syncCount++;
-        }
-      }
-    } else if (entityType === 'decision') {
-      if (action === 'create') {
-        const exists = (db.decisions || []).some(d => d.id === payload.id || d.decision === payload.decision);
-        if (!exists) {
-          const newDec = {
-            id: payload.id || `DEC-${String((db.decisions || []).length + 1).padStart(3, '0')}`,
-            date: payload.date || new Date().toISOString().split('T')[0],
-            approvedBy: payload.approvedBy || 'Client',
-            ...payload
-          };
-          db.decisions = [newDec, ...(db.decisions || [])];
-          syncCount++;
-        }
+      if (entityType === 'task' && action === 'create') {
+        const id = payload.id || `TSK-${Date.now()}`;
+        await neonStore.upsertTask({ id, ...payload });
+        syncCount++;
+      } else if (entityType === 'doubt' && action === 'create') {
+        const id = payload.id || `DBT-${Date.now()}`;
+        await neonStore.upsertDoubt({ id, ...payload });
+        syncCount++;
+      } else if (entityType === 'memory' && action === 'create') {
+        const id = payload.id || `MEM-${Date.now()}`;
+        await neonStore.upsertMemory({ id, ...payload });
+        syncCount++;
+      } else if (entityType === 'decision' && action === 'create') {
+        const id = payload.id || `DEC-${Date.now()}`;
+        await neonStore.upsertDecision({ id, ...payload });
+        syncCount++;
       }
     }
-  });
 
-  if (syncCount > 0) {
-    writeDb(db);
-    broadcastEvent('DATA_MUTATED', { syncCount });
+    if (syncCount > 0) {
+      broadcastEvent('DATA_MUTATED', { syncCount });
+    }
+
+    res.json({ success: true, processedCount: syncCount });
+  } catch (err) {
+    console.error('Batch sync error:', err);
+    res.status(500).json({ error: 'Batch synchronization failed' });
   }
-
-  res.json({ success: true, processedCount: syncCount });
 });
 
-// -------------------------------------------------------------
-// 3. SEARCH EVERYTHING API
-// -------------------------------------------------------------
-app.get('/api/search', (req, res) => {
-  const query = req.query.q || '';
-  const searchResults = searchEverything(query);
+// 5. Search Everything
+v1Router.get('/search', async (req, res) => {
+  const queryStr = req.query.q || '';
+  const searchResults = await searchEverything(queryStr);
   res.json(searchResults);
 });
 
-// -------------------------------------------------------------
-// 4. AI ASSISTANT & STUCK MODE API
-// -------------------------------------------------------------
-app.post('/api/ai/ask', (req, res) => {
+// 6. AI Assistant & Stuck Mode
+v1Router.post('/ai/ask', async (req, res) => {
   const { question, context } = req.body;
-  const response = askAssistant(question, false, context || {});
-  res.json(response);
-});
-
-app.post('/api/ai/stuck', (req, res) => {
-  const { problem, context } = req.body;
-  const response = askAssistant(problem, true, context || {});
-  res.json(response);
-});
-
-// -------------------------------------------------------------
-// 5. NOTIFICATIONS & TIMELINE API
-// -------------------------------------------------------------
-app.get('/api/notifications', (req, res) => {
-  const db = readDb();
-  const tasks = db.tasks || [];
-  const risks = db.risks || [];
-  const dependencies = db.dependencies || [];
-  const doubts = db.doubts || [];
-  const meetings = db.meetings || [];
-  const notifications = [];
-
-  const todayStr = new Date().toISOString().split('T')[0];
-
-  // Overdue tasks
-  tasks.filter(t => t.status !== 'COMPLETED' && t.dueDate && t.dueDate < todayStr).forEach(t => {
-    notifications.push({
-      id: `NOTIF-TSK-${t.id}`,
-      type: 'OVERDUE_TASK',
-      title: `Overdue Task: ${t.title}`,
-      message: `Task is past due date (${t.dueDate}). Priority: ${t.priority}`,
-      severity: 'HIGH',
-      linkTab: 'tasks',
-      date: t.dueDate
-    });
-  });
-
-  // Open Blockers
-  risks.filter(r => r.status === 'OPEN' && (r.severity === 'CRITICAL' || r.severity === 'HIGH')).forEach(r => {
-    notifications.push({
-      id: `NOTIF-RSK-${r.id}`,
-      type: 'BLOCKER',
-      title: `Critical Blocker: ${r.risk}`,
-      message: `Mitigation: ${r.mitigation} (Owner: ${r.owner})`,
-      severity: 'CRITICAL',
-      linkTab: 'risks',
-      date: todayStr
-    });
-  });
-
-  // Client Dependencies
-  dependencies.filter(d => d.status === 'REQUESTED' || d.status === 'BLOCKED').forEach(d => {
-    notifications.push({
-      id: `NOTIF-DEP-${d.id}`,
-      type: 'CLIENT_DEPENDENCY',
-      title: `Pending Client Item: ${d.item}`,
-      message: `Responsible: ${d.responsiblePerson} (Requested: ${d.dateRequested})`,
-      severity: 'MEDIUM',
-      linkTab: 'dependencies',
-      date: d.dateRequested
-    });
-  });
-
-  // Open Doubts
-  doubts.filter(d => d.status === 'OPEN').forEach(d => {
-    notifications.push({
-      id: `NOTIF-DBT-${d.id}`,
-      type: 'OPEN_DOUBT',
-      title: `Open Doubt: ${d.question}`,
-      message: d.context || 'Awaiting investigation.',
-      severity: 'MEDIUM',
-      linkTab: 'doubts',
-      date: d.createdDate
-    });
-  });
-
-  // Upcoming Meetings
-  meetings.filter(m => m.status === 'UPCOMING').forEach(m => {
-    notifications.push({
-      id: `NOTIF-MTG-${m.id}`,
-      type: 'UPCOMING_MEETING',
-      title: `Upcoming Meeting: ${m.title}`,
-      message: `${m.date} at ${m.time}`,
-      severity: 'LOW',
-      linkTab: 'meetings',
-      date: m.date
-    });
-  });
-
-  res.json({
-    count: notifications.length,
-    notifications
-  });
-});
-
-app.get('/api/timeline', (req, res) => {
-  const db = readDb();
-  const timeline = [];
-
-  (db.decisions || []).forEach(dec => {
-    timeline.push({
-      id: dec.id,
-      date: dec.date,
-      type: 'DECISION',
-      title: dec.decision,
-      detail: `Approved by: ${dec.approvedBy} • Impact: ${dec.impact}`,
-      pdfPage: dec.pdfPage || null
-    });
-  });
-
-  (db.tasks || []).forEach(t => {
-    timeline.push({
-      id: t.id,
-      date: t.dueDate,
-      type: 'TASK',
-      title: `Task (${t.status}): ${t.title}`,
-      detail: t.description,
-      pdfPage: null
-    });
-  });
-
-  (db.doubts || []).forEach(d => {
-    if (d.resolvedDate) {
-      timeline.push({
-        id: d.id,
-        date: d.resolvedDate.split('T')[0],
-        type: 'SOLUTION',
-        title: `Solved Doubt: ${d.question}`,
-        detail: d.finalSolution || d.answer,
-        pdfPage: d.pdfPage || null
-      });
-    }
-  });
-
-  (db.memories || []).forEach(m => {
-    timeline.push({
-      id: m.id,
-      date: m.createdDate ? m.createdDate.split('T')[0] : '2026-08-28',
-      type: 'MEMORY',
-      title: `Project Memory: ${m.title}`,
-      detail: m.content,
-      pdfPage: m.pdfPage || null
-    });
-  });
-
-  timeline.sort((a, b) => new Date(b.date) - new Date(a.date));
-  res.json(timeline);
-});
-
-// -------------------------------------------------------------
-// 6. CRUD API ENDPOINTS (TASKS, DOUBTS, MEMORIES, MEETINGS, DECISIONS, RISKS, DEPENDENCIES, CONTENT, SEO)
-// -------------------------------------------------------------
-app.get('/api/memories', (req, res) => {
-  res.json(readDb().memories || []);
-});
-
-app.post('/api/memories', (req, res) => {
-  const db = readDb();
-  const newMem = {
-    id: `MEM-${String((db.memories || []).length + 1).padStart(3, '0')}`,
-    createdDate: new Date().toISOString(),
-    updatedDate: new Date().toISOString(),
-    verificationStatus: 'INTERNALLY_VERIFIED',
-    clientConfirmed: false,
-    tags: [],
-    ...req.body
-  };
-  db.memories = [newMem, ...(db.memories || [])];
-  writeDb(db);
-  broadcastEvent('MEMORY_CREATED', newMem);
-  res.status(201).json(newMem);
-});
-
-app.get('/api/doubts', (req, res) => {
-  res.json(readDb().doubts || []);
-});
-
-app.post('/api/doubts', (req, res) => {
-  const db = readDb();
-  const newDoubt = {
-    id: `DBT-${String((db.doubts || []).length + 1).padStart(3, '0')}`,
-    createdDate: new Date().toISOString(),
-    status: 'OPEN',
-    priority: 'MEDIUM',
-    ...req.body
-  };
-  db.doubts = [newDoubt, ...(db.doubts || [])];
-  writeDb(db);
-  broadcastEvent('DOUBT_CREATED', newDoubt);
-  res.status(201).json(newDoubt);
-});
-
-app.put('/api/doubts/:id', (req, res) => {
-  const db = readDb();
-  const idx = (db.doubts || []).findIndex(d => d.id === req.params.id);
-  if (idx === -1) return res.status(404).json({ error: 'Doubt not found' });
-
-  if (req.body.status === 'SOLVED' && !db.doubts[idx].resolvedDate) {
-    req.body.resolvedDate = new Date().toISOString();
+  if (!question || typeof question !== 'string') {
+    return res.status(400).json({ error: 'Validation Error: question string is required' });
   }
-
-  db.doubts[idx] = { ...db.doubts[idx], ...req.body };
-  writeDb(db);
-  broadcastEvent('DOUBT_UPDATED', db.doubts[idx]);
-  res.json(db.doubts[idx]);
+  const response = await askAssistant(question, false, context || {});
+  res.json(response);
 });
 
-app.get('/api/tasks', (req, res) => {
-  res.json(readDb().tasks || []);
+v1Router.post('/ai/stuck', async (req, res) => {
+  const { problem, context } = req.body;
+  if (!problem || typeof problem !== 'string') {
+    return res.status(400).json({ error: 'Validation Error: problem description string is required' });
+  }
+  const response = await askAssistant(problem, true, context || {});
+  res.json(response);
 });
 
-app.post('/api/tasks', (req, res) => {
-  const db = readDb();
+// 7. Notifications & Timeline
+v1Router.get('/notifications', async (req, res) => {
+  try {
+    const tasks = await neonStore.getTasks();
+    const risks = await neonStore.getRisks();
+    const dependencies = await neonStore.getDependencies();
+    const doubts = await neonStore.getDoubts();
+    const meetings = await neonStore.getMeetings();
+    const notifications = [];
+
+    const todayStr = new Date().toISOString().split('T')[0];
+
+    tasks.filter(t => t.status !== 'COMPLETED' && t.dueDate && t.dueDate < todayStr).forEach(t => {
+      notifications.push({
+        id: `NOTIF-TSK-${t.id}`,
+        type: 'OVERDUE_TASK',
+        title: `Overdue Task: ${t.title}`,
+        message: `Task is past due date (${t.dueDate}). Priority: ${t.priority}`,
+        severity: 'HIGH',
+        linkTab: 'tasks',
+        date: t.dueDate
+      });
+    });
+
+    risks.filter(r => r.status === 'OPEN' && (r.severity === 'CRITICAL' || r.severity === 'HIGH')).forEach(r => {
+      notifications.push({
+        id: `NOTIF-RSK-${r.id}`,
+        type: 'BLOCKER',
+        title: `Critical Blocker: ${r.risk}`,
+        message: `Mitigation: ${r.mitigation} (Owner: ${r.owner})`,
+        severity: 'CRITICAL',
+        linkTab: 'risks',
+        date: todayStr
+      });
+    });
+
+    dependencies.filter(d => d.status === 'REQUESTED' || d.status === 'BLOCKED').forEach(d => {
+      notifications.push({
+        id: `NOTIF-DEP-${d.id}`,
+        type: 'CLIENT_DEPENDENCY',
+        title: `Pending Client Item: ${d.item}`,
+        message: `Responsible: ${d.responsiblePerson} (Requested: ${d.dateRequested})`,
+        severity: 'MEDIUM',
+        linkTab: 'dependencies',
+        date: d.dateRequested
+      });
+    });
+
+    doubts.filter(d => d.status === 'OPEN').forEach(d => {
+      notifications.push({
+        id: `NOTIF-DBT-${d.id}`,
+        type: 'OPEN_DOUBT',
+        title: `Open Doubt: ${d.question}`,
+        message: d.context || 'Awaiting investigation.',
+        severity: 'MEDIUM',
+        linkTab: 'doubts',
+        date: d.createdDate
+      });
+    });
+
+    meetings.filter(m => m.status === 'UPCOMING').forEach(m => {
+      notifications.push({
+        id: `NOTIF-MTG-${m.id}`,
+        type: 'UPCOMING_MEETING',
+        title: `Upcoming Meeting: ${m.title}`,
+        message: `${m.date} at ${m.time}`,
+        severity: 'LOW',
+        linkTab: 'meetings',
+        date: m.date
+      });
+    });
+
+    res.json({ count: notifications.length, notifications });
+  } catch (err) {
+    res.status(500).json({ error: 'Failed to fetch notifications' });
+  }
+});
+
+v1Router.get('/timeline', async (req, res) => {
+  try {
+    const decisions = await neonStore.getDecisions();
+    const tasks = await neonStore.getTasks();
+    const doubts = await neonStore.getDoubts();
+    const memories = await neonStore.getMemories();
+    const timeline = [];
+
+    (decisions || []).forEach(dec => {
+      timeline.push({
+        id: dec.id,
+        date: dec.date,
+        type: 'DECISION',
+        title: dec.decision,
+        detail: `Approved by: ${dec.approvedBy} • Impact: ${dec.impact}`,
+        pdfPage: dec.pdfPage || null
+      });
+    });
+
+    (tasks || []).forEach(t => {
+      timeline.push({
+        id: t.id,
+        date: t.dueDate,
+        type: 'TASK',
+        title: `Task (${t.status}): ${t.title}`,
+        detail: t.description,
+        pdfPage: null
+      });
+    });
+
+    (doubts || []).forEach(d => {
+      if (d.resolvedDate) {
+        timeline.push({
+          id: d.id,
+          date: d.resolvedDate.split('T')[0],
+          type: 'SOLUTION',
+          title: `Solved Doubt: ${d.question}`,
+          detail: d.finalSolution || d.answer,
+          pdfPage: d.pdfPage || null
+        });
+      }
+    });
+
+    (memories || []).forEach(m => {
+      timeline.push({
+        id: m.id,
+        date: m.createdDate ? m.createdDate.split('T')[0] : '2026-08-28',
+        type: 'MEMORY',
+        title: `Project Memory: ${m.title}`,
+        detail: m.content,
+        pdfPage: m.pdfPage || null
+      });
+    });
+
+    timeline.sort((a, b) => new Date(b.date) - new Date(a.date));
+    res.json(timeline);
+  } catch (err) {
+    res.status(500).json({ error: 'Failed to build project timeline' });
+  }
+});
+
+// 8. CRUD ENTITY ENDPOINTS
+// TASKS
+v1Router.get('/tasks', async (req, res) => {
+  const tasks = await neonStore.getTasks();
+  res.json(tasks);
+});
+
+v1Router.post('/tasks', async (req, res) => {
+  const { title } = req.body;
+  if (!title || typeof title !== 'string') {
+    return res.status(400).json({ error: 'Validation Error: title is required' });
+  }
+  const existingTasks = await neonStore.getTasks();
   const newTask = {
-    id: `TSK-${String((db.tasks || []).length + 1).padStart(3, '0')}`,
+    id: req.body.id || `TSK-${String(existingTasks.length + 1).padStart(3, '0')}`,
     status: 'TODO',
     priority: 'MEDIUM',
     dueDate: new Date(Date.now() + 7 * 86400000).toISOString().split('T')[0],
     category: 'General',
     ...req.body
   };
-  db.tasks = [newTask, ...(db.tasks || [])];
-  writeDb(db);
-  broadcastEvent('TASK_CREATED', newTask);
-  res.status(201).json(newTask);
+  const created = await neonStore.upsertTask(newTask);
+  broadcastEvent('TASK_CREATED', created);
+  res.status(201).json(created);
 });
 
-app.put('/api/tasks/:id', (req, res) => {
-  const db = readDb();
-  const idx = (db.tasks || []).findIndex(t => t.id === req.params.id);
-  if (idx === -1) return res.status(404).json({ error: 'Task not found' });
+v1Router.patch('/tasks/:id', async (req, res) => {
+  const { id } = req.params;
+  const existingTasks = await neonStore.getTasks();
+  const found = existingTasks.find(t => t.id === id);
+  if (!found) return res.status(404).json({ error: `Task ${id} not found` });
 
-  db.tasks[idx] = { ...db.tasks[idx], ...req.body };
-  writeDb(db);
-  broadcastEvent('TASK_UPDATED', db.tasks[idx]);
-  res.json(db.tasks[idx]);
+  const updated = await neonStore.upsertTask({ ...found, ...req.body, id });
+  broadcastEvent('TASK_UPDATED', updated);
+  res.json(updated);
 });
 
-app.delete('/api/tasks/:id', (req, res) => {
-  const db = readDb();
-  db.tasks = (db.tasks || []).filter(t => t.id !== req.params.id);
-  writeDb(db);
+v1Router.put('/tasks/:id', async (req, res) => {
+  const { id } = req.params;
+  const existingTasks = await neonStore.getTasks();
+  const found = existingTasks.find(t => t.id === id);
+  if (!found) return res.status(404).json({ error: `Task ${id} not found` });
+
+  const updated = await neonStore.upsertTask({ ...found, ...req.body, id });
+  broadcastEvent('TASK_UPDATED', updated);
+  res.json(updated);
+});
+
+v1Router.delete('/tasks/:id', async (req, res) => {
+  await neonStore.deleteTask(req.params.id);
   broadcastEvent('TASK_DELETED', { id: req.params.id });
-  res.json({ success: true });
+  res.json({ success: true, message: `Task ${req.params.id} deleted` });
 });
 
-app.get('/api/meetings', (req, res) => {
-  res.json(readDb().meetings || []);
+// MEMORIES
+v1Router.get('/memories', async (req, res) => {
+  const memories = await neonStore.getMemories();
+  res.json(memories);
 });
 
-app.post('/api/meetings', (req, res) => {
-  const db = readDb();
+v1Router.post('/memories', async (req, res) => {
+  const { title } = req.body;
+  if (!title || typeof title !== 'string') {
+    return res.status(400).json({ error: 'Validation Error: title is required' });
+  }
+  const existing = await neonStore.getMemories();
+  const newMem = {
+    id: req.body.id || `MEM-${String(existing.length + 1).padStart(3, '0')}`,
+    verificationStatus: 'INTERNALLY_VERIFIED',
+    clientConfirmed: false,
+    tags: [],
+    ...req.body
+  };
+  const created = await neonStore.upsertMemory(newMem);
+  broadcastEvent('MEMORY_CREATED', created);
+  res.status(201).json(created);
+});
+
+// DOUBTS
+v1Router.get('/doubts', async (req, res) => {
+  const doubts = await neonStore.getDoubts();
+  res.json(doubts);
+});
+
+v1Router.post('/doubts', async (req, res) => {
+  const { question } = req.body;
+  if (!question || typeof question !== 'string') {
+    return res.status(400).json({ error: 'Validation Error: question is required' });
+  }
+  const existing = await neonStore.getDoubts();
+  const newDoubt = {
+    id: req.body.id || `DBT-${String(existing.length + 1).padStart(3, '0')}`,
+    status: 'OPEN',
+    priority: 'MEDIUM',
+    ...req.body
+  };
+  const created = await neonStore.upsertDoubt(newDoubt);
+  broadcastEvent('DOUBT_CREATED', created);
+  res.status(201).json(created);
+});
+
+v1Router.patch('/doubts/:id', async (req, res) => {
+  const { id } = req.params;
+  const existing = await neonStore.getDoubts();
+  const found = existing.find(d => d.id === id);
+  if (!found) return res.status(404).json({ error: `Doubt ${id} not found` });
+
+  const updated = await neonStore.upsertDoubt({ ...found, ...req.body, id });
+  broadcastEvent('DOUBT_UPDATED', updated);
+  res.json(updated);
+});
+
+// MEETINGS
+v1Router.get('/meetings', async (req, res) => {
+  const meetings = await neonStore.getMeetings();
+  res.json(meetings);
+});
+
+v1Router.post('/meetings', async (req, res) => {
+  const { title } = req.body;
+  if (!title || typeof title !== 'string') {
+    return res.status(400).json({ error: 'Validation Error: title is required' });
+  }
+  const existing = await neonStore.getMeetings();
   const newMtg = {
-    id: `MTG-${String((db.meetings || []).length + 1).padStart(3, '0')}`,
+    id: req.body.id || `MTG-${String(existing.length + 1).padStart(3, '0')}`,
     status: 'UPCOMING',
     ...req.body
   };
-  db.meetings = [newMtg, ...(db.meetings || [])];
-  writeDb(db);
-  broadcastEvent('MEETING_CREATED', newMtg);
-  res.status(201).json(newMtg);
+  const created = await neonStore.upsertMeeting(newMtg);
+  broadcastEvent('MEETING_CREATED', created);
+  res.status(201).json(created);
 });
 
-app.get('/api/decisions', (req, res) => {
-  res.json(readDb().decisions || []);
+// DECISIONS
+v1Router.get('/decisions', async (req, res) => {
+  const decisions = await neonStore.getDecisions();
+  res.json(decisions);
 });
 
-app.post('/api/decisions', (req, res) => {
-  const db = readDb();
+v1Router.post('/decisions', async (req, res) => {
+  const { decision } = req.body;
+  if (!decision || typeof decision !== 'string') {
+    return res.status(400).json({ error: 'Validation Error: decision is required' });
+  }
+  const existing = await neonStore.getDecisions();
   const newDec = {
-    id: `DEC-${String((db.decisions || []).length + 1).padStart(3, '0')}`,
+    id: req.body.id || `DEC-${String(existing.length + 1).padStart(3, '0')}`,
     date: new Date().toISOString().split('T')[0],
     approvedBy: 'Client',
     ...req.body
   };
-  db.decisions = [newDec, ...(db.decisions || [])];
-  writeDb(db);
-  broadcastEvent('DECISION_CREATED', newDec);
-  res.status(201).json(newDec);
+  const created = await neonStore.upsertDecision(newDec);
+  broadcastEvent('DECISION_CREATED', created);
+  res.status(201).json(created);
 });
 
-app.get('/api/risks', (req, res) => {
-  res.json(readDb().risks || []);
+// RISKS & DEPENDENCIES
+v1Router.get('/risks', async (req, res) => {
+  res.json(await neonStore.getRisks());
 });
 
-app.post('/api/risks', (req, res) => {
-  const db = readDb();
+v1Router.post('/risks', async (req, res) => {
+  const existing = await neonStore.getRisks();
   const newRisk = {
-    id: `RSK-${String((db.risks || []).length + 1).padStart(3, '0')}`,
+    id: req.body.id || `RSK-${String(existing.length + 1).padStart(3, '0')}`,
     status: 'OPEN',
     severity: 'MEDIUM',
     ...req.body
   };
-  db.risks = [newRisk, ...(db.risks || [])];
-  writeDb(db);
-  broadcastEvent('RISK_CREATED', newRisk);
-  res.status(201).json(newRisk);
+  const created = await neonStore.upsertRisk(newRisk);
+  broadcastEvent('RISK_CREATED', created);
+  res.status(201).json(created);
 });
 
-app.get('/api/dependencies', (req, res) => {
-  res.json(readDb().dependencies || []);
+v1Router.get('/dependencies', async (req, res) => {
+  res.json(await neonStore.getDependencies());
 });
 
-app.post('/api/dependencies', (req, res) => {
-  const db = readDb();
+v1Router.post('/dependencies', async (req, res) => {
+  const existing = await neonStore.getDependencies();
   const newDep = {
-    id: `DEP-${String((db.dependencies || []).length + 1).padStart(3, '0')}`,
+    id: req.body.id || `DEP-${String(existing.length + 1).padStart(3, '0')}`,
     status: 'REQUESTED',
     dateRequested: new Date().toISOString().split('T')[0],
     ...req.body
   };
-  db.dependencies = [newDep, ...(db.dependencies || [])];
-  writeDb(db);
-  broadcastEvent('DEPENDENCY_CREATED', newDep);
-  res.status(201).json(newDep);
+  const created = await neonStore.upsertDependency(newDep);
+  broadcastEvent('DEPENDENCY_CREATED', created);
+  res.status(201).json(created);
 });
 
-app.get('/api/content', (req, res) => {
-  res.json(readDb().contentItems || []);
+v1Router.get('/content', async (req, res) => {
+  res.json(await neonStore.getContentItems());
 });
 
-app.put('/api/content/:id', (req, res) => {
-  const db = readDb();
-  const idx = (db.contentItems || []).findIndex(c => c.id === req.params.id);
-  if (idx === -1) return res.status(404).json({ error: 'Content item not found' });
-
-  // Guardrail: AI content cannot auto-approve without client review
-  if (req.body.status === 'APPROVED' && req.body.isAiGenerated && !req.body.clientConfirmed) {
-    return res.status(400).json({ 
-      error: 'Guardrail Enforcement: AI-generated copy cannot be marked Approved without explicit Client Sign-Off.' 
-    });
-  }
-
-  db.contentItems[idx] = { ...db.contentItems[idx], ...req.body };
-  writeDb(db);
-  broadcastEvent('CONTENT_UPDATED', db.contentItems[idx]);
-  res.json(db.contentItems[idx]);
+v1Router.get('/seo', async (req, res) => {
+  res.json(await neonStore.getSeoItems());
 });
 
-app.get('/api/seo', (req, res) => {
-  res.json(readDb().seoItems || []);
+v1Router.get('/reports', async (req, res) => {
+  res.json(await neonStore.getReports());
 });
 
-app.put('/api/seo/:id', (req, res) => {
-  const db = readDb();
-  const idx = (db.seoItems || []).findIndex(s => s.id === req.params.id);
-  if (idx === -1) return res.status(404).json({ error: 'SEO item not found' });
-
-  db.seoItems[idx] = { ...db.seoItems[idx], ...req.body };
-  writeDb(db);
-  broadcastEvent('SEO_UPDATED', db.seoItems[idx]);
-  res.json(db.seoItems[idx]);
-});
-
-// -------------------------------------------------------------
-// 7. REPORTS & HANDBOOK API
-// -------------------------------------------------------------
-app.get('/api/reports', (req, res) => {
-  res.json(readDb().reports || []);
-});
-
-app.post('/api/reports/generate', (req, res) => {
-  const weekNum = req.body.weekNumber || (readDb().reports || []).length + 1;
+v1Router.post('/reports/generate', async (req, res) => {
+  const reports = await neonStore.getReports();
+  const weekNum = req.body.weekNumber || reports.length + 1;
   const result = generateWeeklyReport(weekNum);
+  await neonStore.upsertReport({ id: `REP-00${weekNum}`, weekNumber: weekNum, ...result });
   broadcastEvent('REPORT_GENERATED', result);
   res.json(result);
 });
 
-app.get('/api/handbook/pages', (req, res) => {
-  res.json(getIndexedPages());
-});
+// MOUNT V1 ROUTER & BACKWARD-COMPATIBLE ALIASES
+app.use('/api/v1', v1Router);
+app.use('/api', v1Router); // Alias /api directly to /api/v1 for existing web UI calls
 
-app.get('/api/handbook/page/:num', (req, res) => {
+// Serve PDF handbook pages
+app.get('/api/v1/handbook/pages', (req, res) => res.json(getIndexedPages()));
+app.get('/api/v1/handbook/page/:num', (req, res) => {
   const num = Number(req.params.num);
-  const pages = getIndexedPages();
-  const found = pages.find(p => p.page === num);
-  if (!found) return res.status(404).json({ error: `Page ${num} not found in index` });
+  const found = getIndexedPages().find(p => p.page === num);
+  if (!found) return res.status(404).json({ error: `Page ${num} not found` });
   res.json(found);
 });
 
-app.get('/api/backup/export', (req, res) => {
-  const db = readDb();
-  res.setHeader('Content-Type', 'application/json');
-  res.setHeader('Content-Disposition', `attachment; filename="al_nawras_command_center_backup_${Date.now()}.json"`);
-  res.send(JSON.stringify(db, null, 2));
-});
-
-// Fallback route: serve single page app UI
+// Single Page Application Fallback
 app.get('*', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
 // -------------------------------------------------------------
-// SERVER STARTUP & TERMINAL DASHBOARD PRINTING
+// SERVER STARTUP & TERMINAL DASHBOARD
 // -------------------------------------------------------------
 app.listen(PORT, HOST, () => {
   const lanIp = getLanIp();
@@ -648,20 +545,21 @@ app.listen(PORT, HOST, () => {
   const localUrl = `http://localhost:${PORT}`;
 
   console.log(`\n=============================================================`);
-  console.log(` AL NAWRAS STEEL PROJECT COMMAND CENTER & AI MOBILE ASSISTANT `);
+  console.log(` AL NAWRAS STEEL PROJECT COMMAND CENTER & AI ASSISTANT RUNNING`);
   console.log(`=============================================================`);
   console.log(` 🟢 Server Status    : ONLINE`);
+  console.log(` 🐘 Database Engine  : NEON POSTGRESQL (Single Source of Truth)`);
   console.log(` 💻 Desktop Local    : ${localUrl}`);
   console.log(` 📱 Phone on Wi-Fi   : ${lanUrl}`);
-  console.log(` ⚡ Host Interface   : ${HOST}`);
+  console.log(` ⚡ API Versioning   : /api/v1/*`);
   console.log(` 📂 Port             : ${PORT}`);
   console.log(` 📚 Handbook RAG     : INDEXED (18 Pages Loaded)`);
-  console.log(` 🔄 Real-Time SSE    : ACTIVE (/api/events)`);
+  console.log(` 🔄 Real-Time SSE    : ACTIVE (/api/v1/events)`);
   console.log(`=============================================================`);
 
   if (qrcodeTerminal) {
     console.log(`\n 📱 SCAN THIS QR CODE ON YOUR PHONE CAMERA TO CONNECT:\n`);
-    qrcodeTerminal.generate(lanUrl, { small: true });
+    qrcodeTerminal.generate(`${lanUrl}`, { small: true });
   } else {
     console.log(` 📱 Open ${lanUrl} in your phone browser to connect.`);
   }

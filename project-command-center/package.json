@@ -10,8 +10,10 @@
   },
   "dependencies": {
     "cors": "^2.8.5",
+    "dotenv": "^17.4.2",
     "express": "^4.21.1",
     "pdf-parse": "^1.1.1",
+    "pg": "^8.23.0",
     "qrcode-terminal": "^0.12.0"
   }
 }

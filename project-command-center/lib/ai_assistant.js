@@ -1,11 +1,15 @@
-const { readDb, writeDb } = require('./store');
+const {
+  getMemories,
+  getDoubts,
+  getDecisions,
+  getSettings
+} = require('./neon_store');
 const { getIndexedPages } = require('./pdf_indexer');
-const { searchEverything } = require('./search');
 
 /**
- * AI Assistant Query Processor with Module Context Support & Factual Guardrails
+ * AI Assistant Query Processor with Neon PostgreSQL RAG & Factual Guardrails
  */
-function askAssistant(question, isStuckMode = false, context = {}) {
+async function askAssistantAsync(question, isStuckMode = false, context = {}) {
   if (!question || typeof question !== 'string' || question.trim() === '') {
     return {
       answer: "Please provide a question or describe a problem regarding the Al Nawras Steel project.",
@@ -21,11 +25,16 @@ function askAssistant(question, isStuckMode = false, context = {}) {
   }
 
   const q = question.toLowerCase().trim();
-  const db = readDb();
+  
+  // Pull live data directly from Neon PostgreSQL
+  const memories = await getMemories();
+  const doubts = await getDoubts();
+  const decisions = await getDecisions();
+  const settings = await getSettings();
   const handbookPages = getIndexedPages();
 
   // Matched memories, doubts, decisions, and handbook pages
-  const matchedMemories = (db.memories || []).filter(m => 
+  const matchedMemories = (memories || []).filter(m => 
     m.title.toLowerCase().includes(q) || 
     m.content.toLowerCase().includes(q) || 
     (m.solution && m.solution.toLowerCase().includes(q)) ||
@@ -33,13 +42,13 @@ function askAssistant(question, isStuckMode = false, context = {}) {
     (context.module && m.relatedModule && m.relatedModule.toLowerCase() === context.module.toLowerCase())
   );
 
-  const matchedDoubts = (db.doubts || []).filter(d => 
+  const matchedDoubts = (doubts || []).filter(d => 
     d.question.toLowerCase().includes(q) || 
     d.answer.toLowerCase().includes(q) || 
     (d.finalSolution && d.finalSolution.toLowerCase().includes(q))
   );
 
-  const matchedDecisions = (db.decisions || []).filter(dec => 
+  const matchedDecisions = (decisions || []).filter(dec => 
     dec.decision.toLowerCase().includes(q) || 
     dec.reason.toLowerCase().includes(q)
   );
@@ -53,7 +62,7 @@ function askAssistant(question, isStuckMode = false, context = {}) {
   let answer = "";
   let recommendedSolution = "";
   let actionRequired = "";
-  let projectStatus = db.settings.overallStatus || "ON_TRACK";
+  let projectStatus = settings.overallStatus || "ON_TRACK";
   let source = "Project Handbook & Knowledge Base";
   let page = null;
   let verification = "INTERNALLY_VERIFIED";
@@ -146,11 +155,11 @@ function askAssistant(question, isStuckMode = false, context = {}) {
   }
   // Fallback
   else {
-    answer = "I searched the Al Nawras Steel project knowledge base (Project Memory, Solved Doubts, Decisions, Meetings, and the Execution Handbook PDF).";
+    answer = "I searched the Al Nawras Steel project knowledge base in Neon PostgreSQL (Project Memory, Solved Doubts, Decisions, Meetings, and Execution Handbook PDF).";
     recommendedSolution = "For specific technical questions, ensure your question includes keywords like 'LinkedIn', 'CRM', 'Content', 'Meetings', 'Tasks', or 'SEO'.";
     actionRequired = "If this is a new technical issue, log it as a new Doubt or Memory using the buttons below.";
-    projectStatus = db.settings.overallStatus || "ON_TRACK";
-    source = "Project Knowledge Base Search";
+    projectStatus = settings.overallStatus || "ON_TRACK";
+    source = "Neon PostgreSQL Knowledge Search";
     page = null;
     verification = "ASSUMPTION";
     relatedItems = [];
@@ -197,5 +206,5 @@ function askAssistant(question, isStuckMode = false, context = {}) {
 }
 
 module.exports = {
-  askAssistant
+  askAssistant: askAssistantAsync
 };
