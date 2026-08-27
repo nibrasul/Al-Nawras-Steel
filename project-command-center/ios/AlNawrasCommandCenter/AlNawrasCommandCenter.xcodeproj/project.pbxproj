@@ -29,6 +29,7 @@
 		110000012800000100000020 /* Views/MemoryVersionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110000012800000000000020 /* Views/MemoryVersionView.swift */; };
 		110000012800000100000021 /* Views/VoiceAiView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110000012800000000000021 /* Views/VoiceAiView.swift */; };
 		110000012800000100000022 /* Views/ConflictResolverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110000012800000000000022 /* Views/ConflictResolverView.swift */; };
+		110000012800000100000050 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 110000012800000000000050 /* Assets.xcassets */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -54,6 +55,7 @@
 		110000012800000000000020 /* Views/MemoryVersionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/MemoryVersionView.swift; sourceTree = "<group>"; };
 		110000012800000000000021 /* Views/VoiceAiView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/VoiceAiView.swift; sourceTree = "<group>"; };
 		110000012800000000000022 /* Views/ConflictResolverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/ConflictResolverView.swift; sourceTree = "<group>"; };
+		110000012800000000000050 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		110000012800000000000099 /* AlNawrasCommandCenter.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AlNawrasCommandCenter.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -93,6 +95,7 @@
 				110000012800000000000020 /* Views/MemoryVersionView.swift */,
 				110000012800000000000021 /* Views/VoiceAiView.swift */,
 				110000012800000000000022 /* Views/ConflictResolverView.swift */,
+				110000012800000000000050 /* Assets.xcassets */,
 				110000012800000000000099 /* AlNawrasCommandCenter.app */,
 			);
 			sourceTree = "<group>";
@@ -106,6 +109,7 @@
 			buildPhases = (
 				1100000128000000000000S1 /* Sources */,
 				1100000128000000000000F1 /* Frameworks */,
+				1100000128000000000000R1 /* Resources */,
 			);
 			buildRules = (
 			);
@@ -117,6 +121,17 @@
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
+
+/* Begin PBXResourcesBuildPhase section */
+		1100000128000000000000R1 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				110000012800000100000050 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
 
 /* Begin PBXProject section */
 		1100000128000000000000P1 /* Project object */ = {
