@@ -18,15 +18,15 @@ public struct SplashScreenView: View {
             // Dark Metallic Steel Radial Gradient Background
             LinearGradient(
                 gradient: Gradient(colors: [
-                    Color(red: 0.12, green: 0.14, blue: 0.18),
-                    Color(red: 0.05, green: 0.06, blue: 0.08)
+                    Color(red: 0.10, green: 0.12, blue: 0.16),
+                    Color(red: 0.04, green: 0.05, blue: 0.07)
                 ]),
                 startPoint: .topLeading,
                 endPoint: .bottomTrailing
             )
             .ignoresSafeArea()
 
-            VStack(spacing: 24) {
+            VStack(spacing: 28) {
                 ZStack {
                     // Pulsing Glowing Steel Ring
                     Circle()
@@ -38,28 +38,28 @@ public struct SplashScreenView: View {
                             ),
                             lineWidth: 3
                         )
-                        .frame(width: 140, height: 140)
+                        .frame(width: 170, height: 170)
                         .scaleEffect(ringScale)
                         .opacity(ringOpacity)
 
                     // Metallic Steel Logo Badge Icon
                     ZStack {
-                        RoundedRectangle(cornerRadius: 28, style: .continuous)
-                            .fill(
-                                LinearGradient(
-                                    colors: [Color.red, Color(red: 0.7, green: 0.1, blue: 0.1)],
-                                    startPoint: .topLeading,
-                                    endPoint: .bottomTrailing
-                                )
-                            )
-                            .frame(width: 110, height: 110)
-                            .shadow(color: Color.red.opacity(0.6), radius: 20, x: 0, y: 8)
-
-                        Image(systemName: "building.columns.fill")
-                            .resizable()
-                            .aspectRatio(contentMode: .fit)
-                            .frame(width: 55, height: 55)
-                            .foregroundColor(.white)
+                        if let uiImg = UIImage(contentsOfFile: Bundle.main.path(forResource: "app_logo", ofType: "png") ?? "") {
+                            Image(uiImage: uiImg)
+                                .resizable()
+                                .aspectRatio(contentMode: .fit)
+                                .frame(width: 140, height: 140)
+                                .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
+                                .shadow(color: Color.red.opacity(0.6), radius: 20, x: 0, y: 8)
+                        } else {
+                            // Fallback to Image Asset
+                            Image("AppLogo")
+                                .resizable()
+                                .aspectRatio(contentMode: .fit)
+                                .frame(width: 140, height: 140)
+                                .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
+                                .shadow(color: Color.red.opacity(0.6), radius: 20, x: 0, y: 8)
+                        }
                     }
                     .scaleEffect(logoScale)
                     .opacity(logoOpacity)

@@ -32,13 +32,21 @@ public struct DashboardView: View {
                                             endPoint: .bottomTrailing
                                         )
                                     )
-                                    .frame(width: 36, height: 36)
+                                    .frame(width: 40, height: 40)
 
-                                Image(systemName: "building.columns.fill")
-                                    .resizable()
-                                    .aspectRatio(contentMode: .fit)
-                                    .frame(width: 18, height: 18)
-                                    .foregroundColor(.white)
+                                if let uiImg = UIImage(contentsOfFile: Bundle.main.path(forResource: "app_logo", ofType: "png") ?? "") {
+                                    Image(uiImage: uiImg)
+                                        .resizable()
+                                        .aspectRatio(contentMode: .fit)
+                                        .frame(width: 38, height: 38)
+                                        .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
+                                } else {
+                                    Image("AppLogo")
+                                        .resizable()
+                                        .aspectRatio(contentMode: .fit)
+                                        .frame(width: 38, height: 38)
+                                        .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
+                                }
                             }
 
                             VStack(alignment: .leading, spacing: 2) {
@@ -185,10 +193,10 @@ public struct DashboardView: View {
 
                             // Grid Cards (2x2)
                             LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
-                                UltraMetricCard(title: "SPRINT TASKS", value: "\(data.stats.totalTasks)", subtitle: "\(data.stats.completedTasks) Completed", icon: "checkmark.square.fill", color: .blue)
-                                UltraMetricCard(title: "OPEN DOUBTS", value: "\(data.stats.openDoubts)", subtitle: "\(data.stats.resolvedDoubts) Solved", icon: "questionmark.circle.fill", color: .orange)
-                                UltraMetricCard(title: "PROJECT MEMORY", value: "\(data.stats.totalMemories)", subtitle: "\(data.stats.verifiedMemories) Confirmed", icon: "brain.head.profile", color: .green)
-                                UltraMetricCard(title: "CLIENT ITEMS", value: "\(data.stats.clientDependencies)", subtitle: "Deliverables", icon: "link", color: .purple)
+                                UltraMetricCard(title: "SPRINT TASKS", value: "\(data.stats.totalTasks)", subtitle: "\(data.stats.completedTasks) Completed", icon: "checkmark.square.fill", color: Color.blue)
+                                UltraMetricCard(title: "OPEN DOUBTS", value: "\(data.stats.openDoubts)", subtitle: "\(data.stats.resolvedDoubts) Solved", icon: "questionmark.circle.fill", color: Color.orange)
+                                UltraMetricCard(title: "PROJECT MEMORY", value: "\(data.stats.totalMemories)", subtitle: "\(data.stats.verifiedMemories) Confirmed", icon: "brain.head.profile", color: Color.green)
+                                UltraMetricCard(title: "CLIENT ITEMS", value: "\(data.stats.clientDependencies)", subtitle: "Deliverables", icon: "link", color: Color.purple)
                             }
                             .padding(.horizontal)
 
