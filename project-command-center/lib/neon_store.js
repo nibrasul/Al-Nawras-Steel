@@ -242,8 +242,71 @@ async function initNeonTables() {
         date_str VARCHAR(20),
         created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
       );
+
+      CREATE TABLE IF NOT EXISTS documents (
+        id VARCHAR(50) PRIMARY KEY,
+        filename TEXT NOT NULL,
+        file_type VARCHAR(20),
+        file_size INTEGER,
+        uploaded_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+        page_count INTEGER DEFAULT 1,
+        category VARCHAR(50) DEFAULT 'General',
+        status VARCHAR(20) DEFAULT 'PROCESSED'
+      );
+
+      CREATE TABLE IF NOT EXISTS document_extractions (
+        id VARCHAR(50) PRIMARY KEY,
+        document_id VARCHAR(50),
+        item_type VARCHAR(50),
+        title TEXT NOT NULL,
+        description TEXT,
+        category VARCHAR(50),
+        source_document TEXT,
+        source_page INTEGER,
+        confidence VARCHAR(20) DEFAULT 'HIGH',
+        verification_status VARCHAR(50) DEFAULT 'AI_EXTRACTED',
+        origin_type VARCHAR(50) DEFAULT 'AI_EXTRACTED',
+        created_by VARCHAR(100) DEFAULT 'AI Assistant',
+        created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+      );
+
+      CREATE TABLE IF NOT EXISTS memory_versions (
+        id VARCHAR(50) PRIMARY KEY,
+        memory_id VARCHAR(50) NOT NULL,
+        version_number INTEGER DEFAULT 1,
+        previous_title TEXT,
+        previous_content TEXT,
+        previous_status VARCHAR(50),
+        previous_category VARCHAR(50),
+        changed_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+        change_reason TEXT
+      );
+
+      CREATE TABLE IF NOT EXISTS knowledge_conflicts (
+        id VARCHAR(50) PRIMARY KEY,
+        existing_memory_id VARCHAR(50),
+        existing_title TEXT,
+        existing_content TEXT,
+        new_extraction_id VARCHAR(50),
+        new_title TEXT,
+        new_content TEXT,
+        source_document TEXT,
+        source_page INTEGER,
+        conflict_description TEXT,
+        status VARCHAR(20) DEFAULT 'OPEN',
+        created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+      );
+
+      CREATE TABLE IF NOT EXISTS voice_sessions (
+        id VARCHAR(50) PRIMARY KEY,
+        session_date TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+        transcript TEXT,
+        ai_response TEXT,
+        action_taken TEXT,
+        created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+      );
     `);
-    console.log('[Neon PostgreSQL] All 17 schema tables initialized successfully!');
+    console.log('[Neon PostgreSQL] All Phase 5 schema tables initialized successfully!');
     return true;
   } catch (err) {
     console.error('[Neon PostgreSQL] Error initializing tables:', err);
@@ -947,6 +1010,211 @@ async function getDashboardData() {
   };
 }
 
+// -------------------------------------------------------------
+// PHASE 5 FUNCTIONS: MEMORY VERSIONING, DOCUMENTS, CONFLICTS, VOICE
+// -------------------------------------------------------------
+
+async function deleteMemory(id) {
+  await query('DELETE FROM memories WHERE id = $1', [id]);
+  return true;
+}
+
+async function archiveMemory(id, archivedState = true) {
+  await query('UPDATE memories SET verification_status = $1 WHERE id = $2', [archivedState ? 'ARCHIVED' : 'INTERNALLY_VERIFIED', id]);
+  return true;
+}
+
+async function getMemoryHistory(memoryId) {
+  const res = await query('SELECT * FROM memory_versions WHERE memory_id = $1 ORDER BY changed_at DESC', [memoryId]);
+  return res.rows.map(r => ({
+    id: r.id,
+    memoryId: r.memory_id,
+    versionNumber: r.version_number,
+    previousTitle: r.previous_title,
+    previousContent: r.previous_content,
+    previousStatus: r.previous_status,
+    previousCategory: r.previous_category,
+    changedAt: r.changed_at ? r.changed_at.toISOString() : new Date().toISOString(),
+    changeReason: r.change_reason
+  }));
+}
+
+async function restoreMemoryVersion(memoryId, versionId) {
+  const vRes = await query('SELECT * FROM memory_versions WHERE id = $1 AND memory_id = $2', [versionId, memoryId]);
+  if (vRes.rows.length === 0) return null;
+  const version = vRes.rows[0];
+
+  // Save current memory state before restoring
+  const currentMem = await query('SELECT * FROM memories WHERE id = $1', [memoryId]);
+  if (currentMem.rows.length > 0) {
+    const cm = currentMem.rows[0];
+    const vCountRes = await query('SELECT COUNT(*) FROM memory_versions WHERE memory_id = $1', [memoryId]);
+    const nextVer = parseInt(vCountRes.rows[0].count) + 1;
+    await query(`
+      INSERT INTO memory_versions (id, memory_id, version_number, previous_title, previous_content, previous_status, previous_category, change_reason)
+      VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+    `, [`ver_${Date.now()}`, memoryId, nextVer, cm.title, cm.content, cm.verification_status, cm.category, 'Backup prior to version restore']);
+  }
+
+  // Restore previous version
+  const text = `
+    UPDATE memories
+    SET title = $1, content = $2, verification_status = $3, category = $4, updated_date = CURRENT_TIMESTAMP
+    WHERE id = $5
+    RETURNING *;
+  `;
+  const res = await query(text, [version.previous_title, version.previous_content, version.previous_status, version.previous_category, memoryId]);
+  return res.rows[0];
+}
+
+// DOCUMENTS
+async function saveDocument(doc) {
+  const text = `
+    INSERT INTO documents (id, filename, file_type, file_size, page_count, category, status)
+    VALUES ($1, $2, $3, $4, $5, $6, $7)
+    ON CONFLICT (id) DO UPDATE SET
+      filename = EXCLUDED.filename,
+      file_type = EXCLUDED.file_type,
+      file_size = EXCLUDED.file_size,
+      page_count = EXCLUDED.page_count,
+      category = EXCLUDED.category,
+      status = EXCLUDED.status
+    RETURNING *;
+  `;
+  const values = [
+    doc.id || `doc_${Date.now()}`,
+    doc.filename,
+    doc.fileType || 'PDF',
+    doc.fileSize || 0,
+    doc.pageCount || 1,
+    doc.category || 'General',
+    doc.status || 'PROCESSED'
+  ];
+  const res = await query(text, values);
+  return res.rows[0];
+}
+
+async function getDocuments() {
+  const res = await query('SELECT * FROM documents ORDER BY uploaded_at DESC');
+  return res.rows.map(r => ({
+    id: r.id,
+    filename: r.filename,
+    fileType: r.file_type,
+    fileSize: r.file_size,
+    uploadedAt: r.uploaded_at ? r.uploaded_at.toISOString() : new Date().toISOString(),
+    pageCount: r.page_count,
+    category: r.category,
+    status: r.status
+  }));
+}
+
+async function deleteDocument(id) {
+  await query('DELETE FROM documents WHERE id = $1', [id]);
+  await query('DELETE FROM document_extractions WHERE document_id = $1', [id]);
+  return true;
+}
+
+// DOCUMENT EXTRACTIONS
+async function saveDocumentExtractions(docId, extractions) {
+  for (const item of extractions) {
+    await query(`
+      INSERT INTO document_extractions (id, document_id, item_type, title, description, category, source_document, source_page, confidence, verification_status, origin_type, created_by)
+      VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)
+      ON CONFLICT (id) DO NOTHING;
+    `, [
+      item.id || `ext_${Date.now()}_${Math.random().toString(36).substr(2, 4)}`,
+      docId,
+      item.itemType || 'GENERAL_PROJECT_MEMORY',
+      item.title,
+      item.description || '',
+      item.category || 'General',
+      item.sourceDocument || '',
+      item.pageNumber || null,
+      item.confidence || 'HIGH',
+      item.verificationStatus || 'AI_EXTRACTED',
+      item.originType || 'AI_EXTRACTED',
+      item.createdBy || 'AI Knowledge Analyzer'
+    ]);
+  }
+  return true;
+}
+
+// KNOWLEDGE CONFLICTS
+async function saveKnowledgeConflict(c) {
+  const text = `
+    INSERT INTO knowledge_conflicts (id, existing_memory_id, existing_title, existing_content, new_extraction_id, new_title, new_content, source_document, source_page, conflict_description, status)
+    VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
+    ON CONFLICT (id) DO UPDATE SET status = EXCLUDED.status
+    RETURNING *;
+  `;
+  const values = [
+    c.id || `conflict_${Date.now()}`,
+    c.existingMemoryId || null,
+    c.existingTitle || '',
+    c.existingContent || '',
+    c.newExtractionId || null,
+    c.newTitle || '',
+    c.newContent || '',
+    c.sourceDocument || '',
+    c.sourcePage || null,
+    c.conflictDescription || '',
+    c.status || 'OPEN'
+  ];
+  const res = await query(text, values);
+  return res.rows[0];
+}
+
+async function getKnowledgeConflicts() {
+  const res = await query('SELECT * FROM knowledge_conflicts ORDER BY created_at DESC');
+  return res.rows.map(r => ({
+    id: r.id,
+    existingMemoryId: r.existing_memory_id,
+    existingTitle: r.existing_title,
+    existingContent: r.existing_content,
+    newExtractionId: r.new_extraction_id,
+    newTitle: r.new_title,
+    newContent: r.new_content,
+    sourceDocument: r.source_document,
+    sourcePage: r.source_page,
+    conflictDescription: r.conflict_description,
+    status: r.status,
+    createdAt: r.created_at ? r.created_at.toISOString() : new Date().toISOString()
+  }));
+}
+
+async function resolveKnowledgeConflict(id, resolutionAction) {
+  await query('UPDATE knowledge_conflicts SET status = $1 WHERE id = $2', [resolutionAction, id]);
+  return true;
+}
+
+// VOICE SESSIONS
+async function saveVoiceSession(vs) {
+  const text = `
+    INSERT INTO voice_sessions (id, transcript, ai_response, action_taken)
+    VALUES ($1, $2, $3, $4)
+    RETURNING *;
+  `;
+  const values = [
+    vs.id || `vs_${Date.now()}`,
+    vs.transcript || '',
+    vs.aiResponse || '',
+    vs.actionTaken || 'CONVERSATION'
+  ];
+  const res = await query(text, values);
+  return res.rows[0];
+}
+
+async function getVoiceSessions() {
+  const res = await query('SELECT * FROM voice_sessions ORDER BY created_at DESC');
+  return res.rows.map(r => ({
+    id: r.id,
+    transcript: r.transcript,
+    aiResponse: r.ai_response,
+    actionTaken: r.action_taken,
+    createdAt: r.created_at ? r.created_at.toISOString() : new Date().toISOString()
+  }));
+}
+
 module.exports = {
   pool,
   query,
@@ -956,6 +1224,10 @@ module.exports = {
   deleteTask,
   getMemories,
   upsertMemory,
+  deleteMemory,
+  archiveMemory,
+  getMemoryHistory,
+  restoreMemoryVersion,
   getDoubts,
   upsertDoubt,
   getMeetings,
@@ -978,5 +1250,15 @@ module.exports = {
   upsertReport,
   getSettings,
   upsertSettings,
-  getDashboardData
+  getDashboardData,
+  saveDocument,
+  getDocuments,
+  deleteDocument,
+  saveDocumentExtractions,
+  saveKnowledgeConflict,
+  getKnowledgeConflicts,
+  resolveKnowledgeConflict,
+  saveVoiceSession,
+  getVoiceSessions
 };
+

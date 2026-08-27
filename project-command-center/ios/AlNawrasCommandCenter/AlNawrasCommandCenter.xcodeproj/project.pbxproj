@@ -24,6 +24,11 @@
 		110000012800000100000015 /* Views/MeetingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110000012800000000000015 /* Views/MeetingsView.swift */; };
 		110000012800000100000016 /* Views/SubModulesViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110000012800000000000016 /* Views/SubModulesViews.swift */; };
 		110000012800000100000017 /* Views/SplashScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110000012800000000000017 /* Views/SplashScreenView.swift */; };
+		110000012800000100000018 /* Views/DocumentPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110000012800000000000018 /* Views/DocumentPickerView.swift */; };
+		110000012800000100000019 /* Views/DocumentReviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110000012800000000000019 /* Views/DocumentReviewView.swift */; };
+		110000012800000100000020 /* Views/MemoryVersionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110000012800000000000020 /* Views/MemoryVersionView.swift */; };
+		110000012800000100000021 /* Views/VoiceAiView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110000012800000000000021 /* Views/VoiceAiView.swift */; };
+		110000012800000100000022 /* Views/ConflictResolverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110000012800000000000022 /* Views/ConflictResolverView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -44,6 +49,11 @@
 		110000012800000000000015 /* Views/MeetingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/MeetingsView.swift; sourceTree = "<group>"; };
 		110000012800000000000016 /* Views/SubModulesViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/SubModulesViews.swift; sourceTree = "<group>"; };
 		110000012800000000000017 /* Views/SplashScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/SplashScreenView.swift; sourceTree = "<group>"; };
+		110000012800000000000018 /* Views/DocumentPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/DocumentPickerView.swift; sourceTree = "<group>"; };
+		110000012800000000000019 /* Views/DocumentReviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/DocumentReviewView.swift; sourceTree = "<group>"; };
+		110000012800000000000020 /* Views/MemoryVersionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/MemoryVersionView.swift; sourceTree = "<group>"; };
+		110000012800000000000021 /* Views/VoiceAiView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/VoiceAiView.swift; sourceTree = "<group>"; };
+		110000012800000000000022 /* Views/ConflictResolverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/ConflictResolverView.swift; sourceTree = "<group>"; };
 		110000012800000000000099 /* AlNawrasCommandCenter.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AlNawrasCommandCenter.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -78,6 +88,11 @@
 				110000012800000000000015 /* Views/MeetingsView.swift */,
 				110000012800000000000016 /* Views/SubModulesViews.swift */,
 				110000012800000000000017 /* Views/SplashScreenView.swift */,
+				110000012800000000000018 /* Views/DocumentPickerView.swift */,
+				110000012800000000000019 /* Views/DocumentReviewView.swift */,
+				110000012800000000000020 /* Views/MemoryVersionView.swift */,
+				110000012800000000000021 /* Views/VoiceAiView.swift */,
+				110000012800000000000022 /* Views/ConflictResolverView.swift */,
 				110000012800000000000099 /* AlNawrasCommandCenter.app */,
 			);
 			sourceTree = "<group>";
@@ -156,6 +171,11 @@
 				110000012800000100000015 /* Views/MeetingsView.swift in Sources */,
 				110000012800000100000016 /* Views/SubModulesViews.swift in Sources */,
 				110000012800000100000017 /* Views/SplashScreenView.swift in Sources */,
+				110000012800000100000018 /* Views/DocumentPickerView.swift in Sources */,
+				110000012800000100000019 /* Views/DocumentReviewView.swift in Sources */,
+				110000012800000100000020 /* Views/MemoryVersionView.swift in Sources */,
+				110000012800000100000021 /* Views/VoiceAiView.swift in Sources */,
+				110000012800000100000022 /* Views/ConflictResolverView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

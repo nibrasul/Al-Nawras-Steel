@@ -216,6 +216,18 @@ public class APIService: ObservableObject {
         return try JSONDecoder().decode(AiResponse.self, from: data)
     }
 
+    public func sendVoiceQuery(query: String) async throws -> VoiceQueryResponse {
+        let url = URL(string: "\(activeBaseURL)/ai/voice")!
+        var request = URLRequest(url: url)
+        request.httpMethod = "POST"
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.httpBody = try JSONSerialization.data(withJSONObject: ["query": query])
+
+        let (data, response) = try await URLSession.shared.data(for: request)
+        try validateResponse(response)
+        return try JSONDecoder().decode(VoiceQueryResponse.self, from: data)
+    }
+
     // MARK: - Validation
     private func validateResponse(_ response: URLResponse) throws {
         guard let httpResponse = response as? HTTPURLResponse else {
@@ -226,3 +238,18 @@ public class APIService: ObservableObject {
         }
     }
 }
+
+public struct VoiceQueryResponse: Codable {
+    public let answer: String
+    public let provenance: VoiceProvenance
+    public let suggestedActions: [String]?
+}
+
+public struct VoiceProvenance: Codable {
+    public let source: String
+    public let pageNumber: String
+    public let verificationStatus: String
+    public let createdBy: String
+    public let confidence: String
+}
+
