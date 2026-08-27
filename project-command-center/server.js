@@ -566,3 +566,5 @@ app.listen(PORT, HOST, () => {
 
   console.log(`=============================================================\n`);
 });
+
+module.exports = app;
