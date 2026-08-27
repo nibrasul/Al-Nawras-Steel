@@ -173,6 +173,7 @@
 				DEVELOPMENT_TEAM = S9HCF8W2FW;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "Command Center";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Microphone access is required for voice note dictation.";
 				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Speech recognition is required to convert voice notes to editable text.";
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
@@ -195,6 +196,7 @@
 				DEVELOPMENT_TEAM = S9HCF8W2FW;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "Command Center";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Microphone access is required for voice note dictation.";
 				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Speech recognition is required to convert voice notes to editable text.";
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
