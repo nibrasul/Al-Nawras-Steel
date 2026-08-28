@@ -1,9 +1,7 @@
 import SwiftUI
-import SwiftData
 
 public struct TasksView: View {
-    @Environment(\.modelContext) private var modelContext
-    @Query(sort: \TaskEntity.createdAt, order: .reverse) private var tasks: [TaskEntity]
+    @EnvironmentObject var localDb: LocalDatabase
 
     @State private var selectedFilter: String = "ALL"
     @State private var showCreateModal: Bool = false
@@ -15,11 +13,11 @@ public struct TasksView: View {
 
     public var filteredTasks: [TaskEntity] {
         switch selectedFilter {
-        case "TODO": return tasks.filter { $0.status == "TODO" }
-        case "IN_PROGRESS": return tasks.filter { $0.status == "IN_PROGRESS" }
-        case "BLOCKED": return tasks.filter { $0.isBlocked }
-        case "DONE": return tasks.filter { $0.status == "DONE" }
-        default: return tasks
+        case "TODO": return localDb.tasks.filter { $0.status == "TODO" }
+        case "IN_PROGRESS": return localDb.tasks.filter { $0.status == "IN_PROGRESS" }
+        case "BLOCKED": return localDb.tasks.filter { $0.isBlocked }
+        case "DONE": return localDb.tasks.filter { $0.status == "DONE" }
+        default: return localDb.tasks
         }
     }
 
@@ -28,10 +26,10 @@ public struct TasksView: View {
             VStack(spacing: 0) {
                 // Filter Segment Bar
                 Picker("Filter Tasks", selection: $selectedFilter) {
-                    Text("All (\(tasks.count))").tag("ALL")
+                    Text("All (\(localDb.tasks.count))").tag("ALL")
                     Text("To Do").tag("TODO")
                     Text("In Progress").tag("IN_PROGRESS")
-                    Text("Blocked (\(tasks.filter { $0.isBlocked }.count))").tag("BLOCKED")
+                    Text("Blocked (\(localDb.tasks.filter { $0.isBlocked }.count))").tag("BLOCKED")
                     Text("Done").tag("DONE")
                 }
                 .pickerStyle(.segmented)
@@ -154,14 +152,15 @@ public struct TasksView: View {
     }
 
     private func toggleTaskStatus(_ task: TaskEntity) {
-        if task.status == "DONE" {
-            task.status = "TODO"
+        var updated = task
+        if updated.status == "DONE" {
+            updated.status = "TODO"
         } else {
-            task.status = "DONE"
+            updated.status = "DONE"
         }
-        task.updatedAt = ISO8601DateFormatter().string(from: Date())
-        task.syncStatus = "PENDING_UPDATE"
-        try? modelContext.save()
+        updated.updatedAt = ISO8601DateFormatter().string(from: Date())
+        updated.syncStatus = "PENDING_UPDATE"
+        localDb.updateTask(updated)
     }
 
     private func saveNewTask() {
@@ -173,16 +172,14 @@ public struct TasksView: View {
             category: newCategory,
             syncStatus: "PENDING_UPLOAD"
         )
-        modelContext.insert(newTask)
-        try? modelContext.save()
+        localDb.insertTask(newTask)
         newTitle = ""
     }
 
     private func deleteTask(at offsets: IndexSet) {
         for index in offsets {
             let task = filteredTasks[index]
-            modelContext.delete(task)
+            localDb.deleteTask(id: task.id)
         }
-        try? modelContext.save()
     }
 }

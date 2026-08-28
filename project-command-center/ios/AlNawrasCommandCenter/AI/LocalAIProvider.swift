@@ -1,5 +1,4 @@
 import Foundation
-import SwiftData
 import Combine
 
 @MainActor
@@ -26,8 +25,8 @@ public final class LocalAIProvider: ObservableObject {
 
     public init() {}
 
-    public func processQuery(_ query: String, context: ModelContext, isOnline: Bool) async -> AIQueryResponse {
-        let ragResults = LocalRAGEngine.shared.retrieveRelevantContext(query: query, context: context)
+    public func processQuery(_ query: String, localDb: LocalDatabase, isOnline: Bool) async -> AIQueryResponse {
+        let ragResults = LocalRAGEngine.shared.retrieveRelevantContext(query: query, localDb: localDb)
 
         if let topMatch = ragResults.first {
             return AIQueryResponse(

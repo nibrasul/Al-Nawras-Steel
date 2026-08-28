@@ -1,9 +1,7 @@
 import SwiftUI
-import SwiftData
 
 public struct MemoryView: View {
-    @Environment(\.modelContext) private var modelContext
-    @Query(sort: \MemoryEntity.createdAt, order: .reverse) private var memories: [MemoryEntity]
+    @EnvironmentObject var localDb: LocalDatabase
 
     @Binding var showPdfModal: Bool
     @Binding var pdfTargetPage: Int
@@ -22,7 +20,7 @@ public struct MemoryView: View {
     }
 
     public var filteredMemories: [MemoryEntity] {
-        memories.filter { mem in
+        localDb.memories.filter { mem in
             let matchesCategory = selectedCategory == "ALL" || mem.category == selectedCategory
             let matchesSearch = searchQuery.isEmpty || mem.title.localizedCaseInsensitiveContains(searchQuery) || mem.content.localizedCaseInsensitiveContains(searchQuery)
             return matchesCategory && matchesSearch
@@ -47,7 +45,7 @@ public struct MemoryView: View {
                 // Category Filter Pills
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 8) {
-                        CategoryPill(title: "All (\(memories.count))", isSelected: selectedCategory == "ALL") { selectedCategory = "ALL" }
+                        CategoryPill(title: "All (\(localDb.memories.count))", isSelected: selectedCategory == "ALL") { selectedCategory = "ALL" }
                         CategoryPill(title: "Requirements", isSelected: selectedCategory == "Requirements") { selectedCategory = "Requirements" }
                         CategoryPill(title: "Architecture", isSelected: selectedCategory == "Architecture") { selectedCategory = "Architecture" }
                         CategoryPill(title: "CRM", isSelected: selectedCategory == "CRM") { selectedCategory = "CRM" }
@@ -178,8 +176,7 @@ public struct MemoryView: View {
             clientConfirmed: isClientConfirmed,
             syncStatus: "PENDING_UPLOAD"
         )
-        modelContext.insert(mem)
-        try? modelContext.save()
+        localDb.insertMemory(mem)
         newTitle = ""
         newContent = ""
     }
@@ -203,3 +200,4 @@ public struct CategoryPill: View {
         }
     }
 }
+

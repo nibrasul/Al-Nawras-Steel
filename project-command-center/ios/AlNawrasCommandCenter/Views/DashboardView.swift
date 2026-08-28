@@ -1,13 +1,9 @@
 import SwiftUI
-import SwiftData
 
 public struct DashboardView: View {
     @EnvironmentObject var apiService: APIService
     @EnvironmentObject var networkMonitor: NetworkMonitor
-
-    @Query public var localTasks: [TaskEntity]
-    @Query public var localMemories: [MemoryEntity]
-    @Query public var localDecisions: [DecisionEntity]
+    @EnvironmentObject var localDb: LocalDatabase
 
     @Binding var showStuckModal: Bool
     @Binding var showPdfModal: Bool
@@ -122,9 +118,9 @@ public struct DashboardView: View {
                             Divider()
 
                             HStack(spacing: 12) {
-                                MetricPill(title: "Status", value: localTasks.contains { $0.isBlocked } ? "AT_RISK" : "ON_TRACK", color: .orange)
-                                MetricPill(title: "Tasks", value: "\(localTasks.count) Total", color: .blue)
-                                MetricPill(title: "Blocked", value: "\(localTasks.filter { $0.isBlocked }.count) Items", color: .red)
+                                MetricPill(title: "Status", value: localDb.tasks.contains { $0.isBlocked } ? "AT_RISK" : "ON_TRACK", color: .orange)
+                                MetricPill(title: "Tasks", value: "\(localDb.tasks.count) Total", color: .blue)
+                                MetricPill(title: "Blocked", value: "\(localDb.tasks.filter { $0.isBlocked }.count) Items", color: .red)
                             }
                         }
                         .padding()
@@ -171,15 +167,15 @@ public struct DashboardView: View {
                         LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
                             UltraMetricCard(
                                 title: "TASKS TODO",
-                                value: "\(localTasks.filter { $0.status == "TODO" }.count)",
-                                subtitle: "\(localTasks.filter { $0.status == "IN_PROGRESS" }.count) In Progress",
+                                value: "\(localDb.tasks.filter { $0.status == "TODO" }.count)",
+                                subtitle: "\(localDb.tasks.filter { $0.status == "IN_PROGRESS" }.count) In Progress",
                                 icon: "checkmark.square.fill",
                                 color: .blue
                             )
 
                             UltraMetricCard(
                                 title: "BLOCKED ITEMS",
-                                value: "\(localTasks.filter { $0.isBlocked }.count)",
+                                value: "\(localDb.tasks.filter { $0.isBlocked }.count)",
                                 subtitle: "Requires Attention",
                                 icon: "exclamationmark.triangle.fill",
                                 color: .red
@@ -187,15 +183,15 @@ public struct DashboardView: View {
 
                             UltraMetricCard(
                                 title: "KNOWLEDGE MEMORIES",
-                                value: "\(localMemories.count)",
-                                subtitle: "\(localMemories.filter { $0.clientConfirmed }.count) Client Confirmed",
+                                value: "\(localDb.memories.count)",
+                                subtitle: "\(localDb.memories.filter { $0.clientConfirmed }.count) Client Confirmed",
                                 icon: "brain.head.profile",
                                 color: .purple
                             )
 
                             UltraMetricCard(
                                 title: "CLIENT DECISIONS",
-                                value: "\(localDecisions.count)",
+                                value: "\(localDb.decisions.count)",
                                 subtitle: "Approved Requirements",
                                 icon: "checkmark.seal.fill",
                                 color: .green
@@ -210,7 +206,7 @@ public struct DashboardView: View {
                                 .foregroundColor(.secondary)
                                 .padding(.horizontal)
 
-                            ForEach(localTasks.prefix(5)) { task in
+                            ForEach(localDb.tasks.prefix(5)) { task in
                                 HStack {
                                     VStack(alignment: .leading, spacing: 3) {
                                         Text(task.title)
@@ -248,9 +244,9 @@ public struct DashboardView: View {
     }
 
     private func calculateProgress() -> Int {
-        let total = localTasks.count
+        let total = localDb.tasks.count
         guard total > 0 else { return 50 }
-        let done = localTasks.filter { $0.status == "DONE" }.count
+        let done = localDb.tasks.filter { $0.status == "DONE" }.count
         return Int((Double(done) / Double(total)) * 100)
     }
 

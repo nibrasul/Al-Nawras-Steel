@@ -1,9 +1,7 @@
 import Foundation
-import SwiftData
 
-@Model
-public final class TaskEntity {
-    @Attribute(.unique) public var id: String
+public struct TaskEntity: Identifiable, Codable {
+    public var id: String
     public var title: String
     public var taskDescription: String
     public var priority: String
@@ -57,9 +55,8 @@ public final class TaskEntity {
     }
 }
 
-@Model
-public final class MemoryEntity {
-    @Attribute(.unique) public var id: String
+public struct MemoryEntity: Identifiable, Codable {
+    public var id: String
     public var title: String
     public var category: String
     public var content: String
@@ -119,9 +116,8 @@ public final class MemoryEntity {
     }
 }
 
-@Model
-public final class MemoryVersionEntity {
-    @Attribute(.unique) public var id: String
+public struct MemoryVersionEntity: Identifiable, Codable {
+    public var id: String
     public var memoryId: String
     public var versionNumber: Int
     public var previousTitle: String
@@ -154,9 +150,8 @@ public final class MemoryVersionEntity {
     }
 }
 
-@Model
-public final class DoubtEntity {
-    @Attribute(.unique) public var id: String
+public struct DoubtEntity: Identifiable, Codable {
+    public var id: String
     public var doubtQuestion: String
     public var context: String
     public var category: String
@@ -195,9 +190,8 @@ public final class DoubtEntity {
     }
 }
 
-@Model
-public final class DecisionEntity {
-    @Attribute(.unique) public var id: String
+public struct DecisionEntity: Identifiable, Codable {
+    public var id: String
     public var date: String
     public var decisionText: String
     public var reasonText: String
@@ -233,9 +227,8 @@ public final class DecisionEntity {
     }
 }
 
-@Model
-public final class MeetingEntity {
-    @Attribute(.unique) public var id: String
+public struct MeetingEntity: Identifiable, Codable {
+    public var id: String
     public var title: String
     public var date: String
     public var attendeesJson: String
@@ -265,9 +258,8 @@ public final class MeetingEntity {
     }
 }
 
-@Model
-public final class DocumentEntity {
-    @Attribute(.unique) public var id: String
+public struct DocumentEntity: Identifiable, Codable {
+    public var id: String
     public var filename: String
     public var fileType: String
     public var fileSize: Int
@@ -300,9 +292,8 @@ public final class DocumentEntity {
     }
 }
 
-@Model
-public final class DownloadItemEntity {
-    @Attribute(.unique) public var id: String
+public struct DownloadItemEntity: Identifiable, Codable {
+    public var id: String
     public var name: String
     public var itemDescription: String
     public var category: String
@@ -341,9 +332,8 @@ public final class DownloadItemEntity {
     }
 }
 
-@Model
-public final class AIConversationEntity {
-    @Attribute(.unique) public var id: String
+public struct AIConversationEntity: Identifiable, Codable {
+    public var id: String
     public var title: String
     public var createdAt: String
     public var lastMessageAt: String
@@ -361,9 +351,8 @@ public final class AIConversationEntity {
     }
 }
 
-@Model
-public final class AIMessageEntity {
-    @Attribute(.unique) public var id: String
+public struct AIMessageEntity: Identifiable, Codable {
+    public var id: String
     public var conversationId: String
     public var sender: String
     public var text: String
@@ -393,9 +382,9 @@ public final class AIMessageEntity {
     }
 }
 
-@Model
-public final class SyncOperationEntity {
-    @Attribute(.unique) public var operationId: String
+public struct SyncOperationEntity: Identifiable, Codable {
+    public var operationId: String
+    public var id: String { operationId }
     public var entityType: String
     public var action: String
     public var payloadJson: String

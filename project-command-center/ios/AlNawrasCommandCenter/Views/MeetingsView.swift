@@ -1,9 +1,7 @@
 import SwiftUI
-import SwiftData
 
 public struct MeetingsView: View {
-    @Environment(\.modelContext) private var modelContext
-    @Query(sort: \MeetingEntity.date, order: .reverse) private var meetings: [MeetingEntity]
+    @EnvironmentObject var localDb: LocalDatabase
 
     @State private var showCreateModal: Bool = false
     @State private var newTitle: String = ""
@@ -14,7 +12,7 @@ public struct MeetingsView: View {
     public var body: some View {
         NavigationStack {
             VStack {
-                if meetings.isEmpty {
+                if localDb.meetings.isEmpty {
                     VStack(spacing: 12) {
                         Image(systemName: "person.2.fill")
                             .font(.system(size: 40))
@@ -30,7 +28,7 @@ public struct MeetingsView: View {
                     .frame(maxHeight: .infinity)
                 } else {
                     List {
-                        ForEach(meetings) { m in
+                        ForEach(localDb.meetings) { m in
                             VStack(alignment: .leading, spacing: 6) {
                                 HStack {
                                     Text(m.title)
@@ -78,8 +76,7 @@ public struct MeetingsView: View {
                         ToolbarItem(placement: .confirmationAction) {
                             Button("Save") {
                                 let m = MeetingEntity(id: "MTG-\(Date().timeIntervalSince1970)", title: newTitle, summary: newSummary)
-                                modelContext.insert(m)
-                                try? modelContext.save()
+                                localDb.insertMeeting(m)
                                 newTitle = ""
                                 newSummary = ""
                                 showCreateModal = false

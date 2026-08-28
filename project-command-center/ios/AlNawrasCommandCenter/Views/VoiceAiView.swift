@@ -1,12 +1,11 @@
 import SwiftUI
 import AVFoundation
-import SwiftData
 
 public struct VoiceAiView: View {
-    @Environment(\.modelContext) private var modelContext
     @EnvironmentObject var apiService: APIService
     @EnvironmentObject var networkMonitor: NetworkMonitor
     @EnvironmentObject var speechManager: SpeechRecognizerManager
+    @EnvironmentObject var localDb: LocalDatabase
 
     @State private var voiceState: VoiceState = .idle
     @State private var conversationMessages: [VoiceMessage] = [
@@ -214,8 +213,7 @@ public struct VoiceAiView: View {
         voiceState = .thinking
 
         Task {
-            // Process query locally via SwiftData RAG
-            let res = await LocalAIProvider.shared.processQuery(query, context: modelContext, isOnline: networkMonitor.isConnected)
+            let res = await LocalAIProvider.shared.processQuery(query, localDb: localDb, isOnline: networkMonitor.isConnected)
             let prov = ProvenanceInfo(
                 source: res.source,
                 pageNumber: res.pageNumber != nil ? "\(res.pageNumber!)" : "Not available",

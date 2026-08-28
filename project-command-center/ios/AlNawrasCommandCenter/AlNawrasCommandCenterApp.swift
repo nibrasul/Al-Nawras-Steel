@@ -1,5 +1,4 @@
 import SwiftUI
-import SwiftData
 
 @main
 public struct AlNawrasCommandCenterApp: App {
@@ -8,6 +7,7 @@ public struct AlNawrasCommandCenterApp: App {
     @StateObject private var offlineManager = OfflineQueueManager()
     @StateObject private var speechManager = SpeechRecognizerManager()
     @StateObject private var notificationManager = NotificationManager()
+    @StateObject private var localDb = LocalDatabase.shared
 
     @State private var isShowingSplash: Bool = true
 
@@ -22,6 +22,7 @@ public struct AlNawrasCommandCenterApp: App {
                     .environmentObject(offlineManager)
                     .environmentObject(speechManager)
                     .environmentObject(notificationManager)
+                    .environmentObject(localDb)
 
                 if isShowingSplash {
                     SplashScreenView(isShowingSplash: $isShowingSplash)
@@ -29,7 +30,6 @@ public struct AlNawrasCommandCenterApp: App {
                         .zIndex(1)
                 }
             }
-            .modelContainer(LocalDatabase.shared.modelContainer)
         }
     }
 }
