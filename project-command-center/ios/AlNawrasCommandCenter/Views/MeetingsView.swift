@@ -1,76 +1,94 @@
 import SwiftUI
+import SwiftData
 
 public struct MeetingsView: View {
-    @EnvironmentObject var apiService: APIService
-    @State private var meetings: [MeetingItem] = []
-    @State private var isLoading: Bool = true
+    @Environment(\.modelContext) private var modelContext
+    @Query(sort: \MeetingEntity.date, order: .reverse) private var meetings: [MeetingEntity]
+
+    @State private var showCreateModal: Bool = false
+    @State private var newTitle: String = ""
+    @State private var newSummary: String = ""
+
+    public init() {}
 
     public var body: some View {
         NavigationStack {
-            List(meetings) { mtg in
-                VStack(alignment: .leading, spacing: 10) {
-                    HStack {
-                        Text(mtg.title)
+            VStack {
+                if meetings.isEmpty {
+                    VStack(spacing: 12) {
+                        Image(systemName: "person.2.fill")
+                            .font(.system(size: 40))
+                            .foregroundColor(.gray)
+                        Text("No Recorded Meetings")
                             .font(.headline)
-                        Spacer()
-                        Text(mtg.status)
-                            .font(.caption2)
-                            .fontWeight(.bold)
-                            .padding(.horizontal, 6)
-                            .padding(.vertical, 2)
-                            .background(Color.purple.opacity(0.2))
-                            .foregroundColor(.purple)
-                            .cornerRadius(4)
-                    }
-
-                    if let agenda = mtg.agenda, !agenda.isEmpty {
-                        Text("Agenda: \(agenda)")
-                            .font(.subheadline)
+                        Text("Record meeting summaries, attendee lists, and client decisions.")
+                            .font(.caption)
                             .foregroundColor(.secondary)
+                            .multilineTextAlignment(.center)
+                            .padding(.horizontal)
                     }
-
-                    if let items = mtg.actionItems, !items.isEmpty {
-                        VStack(alignment: .leading, spacing: 6) {
-                            Text("ACTION ITEM: \(items)")
-                                .font(.caption)
-                                .fontWeight(.bold)
-
-                            Button("+ Create Linked Task") {
-                                Task {
-                                    let task = TaskItem(
-                                        id: "TSK-\(Date().timeIntervalSince1970)",
-                                        title: "Linked Task: \(items)",
-                                        description: "Action item from \(mtg.title)",
-                                        priority: "HIGH",
-                                        category: "Meeting Action Item"
-                                    )
-                                    _ = try? await apiService.createTask(task)
+                    .frame(maxHeight: .infinity)
+                } else {
+                    List {
+                        ForEach(meetings) { m in
+                            VStack(alignment: .leading, spacing: 6) {
+                                HStack {
+                                    Text(m.title)
+                                        .font(.headline)
+                                    Spacer()
+                                    Text(m.date)
+                                        .font(.caption2)
+                                        .foregroundColor(.gray)
                                 }
+
+                                Text(m.summary)
+                                    .font(.subheadline)
+                                    .foregroundColor(.secondary)
                             }
-                            .font(.caption2)
-                            .buttonStyle(.borderedProminent)
-                            .tint(.blue)
+                            .padding(.vertical, 4)
                         }
-                        .padding(8)
-                        .background(Color(.tertiarySystemBackground))
-                        .cornerRadius(8)
                     }
                 }
-                .padding(.vertical, 4)
             }
-            .navigationTitle("Meetings (3x/Wk)")
-            .refreshable { await loadMeetings() }
-            .task { await loadMeetings() }
+            .navigationTitle("Project Meetings")
+            .toolbar {
+                ToolbarItem(placement: .primaryAction) {
+                    Button(action: { showCreateModal = true }) {
+                        Image(systemName: "plus.circle.fill")
+                            .font(.title3)
+                            .foregroundColor(.red)
+                    }
+                }
+            }
+            .sheet(isPresented: $showCreateModal) {
+                NavigationStack {
+                    Form {
+                        Section("Meeting Summary") {
+                            TextField("Meeting Title", text: $newTitle)
+                            TextField("Key Notes & Decisions", text: $newSummary, axis: .vertical)
+                                .lineLimit(3...6)
+                        }
+                    }
+                    .navigationTitle("Record Meeting")
+                    .navigationBarTitleDisplayMode(.inline)
+                    .toolbar {
+                        ToolbarItem(placement: .cancellationAction) {
+                            Button("Cancel") { showCreateModal = false }
+                        }
+                        ToolbarItem(placement: .confirmationAction) {
+                            Button("Save") {
+                                let m = MeetingEntity(id: "MTG-\(Date().timeIntervalSince1970)", title: newTitle, summary: newSummary)
+                                modelContext.insert(m)
+                                try? modelContext.save()
+                                newTitle = ""
+                                newSummary = ""
+                                showCreateModal = false
+                            }
+                            .disabled(newTitle.isEmpty)
+                        }
+                    }
+                }
+            }
         }
-    }
-
-    private func loadMeetings() async {
-        isLoading = true
-        do {
-            meetings = try await apiService.fetchMeetings()
-        } catch {
-            print("Meetings load error:", error)
-        }
-        isLoading = false
     }
 }

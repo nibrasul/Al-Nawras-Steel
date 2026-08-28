@@ -1,13 +1,16 @@
 import SwiftUI
 import AVFoundation
+import SwiftData
 
 public struct VoiceAiView: View {
+    @Environment(\.modelContext) private var modelContext
     @EnvironmentObject var apiService: APIService
+    @EnvironmentObject var networkMonitor: NetworkMonitor
     @EnvironmentObject var speechManager: SpeechRecognizerManager
 
     @State private var voiceState: VoiceState = .idle
     @State private var conversationMessages: [VoiceMessage] = [
-        VoiceMessage(sender: "AI", text: "Hello! I am your Project AI Assistant. Tap the microphone to talk about requirements, tasks, or client decisions.", provenance: nil)
+        VoiceMessage(sender: "AI", text: "Hello! I am your Project Personal Assistant. Tap the microphone or speak your question to ask about requirements, tasks, or client decisions.", provenance: nil)
     ]
     @State private var speechSynthesizer = AVSpeechSynthesizer()
     @State private var isHandsFreeMode: Bool = false
@@ -39,7 +42,7 @@ public struct VoiceAiView: View {
                     Text("🎙️ Talk to Project AI")
                         .font(.headline)
                         .fontWeight(.bold)
-                    Text("HANDS-FREE CONVERSATIONAL MODE")
+                    Text("ON-DEVICE PERSONAL ASSISTANT")
                         .font(.system(size: 9, weight: .bold, design: .monospaced))
                         .foregroundColor(.red)
                 }
@@ -141,7 +144,7 @@ public struct VoiceAiView: View {
                         }
                     }
 
-                    // Main Microphone Pulse Button
+                    // Main Microphone Orb Button
                     Button(action: toggleVoiceRecording) {
                         ZStack {
                             Circle()
@@ -195,7 +198,7 @@ public struct VoiceAiView: View {
             speechManager.stopRecording()
             let query = speechManager.transcribedText
             if !query.isEmpty {
-                sendVoiceQuery(query)
+                processVoiceQuery(query)
             } else {
                 voiceState = .idle
             }
@@ -206,28 +209,23 @@ public struct VoiceAiView: View {
         }
     }
 
-    private func sendVoiceQuery(_ query: String) {
+    private func processVoiceQuery(_ query: String) {
         conversationMessages.append(VoiceMessage(sender: "USER", text: query, provenance: nil))
         voiceState = .thinking
 
         Task {
-            do {
-                let res = try await apiService.sendVoiceQuery(query: query)
-                let prov = ProvenanceInfo(
-                    source: res.provenance.source,
-                    pageNumber: res.provenance.pageNumber,
-                    verificationStatus: res.provenance.verificationStatus
-                )
-                let aiMsg = VoiceMessage(sender: "AI", text: res.answer, provenance: prov)
-                conversationMessages.append(aiMsg)
+            // Process query locally via SwiftData RAG
+            let res = await LocalAIProvider.shared.processQuery(query, context: modelContext, isOnline: networkMonitor.isConnected)
+            let prov = ProvenanceInfo(
+                source: res.source,
+                pageNumber: res.pageNumber != nil ? "\(res.pageNumber!)" : "Not available",
+                verificationStatus: res.verificationStatus
+            )
+            let aiMsg = VoiceMessage(sender: "AI", text: res.answer, provenance: prov)
+            conversationMessages.append(aiMsg)
 
-                // Text-to-Speech Output
-                speakText(res.answer)
-            } catch {
-                let errMsg = VoiceMessage(sender: "AI", text: "Error fetching AI response: \(error.localizedDescription)", provenance: nil)
-                conversationMessages.append(errMsg)
-                voiceState = .idle
-            }
+            // Text-to-Speech Output
+            speakText(res.answer)
         }
     }
 
@@ -239,8 +237,7 @@ public struct VoiceAiView: View {
 
         speechSynthesizer.speak(utterance)
 
-        // Reset state after speaking
-        DispatchQueue.main.asyncAfter(deadline: .now() + Double(text.count) * 0.06 + 1.0) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + Double(text.count) * 0.05 + 1.0) {
             voiceState = .idle
             if isHandsFreeMode {
                 toggleVoiceRecording()

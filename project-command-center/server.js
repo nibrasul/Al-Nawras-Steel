@@ -159,6 +159,60 @@ v1Router.post('/sync/batch', async (req, res) => {
   }
 });
 
+// Phase 6 Incremental Sync APIs
+v1Router.get('/sync/bootstrap', async (req, res) => {
+  res.json({
+    version: '1.0.0',
+    packages: [
+      { id: 'PKG-DATA', name: 'Project Data', size: 15400000, checksum: 'sha256-a1b2c3d4e5f6', downloadUrl: '/api/v1/sync/download/data' },
+      { id: 'PKG-HANDBOOK', name: 'Execution Handbook PDF', size: 8200000, checksum: 'sha256-f6e5d4c3b2a1', downloadUrl: '/api/v1/sync/download/handbook' },
+      { id: 'PKG-KNOWLEDGE', name: 'Knowledge RAG Chunks', size: 4500000, checksum: 'sha256-998877665544', downloadUrl: '/api/v1/sync/download/knowledge' },
+      { id: 'PKG-MODEL', name: 'Offline AI Personal Model', size: 1200000000, checksum: 'sha256-112233445566', downloadUrl: '/api/v1/sync/download/model' }
+    ]
+  });
+});
+
+v1Router.post('/sync/push', async (req, res) => {
+  try {
+    const { operations } = req.body;
+    if (Array.isArray(operations)) {
+      for (const op of operations) {
+        if (op.entityType === 'TASK') {
+          await neonStore.saveTask(op.payload);
+        } else if (op.entityType === 'MEMORY') {
+          await neonStore.saveMemory(op.payload);
+        } else if (op.entityType === 'DECISION') {
+          await neonStore.saveDecision(op.payload);
+        }
+      }
+    }
+    res.json({ success: true, syncedCount: operations ? operations.length : 0 });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+v1Router.post('/sync/pull', async (req, res) => {
+  try {
+    const tasks = await neonStore.getTasks();
+    const memories = await neonStore.getMemories();
+    const decisions = await neonStore.getDecisions();
+    res.json({
+      timestamp: new Date().toISOString(),
+      tasks,
+      memories,
+      decisions
+    });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+v1Router.get('/sync/status', async (req, res) => {
+  res.json({ status: 'ONLINE', database: 'NEON_POSTGRESQL', version: 'Phase 6 Active' });
+});
+
+
 // 5. Search Everything
 v1Router.get('/search', async (req, res) => {
   const queryStr = req.query.q || '';

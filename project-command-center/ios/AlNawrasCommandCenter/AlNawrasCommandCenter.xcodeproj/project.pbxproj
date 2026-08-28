@@ -29,6 +29,13 @@
 		110000012800000100000020 /* Views/MemoryVersionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110000012800000000000020 /* Views/MemoryVersionView.swift */; };
 		110000012800000100000021 /* Views/VoiceAiView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110000012800000000000021 /* Views/VoiceAiView.swift */; };
 		110000012800000100000022 /* Views/ConflictResolverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110000012800000000000022 /* Views/ConflictResolverView.swift */; };
+		110000012800000100000023 /* Entities/Entities.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110000012800000000000023 /* Entities/Entities.swift */; };
+		110000012800000100000024 /* Services/LocalDatabase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110000012800000000000024 /* Services/LocalDatabase.swift */; };
+		110000012800000100000025 /* Services/DownloadManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110000012800000000000025 /* Services/DownloadManager.swift */; };
+		110000012800000100000026 /* Views/DownloadsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110000012800000000000026 /* Views/DownloadsView.swift */; };
+		110000012800000100000027 /* Views/OnboardingWizardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110000012800000000000027 /* Views/OnboardingWizardView.swift */; };
+		110000012800000100000028 /* AI/LocalRAGEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110000012800000000000028 /* AI/LocalRAGEngine.swift */; };
+		110000012800000100000029 /* AI/LocalAIProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110000012800000000000029 /* AI/LocalAIProvider.swift */; };
 		110000012800000100000050 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 110000012800000000000050 /* Assets.xcassets */; };
 /* End PBXBuildFile section */
 
@@ -55,6 +62,13 @@
 		110000012800000000000020 /* Views/MemoryVersionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/MemoryVersionView.swift; sourceTree = "<group>"; };
 		110000012800000000000021 /* Views/VoiceAiView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/VoiceAiView.swift; sourceTree = "<group>"; };
 		110000012800000000000022 /* Views/ConflictResolverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/ConflictResolverView.swift; sourceTree = "<group>"; };
+		110000012800000000000023 /* Entities/Entities.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Entities/Entities.swift; sourceTree = "<group>"; };
+		110000012800000000000024 /* Services/LocalDatabase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/LocalDatabase.swift; sourceTree = "<group>"; };
+		110000012800000000000025 /* Services/DownloadManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/DownloadManager.swift; sourceTree = "<group>"; };
+		110000012800000000000026 /* Views/DownloadsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/DownloadsView.swift; sourceTree = "<group>"; };
+		110000012800000000000027 /* Views/OnboardingWizardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/OnboardingWizardView.swift; sourceTree = "<group>"; };
+		110000012800000000000028 /* AI/LocalRAGEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AI/LocalRAGEngine.swift; sourceTree = "<group>"; };
+		110000012800000000000029 /* AI/LocalAIProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AI/LocalAIProvider.swift; sourceTree = "<group>"; };
 		110000012800000000000050 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		110000012800000000000099 /* AlNawrasCommandCenter.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AlNawrasCommandCenter.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -95,6 +109,13 @@
 				110000012800000000000020 /* Views/MemoryVersionView.swift */,
 				110000012800000000000021 /* Views/VoiceAiView.swift */,
 				110000012800000000000022 /* Views/ConflictResolverView.swift */,
+				110000012800000000000023 /* Entities/Entities.swift */,
+				110000012800000000000024 /* Services/LocalDatabase.swift */,
+				110000012800000000000025 /* Services/DownloadManager.swift */,
+				110000012800000000000026 /* Views/DownloadsView.swift */,
+				110000012800000000000027 /* Views/OnboardingWizardView.swift */,
+				110000012800000000000028 /* AI/LocalRAGEngine.swift */,
+				110000012800000000000029 /* AI/LocalAIProvider.swift */,
 				110000012800000000000050 /* Assets.xcassets */,
 				110000012800000000000099 /* AlNawrasCommandCenter.app */,
 			);
@@ -191,6 +212,13 @@
 				110000012800000100000020 /* Views/MemoryVersionView.swift in Sources */,
 				110000012800000100000021 /* Views/VoiceAiView.swift in Sources */,
 				110000012800000100000022 /* Views/ConflictResolverView.swift in Sources */,
+				110000012800000100000023 /* Entities/Entities.swift in Sources */,
+				110000012800000100000024 /* Services/LocalDatabase.swift in Sources */,
+				110000012800000100000025 /* Services/DownloadManager.swift in Sources */,
+				110000012800000100000026 /* Views/DownloadsView.swift in Sources */,
+				110000012800000100000027 /* Views/OnboardingWizardView.swift in Sources */,
+				110000012800000100000028 /* AI/LocalRAGEngine.swift in Sources */,
+				110000012800000100000029 /* AI/LocalAIProvider.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -212,7 +240,7 @@
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Microphone access is required for voice note dictation.";
 				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Speech recognition is required to convert voice notes to editable text.";
-				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MARKETING_VERSION = 1.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.alnawras.commandcenter;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -236,7 +264,7 @@
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Microphone access is required for voice note dictation.";
 				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Speech recognition is required to convert voice notes to editable text.";
-				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MARKETING_VERSION = 1.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.alnawras.commandcenter;
 				PRODUCT_NAME = "$(TARGET_NAME)";

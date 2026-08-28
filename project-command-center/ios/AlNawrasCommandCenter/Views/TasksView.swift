@@ -1,124 +1,149 @@
 import SwiftUI
+import SwiftData
 
 public struct TasksView: View {
-    @EnvironmentObject var apiService: APIService
-    @EnvironmentObject var offlineManager: OfflineQueueManager
-    @EnvironmentObject var networkMonitor: NetworkMonitor
+    @Environment(\.modelContext) private var modelContext
+    @Query(sort: \TaskEntity.createdAt, order: .reverse) private var tasks: [TaskEntity]
 
-    @State private var tasks: [TaskItem] = []
-    @State private var isLoading: Bool = true
-    @State private var showCreateSheet: Bool = false
+    @State private var selectedFilter: String = "ALL"
+    @State private var showCreateModal: Bool = false
     @State private var newTitle: String = ""
-    @State private var newDesc: String = ""
     @State private var newCategory: String = "General"
     @State private var newPriority: String = "MEDIUM"
 
+    public init() {}
+
+    public var filteredTasks: [TaskEntity] {
+        switch selectedFilter {
+        case "TODO": return tasks.filter { $0.status == "TODO" }
+        case "IN_PROGRESS": return tasks.filter { $0.status == "IN_PROGRESS" }
+        case "BLOCKED": return tasks.filter { $0.isBlocked }
+        case "DONE": return tasks.filter { $0.status == "DONE" }
+        default: return tasks
+        }
+    }
+
     public var body: some View {
         NavigationStack {
-            List {
-                ForEach(tasks) { task in
-                    VStack(alignment: .leading, spacing: 6) {
-                        HStack {
-                            Text("\(task.id) • \(task.category ?? "General")")
-                                .font(.caption2)
-                                .fontWeight(.bold)
-                                .foregroundColor(.gray)
-                            Spacer()
-                            Text(task.status)
-                                .font(.caption2)
-                                .fontWeight(.bold)
-                                .padding(.horizontal, 6)
-                                .padding(.vertical, 2)
-                                .background(task.status == "COMPLETED" ? Color.green.opacity(0.2) : Color.orange.opacity(0.2))
-                                .foregroundColor(task.status == "COMPLETED" ? .green : .orange)
-                                .cornerRadius(4)
-                        }
+            VStack(spacing: 0) {
+                // Filter Segment Bar
+                Picker("Filter Tasks", selection: $selectedFilter) {
+                    Text("All (\(tasks.count))").tag("ALL")
+                    Text("To Do").tag("TODO")
+                    Text("In Progress").tag("IN_PROGRESS")
+                    Text("Blocked (\(tasks.filter { $0.isBlocked }.count))").tag("BLOCKED")
+                    Text("Done").tag("DONE")
+                }
+                .pickerStyle(.segmented)
+                .padding()
 
-                        Text(task.title)
+                if filteredTasks.isEmpty {
+                    VStack(spacing: 12) {
+                        Image(systemName: "checkmark.circle")
+                            .font(.system(size: 40))
+                            .foregroundColor(.gray)
+                        Text("No Tasks Found")
                             .font(.headline)
-
-                        if let desc = task.description, !desc.isEmpty {
-                            Text(desc)
-                                .font(.subheadline)
-                                .foregroundColor(.secondary)
-                        }
-
-                        HStack {
-                            Label("Due \(task.dueDate ?? "TBD")", systemImage: "calendar")
-                                .font(.caption2)
-                                .foregroundColor(.gray)
-                            Spacer()
-                            Text("Priority: \(task.priority)")
-                                .font(.caption2)
-                                .fontWeight(.bold)
-                                .foregroundColor(task.priority == "CRITICAL" || task.priority == "HIGH" ? .red : .blue)
-                        }
+                        Text("Create a task manually, via Voice AI, or extract tasks from uploaded PDF documents.")
+                            .font(.caption)
+                            .foregroundColor(.secondary)
+                            .multilineTextAlignment(.center)
+                            .padding(.horizontal)
                     }
-                    .padding(.vertical, 4)
-                    .swipeActions(edge: .trailing, allowsFullSwipe: true) {
-                        Button(role: .destructive) {
-                            Task { await deleteTask(task.id) }
-                        } label: {
-                            Label("Delete", systemImage: "trash")
-                        }
+                    .frame(maxHeight: .infinity)
+                } else {
+                    List {
+                        ForEach(filteredTasks) { task in
+                            VStack(alignment: .leading, spacing: 6) {
+                                HStack {
+                                    Button(action: { toggleTaskStatus(task) }) {
+                                        Image(systemName: task.status == "DONE" ? "checkmark.circle.fill" : "circle")
+                                            .foregroundColor(task.status == "DONE" ? .green : .gray)
+                                            .font(.title3)
+                                    }
 
-                        if task.status != "COMPLETED" {
-                            Button {
-                                Task { await toggleComplete(task) }
-                            } label: {
-                                Label("Complete", systemImage: "checkmark.circle")
+                                    VStack(alignment: .leading, spacing: 2) {
+                                        Text(task.title)
+                                            .font(.headline)
+                                            .strikethrough(task.status == "DONE")
+
+                                        Text("\(task.category) • Priority: \(task.priority)")
+                                            .font(.caption)
+                                            .foregroundColor(.secondary)
+                                    }
+
+                                    Spacer()
+
+                                    if task.isBlocked {
+                                        Text("BLOCKED")
+                                            .font(.system(size: 8, weight: .black))
+                                            .padding(.horizontal, 6)
+                                            .padding(.vertical, 3)
+                                            .background(Color.red.opacity(0.15))
+                                            .foregroundColor(.red)
+                                            .cornerRadius(4)
+                                    }
+                                }
+
+                                if let doc = task.sourceDocument {
+                                    HStack(spacing: 4) {
+                                        Image(systemName: "doc.text.fill")
+                                            .font(.system(size: 10))
+                                            .foregroundColor(.blue)
+                                        Text("Source: \(doc) \(task.pdfPage != nil ? "• Page \(task.pdfPage!)" : "")")
+                                            .font(.system(size: 9))
+                                            .foregroundColor(.secondary)
+                                    }
+                                    .padding(4)
+                                    .background(Color.blue.opacity(0.06))
+                                    .cornerRadius(6)
+                                }
                             }
-                            .tint(.green)
-                        } else {
-                            Button {
-                                Task { await toggleComplete(task) }
-                            } label: {
-                                Label("Reopen", systemImage: "arrow.uturn.backward")
-                            }
-                            .tint(.orange)
+                            .padding(.vertical, 4)
                         }
+                        .onDelete(perform: deleteTask)
                     }
                 }
             }
-            .navigationTitle("Tasks")
+            .navigationTitle("Project Tasks")
             .toolbar {
-                Button(action: { showCreateSheet = true }) {
-                    Image(systemName: "plus")
+                ToolbarItem(placement: .primaryAction) {
+                    Button(action: { showCreateModal = true }) {
+                        Image(systemName: "plus.circle.fill")
+                            .font(.title3)
+                            .foregroundColor(.red)
+                    }
                 }
             }
-            .refreshable {
-                await loadTasks()
-            }
-            .task {
-                await loadTasks()
-            }
-            .sheet(isPresented: $showCreateSheet) {
+            .sheet(isPresented: $showCreateModal) {
                 NavigationStack {
                     Form {
-                        Section("Task Info") {
+                        Section("Task Details") {
                             TextField("Task Title", text: $newTitle)
-                            TextField("Description", text: $newDesc)
                             Picker("Category", selection: $newCategory) {
                                 Text("General").tag("General")
-                                Text("Discovery").tag("Discovery")
-                                Text("Integration").tag("Integration")
-                                Text("Frontend").tag("Frontend")
+                                Text("Core App").tag("Core App")
+                                Text("CRM Integration").tag("CRM Integration")
+                                Text("SEO / Content").tag("SEO / Content")
                             }
                             Picker("Priority", selection: $newPriority) {
-                                Text("MEDIUM").tag("MEDIUM")
-                                Text("HIGH").tag("HIGH")
-                                Text("CRITICAL").tag("CRITICAL")
+                                Text("Low").tag("LOW")
+                                Text("Medium").tag("MEDIUM")
+                                Text("High").tag("HIGH")
+                                Text("Critical").tag("CRITICAL")
                             }
                         }
                     }
-                    .navigationTitle("Create Task")
+                    .navigationTitle("New Project Task")
+                    .navigationBarTitleDisplayMode(.inline)
                     .toolbar {
                         ToolbarItem(placement: .cancellationAction) {
-                            Button("Cancel") { showCreateSheet = false }
+                            Button("Cancel") { showCreateModal = false }
                         }
                         ToolbarItem(placement: .confirmationAction) {
-                            Button("Save") {
-                                Task { await createNewTask() }
+                            Button("Save Task") {
+                                saveNewTask()
+                                showCreateModal = false
                             }
                             .disabled(newTitle.trimmingCharacters(in: .whitespaces).isEmpty)
                         }
@@ -128,62 +153,36 @@ public struct TasksView: View {
         }
     }
 
-    private func loadTasks() async {
-        isLoading = true
-        do {
-            tasks = try await apiService.fetchTasks()
-        } catch {
-            print("Tasks load error:", error)
+    private func toggleTaskStatus(_ task: TaskEntity) {
+        if task.status == "DONE" {
+            task.status = "TODO"
+        } else {
+            task.status = "DONE"
         }
-        isLoading = false
+        task.updatedAt = ISO8601DateFormatter().string(from: Date())
+        task.syncStatus = "PENDING_UPDATE"
+        try? modelContext.save()
     }
 
-    private func createNewTask() async {
-        let newTask = TaskItem(
+    private func saveNewTask() {
+        let newTask = TaskEntity(
             id: "TSK-\(Date().timeIntervalSince1970)",
             title: newTitle,
-            description: newDesc,
             priority: newPriority,
             status: "TODO",
-            dueDate: ISO8601DateFormatter().string(from: Date().addingTimeInterval(86400 * 7)).prefix(10).description,
-            category: newCategory
+            category: newCategory,
+            syncStatus: "PENDING_UPLOAD"
         )
-
-        if !networkMonitor.isConnected {
-            if let data = try? JSONEncoder().encode(newTask) {
-                offlineManager.enqueue(entityType: "task", action: "create", payloadData: data)
-            }
-            showCreateSheet = false
-            return
-        }
-
-        do {
-            _ = try await apiService.createTask(newTask)
-            showCreateSheet = false
-            newTitle = ""
-            newDesc = ""
-            await loadTasks()
-        } catch {
-            print("Create task error:", error)
-        }
+        modelContext.insert(newTask)
+        try? modelContext.save()
+        newTitle = ""
     }
 
-    private func toggleComplete(_ task: TaskItem) async {
-        let nextStatus = (task.status == "COMPLETED") ? "TODO" : "COMPLETED"
-        do {
-            _ = try await apiService.updateTaskStatus(id: task.id, status: nextStatus)
-            await loadTasks()
-        } catch {
-            print("Update task error:", error)
+    private func deleteTask(at offsets: IndexSet) {
+        for index in offsets {
+            let task = filteredTasks[index]
+            modelContext.delete(task)
         }
-    }
-
-    private func deleteTask(_ id: String) async {
-        do {
-            try await apiService.deleteTask(id: id)
-            await loadTasks()
-        } catch {
-            print("Delete task error:", error)
-        }
+        try? modelContext.save()
     }
 }

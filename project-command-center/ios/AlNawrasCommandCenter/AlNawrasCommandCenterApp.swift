@@ -1,4 +1,5 @@
 import SwiftUI
+import SwiftData
 
 @main
 public struct AlNawrasCommandCenterApp: App {
@@ -28,6 +29,7 @@ public struct AlNawrasCommandCenterApp: App {
                         .zIndex(1)
                 }
             }
+            .modelContainer(LocalDatabase.shared.modelContainer)
         }
     }
 }
