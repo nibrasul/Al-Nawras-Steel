@@ -427,3 +427,35 @@ export async function getLinkedInHighlights(): Promise<LinkedInRecord[]> {
     return [];
   }
 }
+
+export interface BlogPostRecord {
+  id: string;
+  slug: string;
+  title: string;
+  excerpt: string;
+  content: string;
+  category: string;
+  authorName: string;
+  coverImage: string | null;
+  published: boolean;
+  publishedAt: Date;
+}
+
+export async function getBlogPosts(): Promise<BlogPostRecord[]> {
+  try {
+    return await prisma.blogPost.findMany({
+      where: { published: true },
+      orderBy: [{ publishedAt: 'desc' }, { createdAt: 'desc' }],
+    });
+  } catch {
+    return [];
+  }
+}
+
+export async function getBlogPostBySlug(slug: string): Promise<BlogPostRecord | null> {
+  try {
+    return await prisma.blogPost.findUnique({ where: { slug } });
+  } catch {
+    return null;
+  }
+}

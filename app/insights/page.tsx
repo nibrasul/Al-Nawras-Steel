@@ -1,4 +1,6 @@
 import React from 'react';
+import Link from 'next/link';
+import { ArrowUpRight } from 'lucide-react';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import PageHero from '@/components/ui/PageHero';
@@ -7,16 +9,19 @@ import SectionHeader from '@/components/ui/SectionHeader';
 import ArticleCard from '@/components/ui/ArticleCard';
 import LinkedInCard from '@/components/ui/LinkedInCard';
 import QuoteForm from '@/components/forms/QuoteForm';
-import { getNewsletters, getLinkedInHighlights } from '@/lib/content';
+import { getNewsletters, getLinkedInHighlights, getBlogPosts } from '@/lib/content';
+
+export const revalidate = 60;
 
 export const metadata = {
-  title: 'Insights & Quarterly Newsletters | Al Nawras Steel ME',
+  title: 'Insights, Blog & Quarterly Newsletters | Al Nawras Steel ME',
   description:
-    'Access quarterly industrial steel newsletters, company news, and curated LinkedIn highlights from Al Nawras Steel ME leadership.',
+    'Access technical blog articles, quarterly industrial steel newsletters, and curated LinkedIn highlights from Al Nawras Steel ME leadership.',
 };
 
 export default async function InsightsPage() {
-  const [newsletters, linkedinPosts] = await Promise.all([
+  const [blogPosts, newsletters, linkedinPosts] = await Promise.all([
+    getBlogPosts(),
     getNewsletters(),
     getLinkedInHighlights(),
   ]);
@@ -43,8 +48,46 @@ export default async function InsightsPage() {
 
       <section className="py-20 sm:py-24 bg-white border-b border-canvas-border">
         <Container size="lg">
+          {blogPosts.length > 0 && (
+            <div className="mb-20">
+              <SectionHeader
+                index="01"
+                eyebrow="Engineering & Industry Blog"
+                title="Technical articles & updates"
+                description="Published insights from our engineering and commercial teams."
+              />
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {blogPosts.map((post) => (
+                  <Link
+                    key={post.id}
+                    href={`/insights/${post.slug}`}
+                    className="group bg-white border border-canvas-border hover:border-graphite-900 p-6 flex flex-col justify-between space-y-4 transition-colors"
+                  >
+                    <div className="space-y-2.5">
+                      <div className="flex items-center justify-between text-[11px] font-mono text-graphite-400">
+                        <span className="text-accent-red uppercase">{post.category}</span>
+                        <span>{new Date(post.publishedAt).toLocaleDateString()}</span>
+                      </div>
+                      <h3 className="text-lg font-semibold text-graphite-900 group-hover:text-accent-red transition-colors">
+                        {post.title}
+                      </h3>
+                      <p className="text-sm text-graphite-500 line-clamp-3 leading-relaxed">
+                        {post.excerpt}
+                      </p>
+                    </div>
+                    <div className="pt-3 border-t border-canvas-border flex items-center justify-between text-xs font-mono text-graphite-700 group-hover:text-accent-red">
+                      <span>Read Article</span>
+                      <ArrowUpRight className="w-4 h-4" />
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
+
           <SectionHeader
-            index="01"
+            index={blogPosts.length > 0 ? '02' : '01'}
             eyebrow="Quarterly Publications"
             title="Official company newsletters"
             description="Download quarterly industrial publications prepared by our Sharjah management."

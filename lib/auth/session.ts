@@ -1,4 +1,5 @@
 import bcrypt from 'bcryptjs';
+import { prisma } from '@/lib/db';
 
 export async function hashPassword(password: string): Promise<string> {
   return await bcrypt.hash(password, 10);
@@ -18,4 +19,33 @@ export function parseCookies(cookieHeader: string | null): Record<string, string
     }
   });
   return cookies;
+}
+
+export function getAdminUserIdFromRequest(request: Request): string | null {
+  const cookies = parseCookies(request.headers.get('cookie'));
+  const token = cookies['admin_token'];
+  if (!token || !token.startsWith('token_')) return null;
+  const parts = token.split('_');
+  return parts.length >= 3 ? parts[1] : null;
+}
+
+export async function recordAuditLog(userId: string | null, action: string, details: string) {
+  try {
+    let targetUserId = userId;
+    if (!targetUserId) {
+      const fallbackUser = await prisma.user.findFirst({ select: { id: true } });
+      targetUserId = fallbackUser?.id || null;
+    }
+    if (!targetUserId) return;
+
+    await prisma.auditLog.create({
+      data: {
+        userId: targetUserId,
+        action,
+        details,
+      },
+    });
+  } catch (err) {
+    console.warn('[AuditLog] Failed to record entry:', err);
+  }
 }

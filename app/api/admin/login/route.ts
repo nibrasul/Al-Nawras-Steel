@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
-import { comparePassword } from '@/lib/auth/session';
+import { comparePassword, recordAuditLog } from '@/lib/auth/session';
 
 export async function POST(request: Request) {
   try {
@@ -22,6 +22,8 @@ export async function POST(request: Request) {
     if (!isValid) {
       return NextResponse.json({ success: false, error: 'Invalid admin credentials' }, { status: 401 });
     }
+
+    await recordAuditLog(user.id, 'ADMIN_LOGIN', `${user.email} (${user.role}) signed in to admin console.`);
 
     // Set HTTP-Only Cookie for admin session
     const response = NextResponse.json({
