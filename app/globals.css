@@ -3,53 +3,58 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
-    color-scheme: dark;
-  }
-  
   html {
     scroll-behavior: smooth;
-    background-color: #07080A;
+    background-color: #FFFFFF;
+    color: #0F1115;
   }
 
   body {
-    color: #F9FAFB;
-    background-color: #07080A;
+    color: #0F1115;
+    background-color: #FFFFFF;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    text-rendering: optimizeLegibility;
   }
 
-  /* Custom Focus Ring for Accessibility */
+  /* Accessible focus ring */
   *:focus-visible {
-    outline: 2px solid #DC2626;
+    outline: 2px solid #C81E1E;
     outline-offset: 2px;
   }
 }
 
-/* Technical Subtle Grid Overlay */
-.bg-grid-pattern {
-  background-size: 40px 40px;
-  background-image: 
-    linear-gradient(to right, rgba(34, 38, 52, 0.25) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(34, 38, 52, 0.25) 1px, transparent 1px);
+/* Subtle Architectural Hairline Grid */
+.bg-architectural-grid {
+  background-size: 48px 48px;
+  background-image:
+    linear-gradient(to right, rgba(15, 17, 21, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 17, 21, 0.045) 1px, transparent 1px);
 }
 
-/* Custom Industrial Dark Scrollbar */
+.bg-architectural-grid-dark {
+  background-size: 48px 48px;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+}
+
+/* Refined Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #07080A;
+  background: #F7F6F3;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #222634;
+  background: #C4C2BA;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #DC2626;
+  background: #0F1115;
 }
 
 @keyframes fadeIn {
@@ -75,4 +80,3 @@
     scroll-behavior: auto !important;
   }
 }
-

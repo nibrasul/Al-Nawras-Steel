@@ -13,7 +13,12 @@ export const metadata = {
 };
 
 export default async function ProductsPage() {
-  const products = await prisma.product.findMany();
+  let products: Awaited<ReturnType<typeof prisma.product.findMany>> = [];
+  try {
+    products = await prisma.product.findMany();
+  } catch {
+    products = [];
+  }
 
   return (
     <div className="min-h-screen bg-industrial-black text-gray-100 font-sans selection:bg-industrial-red selection:text-white">

@@ -1,522 +1,479 @@
 import React from 'react';
 import Link from 'next/link';
 import {
-  ShieldCheck,
-  CheckCircle2,
-  Building2,
-  Award,
-  Users,
-  Wrench,
-  Factory,
-  Cog,
-  Layers,
-  Truck,
   ArrowUpRight,
-  Play,
+  CheckCircle2,
+  ShieldCheck,
   Linkedin,
-  Newspaper,
-  Phone,
-  Mail,
+  FileText,
   MapPin,
 } from 'lucide-react';
 
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import Container from '@/components/ui/Container';
-import Button from '@/components/ui/Button';
+import SectionHeader from '@/components/ui/SectionHeader';
 import IndustryCard from '@/components/ui/IndustryCard';
 import ProjectCard from '@/components/ui/ProjectCard';
-import QuoteForm from '@/components/forms/QuoteForm';
-import { FadeIn, StaggerContainer, StaggerItem, ParallaxBox } from '@/components/ui/Motion';
 import JsonLd from '@/components/seo/JsonLd';
-import { prisma } from '@/lib/db';
+import {
+  getIndustries,
+  getServices,
+  getCaseStudies,
+  getNewsletters,
+  getLinkedInHighlights,
+} from '@/lib/content';
 
-export const revalidate = 60; // Revalidate dynamic content every minute
+export const revalidate = 60;
 
 export default async function HomePage() {
-  const industries = await prisma.industry.findMany({
-    where: { published: true },
-    take: 5,
-  });
+  const [industries, services, caseStudies, newsletters, linkedinPosts] = await Promise.all([
+    getIndustries(true),
+    getServices(6),
+    getCaseStudies(3),
+    getNewsletters(),
+    getLinkedInHighlights(),
+  ]);
 
-  const caseStudies = await prisma.caseStudy.findMany({
-    where: { published: true },
-    take: 3,
-  });
+  const leadCaseStudy = caseStudies[0] ?? null;
+  const secondaryCaseStudies = caseStudies.slice(1, 3);
+  const latestNewsletter = newsletters[0] ?? null;
 
   return (
-    <div className="min-h-screen bg-white font-sans text-gray-900 selection:bg-[#DC2626] selection:text-white relative">
+    <div className="min-h-screen bg-white text-graphite-900 font-sans">
       <JsonLd type="Organization" data={{}} />
       <Header />
 
-      {/* 01 — HERO SECTION (High-Res Industrial Welder Photo Hero + High Contrast Dark Vignette Overlay) */}
-      <section className="relative min-h-[85vh] flex items-center bg-[#07090D] text-white overflow-hidden border-b border-gray-800">
-        <ParallaxBox offset={25} className="absolute inset-0 z-0">
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="absolute inset-0 w-full h-full object-cover filter brightness-[0.8] saturate-[1.1] scale-105"
-          >
-            <source src="/videos/steel.mp4" type="video/mp4" />
-          </video>
-        </ParallaxBox>
+      {/* 01 — ASYMMETRIC CINEMATIC HERO */}
+      <section className="relative bg-graphite-900 text-white border-b border-canvas-border-dark overflow-hidden">
+        <div className="absolute inset-0 bg-architectural-grid-dark opacity-70 pointer-events-none" />
 
-        {/* High-Contrast Gradient Overlays for 100% White Text Legibility */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#07090D]/95 via-[#07090D]/75 to-transparent z-10" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#07090D] via-transparent to-[#07090D]/40 z-10" />
-
-        {/* Hero Content */}
-        <Container size="lg" className="relative z-20 py-16 sm:py-24 lg:py-32">
-          <div className="max-w-3xl space-y-5">
-            <FadeIn direction="up" delay={0.1}>
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="bg-[#DC2626] text-white font-mono font-bold text-[10px] uppercase px-2.5 py-1 rounded">
-                  [EST. 1986]
+        <Container size="lg" className="relative z-10 py-14 sm:py-20 lg:py-24">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            {/* Left Editorial Column */}
+            <div className="lg:col-span-7 space-y-6">
+              <div className="inline-flex items-center gap-3 text-[11px] font-mono uppercase tracking-[0.16em]">
+                <span className="px-2.5 py-1 bg-accent-red text-white font-semibold">
+                  Est. 1986
                 </span>
-                <span className="text-xs font-mono font-bold text-[#EF4444] uppercase tracking-widest">
-                  30+ YEARS OF ENGINEERING EXCELLENCE IN UAE
+                <span className="text-graphite-300">
+                  Hamriyah Free Zone • Sharjah, UAE
                 </span>
               </div>
-            </FadeIn>
 
-            <FadeIn direction="up" delay={0.2}>
-              <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black uppercase tracking-tight font-mono leading-none text-white">
-                ENGINEERED FOR <span className="text-[#DC2626]">STRENGTH.</span> <br />
-                BUILT FOR INDUSTRY.
+              <h1 className="text-4xl sm:text-5xl lg:text-[56px] xl:text-[62px] font-semibold tracking-[-0.03em] leading-[1.06] text-white">
+                Heavy steel fabrication engineered for global industry.
               </h1>
-            </FadeIn>
 
-            <FadeIn direction="up" delay={0.3}>
-              <p className="text-sm sm:text-base lg:text-lg text-gray-300 leading-relaxed font-sans max-w-2xl">
-                Advanced steel fabrication and engineering solutions for Oil & Gas, Marine, Industrial, and Infrastructure projects operating out of our 15,000 m² Sharjah facility in Hamriyah Free Zone.
+              <p className="text-base sm:text-lg text-graphite-300 leading-relaxed max-w-xl">
+                Al Nawras Steel Middle East FZC delivers certified structural steelwork, rig substructures, mud tank systems, and industrial piping across Oil &amp; Gas, Marine Engineering, Steel Structures, and Heavy Industrial Manufacturing.
               </p>
-            </FadeIn>
 
-            {/* Action Buttons */}
-            <FadeIn direction="up" delay={0.4}>
-              <div className="pt-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
-                <Button href="/request-a-quote" variant="primary" size="lg" showArrow className="bg-[#DC2626] hover:bg-[#B91C1C] text-white">
-                  REQUEST A QUOTE
-                </Button>
-                <Button href="/services" variant="secondary" size="lg" className="border-gray-600 text-white hover:bg-white/10">
-                  EXPLORE CAPABILITIES
-                </Button>
+              <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+                <Link
+                  href="/request-a-quote"
+                  className="inline-flex items-center justify-center gap-2 bg-accent-red hover:bg-accent-red-hover text-white px-6 py-3.5 text-sm font-semibold tracking-tight transition-colors"
+                >
+                  <span>Request a Quote</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </Link>
+                <Link
+                  href="/services"
+                  className="inline-flex items-center justify-center px-6 py-3.5 text-sm font-semibold text-white border border-graphite-600 hover:border-white transition-colors"
+                >
+                  Explore Capabilities
+                </Link>
               </div>
-            </FadeIn>
+
+              {/* Verified Standards Strip */}
+              <div className="pt-8 mt-4 border-t border-canvas-border-dark grid grid-cols-2 sm:grid-cols-4 gap-4 text-[11px] font-mono text-graphite-300">
+                <div>
+                  <div className="text-white font-semibold">ISO 9001:2015</div>
+                  <div className="text-graphite-400 mt-0.5">Quality Mgmt</div>
+                </div>
+                <div>
+                  <div className="text-white font-semibold">ISO 14001:2015</div>
+                  <div className="text-graphite-400 mt-0.5">Environmental</div>
+                </div>
+                <div>
+                  <div className="text-white font-semibold">ISO 45001:2018</div>
+                  <div className="text-graphite-400 mt-0.5">Health &amp; Safety</div>
+                </div>
+                <div>
+                  <div className="text-white font-semibold">API PSL 1</div>
+                  <div className="text-graphite-400 mt-0.5">Mast Compliance</div>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Framed Industrial Media Viewport */}
+            <div className="lg:col-span-5">
+              <div className="border border-canvas-border-dark bg-graphite-950 p-2">
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-graphite-800">
+                  <video
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    poster="/images/hero-bg.jpg"
+                    className="w-full h-full object-cover filter brightness-90"
+                  >
+                    <source src="/videos/steel.mp4" type="video/mp4" />
+                  </video>
+                  <div className="absolute inset-0 bg-gradient-to-t from-graphite-950/70 via-transparent to-transparent pointer-events-none" />
+                </div>
+                <div className="px-3 py-2.5 flex items-center justify-between text-[11px] font-mono text-graphite-400 border-t border-canvas-border-dark">
+                  <span className="inline-flex items-center gap-1.5 text-graphite-300">
+                    <MapPin className="w-3.5 h-3.5 text-accent-red-light" />
+                    Plot 1L-28,29 • Sharjah
+                  </span>
+                  <span>SA 2.5 &amp; NDT</span>
+                </div>
+              </div>
+            </div>
           </div>
         </Container>
       </section>
 
-      {/* 02 — STATS COUNTER BAR (Pure Light/White Bar) */}
-      <section className="bg-white border-b border-gray-200 py-8 text-gray-900 font-mono">
+      {/* 02 — EDITORIAL COMPANY INTRODUCTION */}
+      <section className="py-20 sm:py-24 bg-canvas-warm border-b border-canvas-border">
         <Container size="lg">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 divide-y lg:divide-y-0 lg:divide-x divide-gray-200">
-            <div className="flex items-center gap-4 pt-4 lg:pt-0 lg:px-4">
-              <div className="w-12 h-12 rounded-lg bg-red-50 text-[#DC2626] flex items-center justify-center shrink-0">
-                <Building2 className="w-6 h-6" />
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+            <div className="lg:col-span-5 space-y-4">
+              <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-graphite-500">
+                <span className="text-accent-red font-semibold">01</span> / Company Heritage
               </div>
-              <div>
-                <div className="text-2xl font-black text-gray-900">15,000+ m²</div>
-                <div className="text-[11px] font-bold text-gray-500 uppercase tracking-wider">TOTAL FACILITY AREA</div>
-              </div>
+              <h2 className="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] leading-[1.15] text-graphite-900">
+                Built on engineering discipline since 1986.
+              </h2>
             </div>
 
-            <div className="flex items-center gap-4 pt-4 lg:pt-0 lg:px-4">
-              <div className="w-12 h-12 rounded-lg bg-red-50 text-[#DC2626] flex items-center justify-center shrink-0">
-                <Cog className="w-6 h-6" />
-              </div>
-              <div>
-                <div className="text-2xl font-black text-gray-900">100+</div>
-                <div className="text-[11px] font-bold text-gray-500 uppercase tracking-wider">MACHINES & EQUIPMENT</div>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-4 pt-4 lg:pt-0 lg:px-4">
-              <div className="w-12 h-12 rounded-lg bg-red-50 text-[#DC2626] flex items-center justify-center shrink-0">
-                <Users className="w-6 h-6" />
-              </div>
-              <div>
-                <div className="text-2xl font-black text-gray-900">150+</div>
-                <div className="text-[11px] font-bold text-gray-500 uppercase tracking-wider">SKILLED PROFESSIONALS</div>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-4 pt-4 lg:pt-0 lg:px-4">
-              <div className="w-12 h-12 rounded-lg bg-red-50 text-[#DC2626] flex items-center justify-center shrink-0">
-                <Award className="w-6 h-6" />
-              </div>
-              <div>
-                <div className="text-2xl font-black text-gray-900">500+</div>
-                <div className="text-[11px] font-bold text-gray-500 uppercase tracking-wider">SUCCESSFUL PROJECTS</div>
-              </div>
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      {/* 03 — INDUSTRIES WE SERVE (Light Background Section) */}
-      <section className="py-20 bg-[#F8FAFC] border-b border-gray-200">
-        <Container size="lg">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 font-mono">
-            <div>
-              <div className="flex items-center gap-2 text-[#DC2626] font-bold text-sm uppercase">
-                <span>INDUSTRIES WE SERVE</span>
-                <span className="w-8 h-0.5 bg-[#DC2626]" />
-              </div>
-            </div>
-            <Link href="/industries" className="text-xs font-bold text-gray-700 hover:text-[#DC2626] uppercase flex items-center gap-1">
-              <span>VIEW ALL INDUSTRIES</span>
-              <span>→</span>
-            </Link>
-          </div>
-
-          <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
-            {industries.slice(0, 5).map((ind, i) => (
-              <StaggerItem key={ind.id}>
-                <IndustryCard
-                  slug={ind.slug}
-                  title={ind.title}
-                  description={ind.metaDesc}
-                  index={`0${i + 1}`}
-                  capabilities={JSON.parse(ind.capabilities || '[]')}
-                />
-              </StaggerItem>
-            ))}
-          </StaggerContainer>
-        </Container>
-      </section>
-
-      {/* 04 — OUR CORE CAPABILITIES (Dark Obsidian Section) */}
-      <section className="py-20 bg-[#0B0D12] text-white border-b border-gray-800">
-        <Container size="lg">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 font-mono">
-            <div>
-              <div className="flex items-center gap-2 text-[#EF4444] font-bold text-sm uppercase">
-                <span>OUR CORE CAPABILITIES</span>
-                <span className="w-8 h-0.5 bg-[#EF4444]" />
-              </div>
-            </div>
-            <Link href="/services" className="text-xs font-bold text-gray-400 hover:text-white uppercase flex items-center gap-1">
-              <span>VIEW ALL CAPABILITIES</span>
-              <span>→</span>
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 font-mono">
-            <Link href="/services/preparation-of-fabrication-drawings" className="bg-[#12151E] border border-gray-800 hover:border-[#DC2626] p-6 rounded-xl text-center space-y-3 group transition-all">
-              <div className="w-12 h-12 rounded-lg bg-red-950/60 border border-red-800 text-[#EF4444] flex items-center justify-center mx-auto group-hover:bg-[#DC2626] group-hover:text-white transition">
-                <Wrench className="w-6 h-6" />
-              </div>
-              <div className="text-xs font-bold text-white group-hover:text-[#EF4444] uppercase tracking-tight">ENGINEERING & DESIGN</div>
-            </Link>
-
-            <Link href="/services/steel-structure-fabrication-erection" className="bg-[#12151E] border border-gray-800 hover:border-[#DC2626] p-6 rounded-xl text-center space-y-3 group transition-all">
-              <div className="w-12 h-12 rounded-lg bg-red-950/60 border border-red-800 text-[#EF4444] flex items-center justify-center mx-auto group-hover:bg-[#DC2626] group-hover:text-white transition">
-                <Factory className="w-6 h-6" />
-              </div>
-              <div className="text-xs font-bold text-white group-hover:text-[#EF4444] uppercase tracking-tight">STEEL FABRICATION</div>
-            </Link>
-
-            <Link href="/services/cnc-plasma-cutting" className="bg-[#12151E] border border-gray-800 hover:border-[#DC2626] p-6 rounded-xl text-center space-y-3 group transition-all">
-              <div className="w-12 h-12 rounded-lg bg-red-950/60 border border-red-800 text-[#EF4444] flex items-center justify-center mx-auto group-hover:bg-[#DC2626] group-hover:text-white transition">
-                <Cog className="w-6 h-6" />
-              </div>
-              <div className="text-xs font-bold text-white group-hover:text-[#EF4444] uppercase tracking-tight">CNC PLASMA CUTTING</div>
-            </Link>
-
-            <Link href="/services/blasting-and-painting" className="bg-[#12151E] border border-gray-800 hover:border-[#DC2626] p-6 rounded-xl text-center space-y-3 group transition-all">
-              <div className="w-12 h-12 rounded-lg bg-red-950/60 border border-red-800 text-[#EF4444] flex items-center justify-center mx-auto group-hover:bg-[#DC2626] group-hover:text-white transition">
-                <ShieldCheck className="w-6 h-6" />
-              </div>
-              <div className="text-xs font-bold text-white group-hover:text-[#EF4444] uppercase tracking-tight">BLASTING & PAINTING</div>
-            </Link>
-
-            <Link href="/services/piping-solutions" className="bg-[#12151E] border border-gray-800 hover:border-[#DC2626] p-6 rounded-xl text-center space-y-3 group transition-all">
-              <div className="w-12 h-12 rounded-lg bg-red-950/60 border border-red-800 text-[#EF4444] flex items-center justify-center mx-auto group-hover:bg-[#DC2626] group-hover:text-white transition">
-                <Layers className="w-6 h-6" />
-              </div>
-              <div className="text-xs font-bold text-white group-hover:text-[#EF4444] uppercase tracking-tight">PIPING FABRICATION</div>
-            </Link>
-
-            <Link href="/services/installation-and-repair" className="bg-[#12151E] border border-gray-800 hover:border-[#DC2626] p-6 rounded-xl text-center space-y-3 group transition-all">
-              <div className="w-12 h-12 rounded-lg bg-red-950/60 border border-red-800 text-[#EF4444] flex items-center justify-center mx-auto group-hover:bg-[#DC2626] group-hover:text-white transition">
-                <Truck className="w-6 h-6" />
-              </div>
-              <div className="text-xs font-bold text-white group-hover:text-[#EF4444] uppercase tracking-tight">INSTALLATION & ERECTION</div>
-            </Link>
-          </div>
-        </Container>
-      </section>
-
-      {/* 05 — FEATURED PROJECTS (Dark Background Section) */}
-      <section className="py-20 bg-[#0F1218] text-white border-b border-gray-800">
-        <Container size="lg">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 font-mono">
-            <div>
-              <div className="flex items-center gap-2 text-[#EF4444] font-bold text-sm uppercase">
-                <span>FEATURED PROJECTS</span>
-                <span className="w-8 h-0.5 bg-[#EF4444]" />
-              </div>
-            </div>
-            <Link href="/case-studies" className="text-xs font-bold text-gray-400 hover:text-white uppercase flex items-center gap-1">
-              <span>VIEW ALL PROJECTS</span>
-              <span>→</span>
-            </Link>
-          </div>
-
-          <StaggerContainer className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-            {caseStudies.slice(0, 3).map((p, i) => (
-              <StaggerItem key={p.id}>
-                <ProjectCard
-                  slug={p.slug}
-                  title={p.title}
-                  category={p.category}
-                  description={p.description}
-                  outcome={p.outcome}
-                  imageUrl={p.imageUrl}
-                  index={`0${i + 1}`}
-                />
-              </StaggerItem>
-            ))}
-          </StaggerContainer>
-        </Container>
-      </section>
-
-      {/* 06 — ABOUT / FACILITY / CERTIFICATIONS (3-Column Layout on Light Background) */}
-      <section className="py-20 bg-[#F8FAFC] border-b border-gray-200 text-gray-900">
-        <Container size="lg">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
-            {/* Col 1: About Story */}
-            <div className="space-y-4 font-mono">
-              <div className="text-xs font-bold text-gray-500 uppercase">ABOUT AL NAWRAS STEEL</div>
-              <h3 className="text-2xl font-black text-gray-900 uppercase tracking-tight leading-tight">
-                BUILT ON EXPERIENCE. <br />
-                <span className="text-[#DC2626]">DRIVEN BY EXCELLENCE.</span>
-              </h3>
-              <p className="text-xs text-gray-600 font-sans leading-relaxed">
-                Since 1986, Al Nawras Steel Middle East FZC has been a trusted partner delivering high-quality steel fabrication and engineering solutions across the Middle East and international markets.
+            <div className="lg:col-span-7 space-y-6">
+              <p className="text-base sm:text-lg text-graphite-600 leading-relaxed">
+                Operating from Hamriyah Free Zone in Sharjah, UAE, Al Nawras Steel Middle East FZC executes structural fabrication, oilfield equipment manufacturing, piping spools, CNC plasma cutting, and in-house surface treatment under unified ISO management systems.
               </p>
-              <div className="space-y-2 pt-2 text-xs font-mono font-bold text-gray-800">
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#DC2626]" />
-                  <span>30+ Years of Engineering Excellence</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#DC2626]" />
-                  <span>15,000 m² Advanced Fabrication Facility</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#DC2626]" />
-                  <span>Certified Quality, Safety & Environment</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#DC2626]" />
-                  <span>Commitment to Innovation & Technology</span>
-                </div>
+
+              <blockquote className="border-l-2 border-accent-red pl-5 py-1 space-y-2">
+                <p className="text-sm sm:text-base text-graphite-800 italic leading-relaxed">
+                  &ldquo;We have built steadily, with quality being our main driving force, and are proud of our reputation as one of the most reliable fabrication contractors in the UAE and Middle East.&rdquo;
+                </p>
+                <footer className="text-xs font-mono text-graphite-500">
+                  — Shalvin Mendez, CEO, Al Nawras Steel
+                </footer>
+              </blockquote>
+
+              <div className="pt-2">
+                <Link
+                  href="/about"
+                  className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider font-semibold text-graphite-900 hover:text-accent-red transition-colors"
+                >
+                  <span>Read Company Profile</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </Link>
               </div>
-              <div className="pt-4">
-                <Link href="/about" className="inline-flex items-center gap-2 text-xs font-bold text-[#DC2626] border border-[#DC2626] px-4 py-2 rounded hover:bg-[#DC2626] hover:text-white transition">
-                  <span>LEARN MORE ABOUT US</span>
-                  <span>→</span>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* 03 — INDUSTRIES WE SERVE (4 AGREED CORE SECTORS) */}
+      <section className="py-20 sm:py-24 bg-white border-b border-canvas-border">
+        <Container size="lg">
+          <SectionHeader
+            index="02"
+            eyebrow="Industries We Serve"
+            title="Specialized fabrication for core industrial sectors"
+            description="Dedicated engineering workflows, material traceability, and protective coating systems tailored to sector-specific operating demands."
+            actionText="All Industries"
+            actionHref="/industries"
+          />
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {industries.slice(0, 4).map((ind, i) => (
+              <IndustryCard
+                key={ind.id}
+                slug={ind.slug}
+                title={ind.title}
+                description={ind.metaDesc}
+                index={`0${i + 1}`}
+                capabilities={JSON.parse(ind.capabilities || '[]')}
+              />
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* 04 — ENGINEERING & MANUFACTURING CAPABILITIES */}
+      <section className="py-20 sm:py-24 bg-graphite-900 text-white border-b border-canvas-border-dark">
+        <Container size="lg">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            <div className="lg:col-span-4 lg:sticky lg:top-28 space-y-5">
+              <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-graphite-400">
+                <span className="text-accent-red-light font-semibold">03</span> / Capabilities
+              </div>
+              <h2 className="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] leading-[1.15] text-white">
+                End-to-end fabrication under one roof.
+              </h2>
+              <p className="text-sm sm:text-base text-graphite-300 leading-relaxed">
+                From detailed shop drawings and CNC profile cutting to certified welding, NDT inspection, SA 2.5 grit blasting, and onsite erection.
+              </p>
+              <div className="pt-2">
+                <Link
+                  href="/services"
+                  className="inline-flex items-center gap-2 bg-white text-graphite-900 hover:bg-accent-red hover:text-white px-5 py-3 text-xs font-semibold uppercase tracking-wider transition-colors"
+                >
+                  <span>View All 12 Services</span>
+                  <ArrowUpRight className="w-4 h-4" />
                 </Link>
               </div>
             </div>
 
-            {/* Col 2: Our Facility Video Tour */}
-            <div className="space-y-4 font-mono">
-              <div className="text-xs font-bold text-gray-500 uppercase">OUR FACILITY</div>
-              <div className="relative h-64 rounded-xl overflow-hidden group shadow-md">
-                <img
-                  src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80"
-                  alt="Al Nawras Facility Yard"
-                  className="w-full h-full object-cover filter brightness-90 group-hover:scale-105 transition duration-500"
-                />
-                <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
-                  <div className="w-14 h-14 rounded-full bg-[#DC2626] text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition">
-                    <Play className="w-6 h-6 fill-current ml-1" />
+            <div className="lg:col-span-8 divide-y divide-canvas-border-dark border-t border-b border-canvas-border-dark">
+              {services.map((srv, idx) => (
+                <Link
+                  key={srv.id}
+                  href={`/services/${srv.slug}`}
+                  className="group py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-graphite-800/60 px-3 -mx-3 transition-colors"
+                >
+                  <div className="flex items-start gap-4 max-w-xl">
+                    <span className="text-xs font-mono text-accent-red-light pt-1 shrink-0">
+                      0{idx + 1}
+                    </span>
+                    <div className="space-y-1">
+                      <h3 className="text-lg font-semibold text-white group-hover:text-accent-red-light transition-colors">
+                        {srv.title}
+                      </h3>
+                      <p className="text-sm text-graphite-400 leading-relaxed line-clamp-2">
+                        {srv.description}
+                      </p>
+                    </div>
                   </div>
+                  <ArrowUpRight className="w-5 h-5 text-graphite-500 group-hover:text-white shrink-0 transition-colors" />
+                </Link>
+              ))}
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* 05 — SELECTED CASE STUDIES (ASYMMETRIC SHOWCASE) */}
+      <section className="py-20 sm:py-24 bg-canvas-warm border-b border-canvas-border">
+        <Container size="lg">
+          <SectionHeader
+            index="04"
+            eyebrow="Case Studies"
+            title="Selected fabrication executions"
+            description="Documented engineering challenges, fabrication methodologies, and verified inspection outcomes."
+            actionText="All Case Studies"
+            actionHref="/case-studies"
+          />
+
+          {leadCaseStudy && (
+            <Link
+              href={`/case-studies/${leadCaseStudy.slug}`}
+              className="group grid grid-cols-1 lg:grid-cols-12 bg-white border border-canvas-border hover:border-graphite-900 transition-all mb-6 overflow-hidden"
+            >
+              <div className="lg:col-span-6 bg-graphite-900 bg-architectural-grid-dark p-8 sm:p-10 flex flex-col justify-between min-h-[260px]">
+                <div className="flex items-center justify-between">
+                  <span className="text-[11px] font-mono uppercase tracking-[0.16em] text-accent-red-light">
+                    Featured Case Study • {leadCaseStudy.category}
+                  </span>
+                  <ArrowUpRight className="w-4 h-4 text-graphite-400 group-hover:text-white transition-colors" />
+                </div>
+                <div className="text-xs font-mono text-graphite-400 pt-10">
+                  Project Photography — Pending Client Asset
                 </div>
               </div>
-              <p className="text-xs text-gray-600 font-sans">
-                Take a virtual tour of our state-of-the-art facility in Hamriyah Free Zone, Sharjah.
+
+              <div className="lg:col-span-6 p-8 sm:p-10 flex flex-col justify-between space-y-5">
+                <div className="space-y-3">
+                  <h3 className="text-2xl font-semibold tracking-tight text-graphite-900 group-hover:text-accent-red transition-colors">
+                    {leadCaseStudy.title}
+                  </h3>
+                  <p className="text-sm sm:text-base text-graphite-500 leading-relaxed">
+                    {leadCaseStudy.description}
+                  </p>
+                </div>
+                {leadCaseStudy.outcome && (
+                  <div className="pt-4 border-t border-canvas-border flex items-start gap-2.5 text-sm text-graphite-700">
+                    <CheckCircle2 className="w-4 h-4 text-accent-red shrink-0 mt-0.5" />
+                    <span>{leadCaseStudy.outcome}</span>
+                  </div>
+                )}
+              </div>
+            </Link>
+          )}
+
+          {secondaryCaseStudies.length > 0 && (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {secondaryCaseStudies.map((cs, i) => (
+                <ProjectCard
+                  key={cs.id}
+                  slug={cs.slug}
+                  title={cs.title}
+                  category={cs.category}
+                  description={cs.description}
+                  outcome={cs.outcome}
+                  imageUrl={cs.imageUrl}
+                  index={`0${i + 2}`}
+                />
+              ))}
+            </div>
+          )}
+        </Container>
+      </section>
+
+      {/* 06 — INFRASTRUCTURE & CERTIFICATIONS */}
+      <section className="py-20 sm:py-24 bg-white border-b border-canvas-border">
+        <Container size="lg">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            <div className="lg:col-span-6 space-y-6">
+              <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-graphite-500">
+                <span className="text-accent-red font-semibold">05</span> / Infrastructure &amp; QA
+              </div>
+              <h2 className="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] leading-[1.15] text-graphite-900">
+                Sharjah plant operations &amp; certified standards
+              </h2>
+              <p className="text-sm sm:text-base text-graphite-500 leading-relaxed">
+                Located at Plot 1L-28,29 in Hamriyah Free Zone, Sharjah, our facility integrates heavy structural fabrication, CNC plasma cutting, and enclosed surface preparation.
               </p>
-              <Link href="/about" className="inline-flex items-center gap-2 text-xs font-bold text-[#DC2626] hover:underline">
-                <span>WATCH VIDEO TOUR</span>
-                <span>→</span>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-sm text-graphite-700">
+                <div className="flex items-center gap-2.5 p-3.5 bg-canvas-warm border border-canvas-border">
+                  <CheckCircle2 className="w-4 h-4 text-accent-red shrink-0" />
+                  <span>In-House SA 2.5 Grit Blasting</span>
+                </div>
+                <div className="flex items-center gap-2.5 p-3.5 bg-canvas-warm border border-canvas-border">
+                  <CheckCircle2 className="w-4 h-4 text-accent-red shrink-0" />
+                  <span>CNC Plasma Cutting Lines</span>
+                </div>
+                <div className="flex items-center gap-2.5 p-3.5 bg-canvas-warm border border-canvas-border">
+                  <CheckCircle2 className="w-4 h-4 text-accent-red shrink-0" />
+                  <span>PSL 1 Substructure Assembly</span>
+                </div>
+                <div className="flex items-center gap-2.5 p-3.5 bg-canvas-warm border border-canvas-border">
+                  <CheckCircle2 className="w-4 h-4 text-accent-red shrink-0" />
+                  <span>NDT &amp; Hydro-Test Inspection</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="lg:col-span-6 divide-y divide-canvas-border border-t border-b border-canvas-border">
+              {[
+                {
+                  code: 'ISO 9001:2015',
+                  name: 'Quality Management System',
+                  detail: 'Material traceability, welding procedure qualification, and NDT inspection.',
+                },
+                {
+                  code: 'ISO 14001:2015',
+                  name: 'Environmental Management System',
+                  detail: 'Controlled grit blasting, coating containment, and responsible waste handling.',
+                },
+                {
+                  code: 'ISO 45001:2018',
+                  name: 'Occupational Health & Safety',
+                  detail: 'Shop-floor safety governance, certified rigging, and onsite erection protocols.',
+                },
+              ].map((cert) => (
+                <div key={cert.code} className="py-5 flex items-start justify-between gap-4">
+                  <div className="space-y-1">
+                    <div className="text-xs font-mono font-semibold text-accent-red">{cert.code}</div>
+                    <h3 className="text-base font-semibold text-graphite-900">{cert.name}</h3>
+                    <p className="text-sm text-graphite-500">{cert.detail}</p>
+                  </div>
+                  <ShieldCheck className="w-5 h-5 text-graphite-400 shrink-0 mt-1" />
+                </div>
+              ))}
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* 07 — INSIGHTS & LINKEDIN HIGHLIGHTS */}
+      <section className="py-20 sm:py-24 bg-canvas-warm">
+        <Container size="lg">
+          <SectionHeader
+            index="06"
+            eyebrow="Insights & Publications"
+            title="Corporate bulletins & leadership updates"
+            actionText="Visit Insights Hub"
+            actionHref="/insights"
+          />
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {/* Quarterly Newsletter */}
+            <div className="bg-white border border-canvas-border p-8 flex flex-col justify-between space-y-6">
+              <div className="space-y-3">
+                <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.15em] text-graphite-400">
+                  <span>Quarterly Newsletter</span>
+                  <FileText className="w-4 h-4 text-accent-red" />
+                </div>
+                {latestNewsletter ? (
+                  <>
+                    <h3 className="text-xl font-semibold text-graphite-900">
+                      {latestNewsletter.title}
+                    </h3>
+                    <p className="text-sm text-graphite-500 leading-relaxed">
+                      {latestNewsletter.highlights}
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    <h3 className="text-xl font-semibold text-graphite-900">
+                      Al Nawras Quarterly Engineering Bulletins
+                    </h3>
+                    <p className="text-sm text-graphite-500 leading-relaxed">
+                      Approved quarterly newsletters and facility updates are published in the Insights Hub once uploaded via the CMS.
+                    </p>
+                  </>
+                )}
+              </div>
+              <Link
+                href="/insights"
+                className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider font-semibold text-graphite-900 hover:text-accent-red transition-colors"
+              >
+                <span>Open Newsletter Archive</span>
+                <ArrowUpRight className="w-4 h-4" />
               </Link>
             </div>
 
-            {/* Col 3: ISO Certifications */}
-            <div className="space-y-4 font-mono">
-              <div className="text-xs font-bold text-gray-500 uppercase">CERTIFIED FOR EXCELLENCE</div>
+            {/* Manual LinkedIn Highlights */}
+            <div className="bg-white border border-canvas-border p-8 flex flex-col justify-between space-y-6">
               <div className="space-y-3">
-                <div className="flex items-center gap-4 p-3 bg-white border border-gray-200 rounded-lg shadow-sm">
-                  <div className="w-10 h-10 rounded-full bg-red-50 text-[#DC2626] flex items-center justify-center font-bold text-xs shrink-0">
-                    ISO
-                  </div>
-                  <div>
-                    <div className="text-xs font-bold text-gray-900">ISO 9001:2015</div>
-                    <div className="text-[11px] text-gray-500">Quality Management System</div>
-                  </div>
+                <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.15em] text-graphite-400">
+                  <span>From Our Team on LinkedIn</span>
+                  <Linkedin className="w-4 h-4 text-[#0077B5]" />
                 </div>
-
-                <div className="flex items-center gap-4 p-3 bg-white border border-gray-200 rounded-lg shadow-sm">
-                  <div className="w-10 h-10 rounded-full bg-red-50 text-[#DC2626] flex items-center justify-center font-bold text-xs shrink-0">
-                    ISO
+                {linkedinPosts.length > 0 ? (
+                  <div className="space-y-4">
+                    {linkedinPosts.slice(0, 2).map((post) => (
+                      <div key={post.id} className="pb-4 border-b border-canvas-border last:border-0 last:pb-0">
+                        <div className="text-sm font-semibold text-graphite-900">{post.author}</div>
+                        <div className="text-xs text-graphite-400 mb-1.5">{post.position}</div>
+                        <p className="text-sm text-graphite-600 line-clamp-2">{post.postExcerpt}</p>
+                      </div>
+                    ))}
                   </div>
-                  <div>
-                    <div className="text-xs font-bold text-gray-900">ISO 14001:2015</div>
-                    <div className="text-[11px] text-gray-500">Environmental Management System</div>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-4 p-3 bg-white border border-gray-200 rounded-lg shadow-sm">
-                  <div className="w-10 h-10 rounded-full bg-red-50 text-[#DC2626] flex items-center justify-center font-bold text-xs shrink-0">
-                    ISO
-                  </div>
-                  <div>
-                    <div className="text-xs font-bold text-gray-900">ISO 45001:2018</div>
-                    <div className="text-[11px] text-gray-500">Occupational Health & Safety</div>
-                  </div>
-                </div>
+                ) : (
+                  <>
+                    <h3 className="text-xl font-semibold text-graphite-900">
+                      Curated Corporate &amp; Leadership Updates
+                    </h3>
+                    <p className="text-sm text-graphite-500 leading-relaxed">
+                      Selected leadership announcements from Al Nawras Steel Middle East FZC are managed and published manually through the LinkedIn Highlights CMS.
+                    </p>
+                  </>
+                )}
               </div>
-              <div className="pt-2">
-                <Link href="/about" className="inline-flex items-center gap-2 text-xs font-bold text-[#DC2626] hover:underline">
-                  <span>VIEW ALL CERTIFICATIONS</span>
-                  <span>→</span>
-                </Link>
-              </div>
+              <Link
+                href="/insights"
+                className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider font-semibold text-graphite-900 hover:text-accent-red transition-colors"
+              >
+                <span>View LinkedIn Highlights</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </Link>
             </div>
-          </div>
-        </Container>
-      </section>
-
-      {/* 07 — INSIGHTS / NEWSLETTER / LINKEDIN (3-Column Layout on White Background) */}
-      <section className="py-20 bg-white border-b border-gray-200 text-gray-900">
-        <Container size="lg">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
-            {/* Col 1: Latest Insights */}
-            <div className="space-y-4 font-mono">
-              <div className="flex items-center justify-between">
-                <div className="text-xs font-bold text-gray-900 uppercase">LATEST INSIGHTS</div>
-                <Link href="/insights" className="text-[11px] font-bold text-gray-500 hover:text-[#DC2626]">VIEW ALL →</Link>
-              </div>
-              <div className="space-y-3">
-                <Link href="/insights" className="flex items-center gap-3 p-2 hover:bg-gray-50 rounded transition group">
-                  <div className="w-16 h-12 rounded overflow-hidden bg-gray-100 shrink-0">
-                    <img src="https://images.unsplash.com/photo-1504917599217-d4dc5ebe6122?auto=format&fit=crop&w=200&q=80" alt="Steel" className="w-full h-full object-cover" />
-                  </div>
-                  <div>
-                    <div className="text-[10px] text-gray-400">MAY 15, 2024</div>
-                    <div className="text-xs font-bold text-gray-900 group-hover:text-[#DC2626] line-clamp-1">The Future of Steel Fabrication</div>
-                  </div>
-                </Link>
-
-                <Link href="/insights" className="flex items-center gap-3 p-2 hover:bg-gray-50 rounded transition group">
-                  <div className="w-16 h-12 rounded overflow-hidden bg-gray-100 shrink-0">
-                    <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=200&q=80" alt="Quality" className="w-full h-full object-cover" />
-                  </div>
-                  <div>
-                    <div className="text-[10px] text-gray-400">APR 28, 2024</div>
-                    <div className="text-xs font-bold text-gray-900 group-hover:text-[#DC2626] line-clamp-1">Quality Assurance in Steel Fabrication</div>
-                  </div>
-                </Link>
-
-                <Link href="/insights" className="flex items-center gap-3 p-2 hover:bg-gray-50 rounded transition group">
-                  <div className="w-16 h-12 rounded overflow-hidden bg-gray-100 shrink-0">
-                    <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=200&q=80" alt="Sustainable" className="w-full h-full object-cover" />
-                  </div>
-                  <div>
-                    <div className="text-[10px] text-gray-400">APR 10, 2024</div>
-                    <div className="text-xs font-bold text-gray-900 group-hover:text-[#DC2626] line-clamp-1">Sustainable Steel Solutions</div>
-                  </div>
-                </Link>
-              </div>
-            </div>
-
-            {/* Col 2: Quarterly Newsletter */}
-            <div className="space-y-4 font-mono">
-              <div className="flex items-center justify-between">
-                <div className="text-xs font-bold text-gray-900 uppercase">QUARTERLY NEWSLETTER</div>
-                <Link href="/insights" className="text-[11px] font-bold text-gray-500 hover:text-[#DC2626]">VIEW ALL NEWSLETTERS →</Link>
-              </div>
-              <div className="bg-[#0A0D12] text-white p-6 rounded-xl space-y-4 border border-gray-800 shadow-md">
-                <div className="text-xs font-bold text-[#EF4444]">Q1 2024 NEWSLETTER</div>
-                <h4 className="text-base font-extrabold uppercase">Engineering Excellence in Every Structure</h4>
-                <p className="text-xs text-gray-400 font-sans leading-relaxed">
-                  Stay updated with our latest projects, achievements, and industry insights.
-                </p>
-                <Link href="/insights" className="inline-flex items-center gap-2 text-xs font-bold text-[#DC2626] border border-[#DC2626] px-4 py-2 rounded hover:bg-[#DC2626] hover:text-white transition w-full justify-center">
-                  <span>READ LATEST NEWSLETTER</span>
-                  <span>→</span>
-                </Link>
-              </div>
-            </div>
-
-            {/* Col 3: Latest from LinkedIn */}
-            <div className="space-y-4 font-mono">
-              <div className="flex items-center justify-between">
-                <div className="text-xs font-bold text-gray-900 uppercase">LATEST FROM LINKEDIN</div>
-                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="text-[11px] font-bold text-gray-500 hover:text-[#DC2626]">VIEW ALL POSTS →</a>
-              </div>
-              <div className="space-y-3 text-xs">
-                <div className="p-3 bg-gray-50 border border-gray-200 rounded-lg space-y-1.5">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <div className="w-6 h-6 rounded-full bg-[#DC2626] text-white flex items-center justify-center font-bold text-[9px]">AN</div>
-                      <span className="font-bold text-gray-900 text-[11px]">Al Nawras Steel ME</span>
-                    </div>
-                    <Linkedin className="w-4 h-4 text-[#0077B5]" />
-                  </div>
-                  <p className="text-gray-600 text-[11px] font-sans line-clamp-2">
-                    Another milestone achieved! Proud to deliver exceptional steel solutions that build the future.
-                  </p>
-                </div>
-
-                <div className="p-3 bg-gray-50 border border-gray-200 rounded-lg space-y-1.5">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <div className="w-6 h-6 rounded-full bg-[#DC2626] text-white flex items-center justify-center font-bold text-[9px]">AN</div>
-                      <span className="font-bold text-gray-900 text-[11px]">Al Nawras Steel ME</span>
-                    </div>
-                    <Linkedin className="w-4 h-4 text-[#0077B5]" />
-                  </div>
-                  <p className="text-gray-600 text-[11px] font-sans line-clamp-2">
-                    Our team in action at the latest project site. Quality. Safety. Excellence.
-                  </p>
-                </div>
-
-                <div className="p-3 bg-gray-50 border border-gray-200 rounded-lg space-y-1.5">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <div className="w-6 h-6 rounded-full bg-[#DC2626] text-white flex items-center justify-center font-bold text-[9px]">AN</div>
-                      <span className="font-bold text-gray-900 text-[11px]">Al Nawras Steel ME</span>
-                    </div>
-                    <Linkedin className="w-4 h-4 text-[#0077B5]" />
-                  </div>
-                  <p className="text-gray-600 text-[11px] font-sans line-clamp-2">
-                    Investing in technology, building tomorrow's infrastructure today.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      {/* 08 — PRE-FOOTER CTA BANNER (Dark Banner) */}
-      <section className="bg-[#0B0E14] text-white py-12 border-t border-gray-800 font-mono">
-        <Container size="lg">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div>
-              <h3 className="text-2xl font-black uppercase tracking-tight">LET'S BUILD SOMETHING STRONGER TOGETHER</h3>
-              <p className="text-xs text-gray-400 font-sans mt-1">Ready to start your next project? Get in touch with our team of experts.</p>
-            </div>
-            <Button href="/contact" variant="primary" size="lg" showArrow className="bg-[#DC2626] hover:bg-[#B91C1C] text-white shrink-0">
-              GET IN TOUCH
-            </Button>
           </div>
         </Container>
       </section>

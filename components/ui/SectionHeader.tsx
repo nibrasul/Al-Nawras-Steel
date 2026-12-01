@@ -1,18 +1,17 @@
 import React from 'react';
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
-import Badge from './Badge';
-import { FadeIn } from './Motion';
+import { ArrowUpRight } from 'lucide-react';
 
 interface SectionHeaderProps {
   index?: string;
-  eyebrow?: string;
+  eyebrow: string;
   title: string;
   titleAccent?: string;
   description?: string;
-  actionLink?: string;
   actionText?: string;
+  actionHref?: string;
   align?: 'left' | 'center';
+  theme?: 'light' | 'dark';
   className?: string;
 }
 
@@ -22,48 +21,60 @@ export default function SectionHeader({
   title,
   titleAccent,
   description,
-  actionLink,
-  actionText = 'VIEW ALL',
+  actionText,
+  actionHref,
   align = 'left',
+  theme = 'light',
   className = '',
 }: SectionHeaderProps) {
-  const isCentered = align === 'center';
+  const isDark = theme === 'dark';
 
   return (
-    <FadeIn direction="up" className={`space-y-4 mb-12 sm:mb-16 ${className}`}>
-      <div className={`flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-industrial-border/60 pb-6 ${isCentered ? 'items-center text-center' : ''}`}>
-        <div className={`space-y-3 max-w-3xl ${isCentered ? 'mx-auto' : ''}`}>
-          {(index || eyebrow) && (
-            <div className={`flex items-center gap-2.5 ${isCentered ? 'justify-center' : ''}`}>
-              {index && <Badge variant="mono">[{index}]</Badge>}
-              {eyebrow && <span className="text-xs font-mono font-bold text-industrial-red-bright uppercase tracking-widest">{eyebrow}</span>}
-            </div>
-          )}
-
-          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-white font-mono leading-none">
-            {title} {titleAccent && <span className="text-industrial-red">{titleAccent}</span>}
-          </h2>
-
-          {description && (
-            <p className="text-sm sm:text-base text-industrial-muted leading-relaxed max-w-2xl font-sans pt-1">
-              {description}
-            </p>
-          )}
+    <div
+      className={`flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 ${
+        align === 'center' ? 'text-center md:flex-col md:items-center' : ''
+      } ${className}`}
+    >
+      <div className="max-w-2xl space-y-3">
+        <div className="inline-flex items-center gap-2.5 text-[11px] font-mono uppercase tracking-[0.16em]">
+          {index && <span className="text-accent-red font-semibold">{index}</span>}
+          {index && <span className={isDark ? 'text-graphite-600' : 'text-graphite-300'}>/</span>}
+          <span className={isDark ? 'text-graphite-300' : 'text-graphite-500'}>{eyebrow}</span>
         </div>
 
-        {actionLink && (
-          <div className="shrink-0 pt-2 sm:pt-0">
-            <Link
-              href={actionLink}
-              className="inline-flex items-center gap-2 text-xs font-mono font-bold text-industrial-red-bright hover:text-white uppercase tracking-wider transition group"
-            >
-              <span>{actionText}</span>
-              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-            </Link>
-          </div>
+        <h2
+          className={`text-2xl sm:text-4xl font-semibold tracking-[-0.025em] leading-[1.15] ${
+            isDark ? 'text-white' : 'text-graphite-900'
+          }`}
+        >
+          {title}{' '}
+          {titleAccent && <span className="text-accent-red">{titleAccent}</span>}
+        </h2>
+
+        {description && (
+          <p
+            className={`text-sm sm:text-base leading-relaxed ${
+              isDark ? 'text-graphite-300' : 'text-graphite-500'
+            }`}
+          >
+            {description}
+          </p>
         )}
       </div>
-    </FadeIn>
+
+      {actionText && actionHref && (
+        <Link
+          href={actionHref}
+          className={`inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider shrink-0 transition-colors ${
+            isDark
+              ? 'text-white hover:text-accent-red-light'
+              : 'text-graphite-900 hover:text-accent-red'
+          }`}
+        >
+          <span>{actionText}</span>
+          <ArrowUpRight className="w-4 h-4" />
+        </Link>
+      )}
+    </div>
   );
 }
-

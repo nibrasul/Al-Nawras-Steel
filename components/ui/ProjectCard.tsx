@@ -2,7 +2,6 @@ import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
-import Badge from './Badge';
 
 interface ProjectCardProps {
   slug: string;
@@ -23,59 +22,65 @@ export default function ProjectCard({
   imageUrl,
   index,
 }: ProjectCardProps) {
-  const fallbackImage = 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80';
+  const hasRealImage = Boolean(imageUrl && !imageUrl.includes('images.unsplash.com'));
 
   return (
     <Link
       href={`/case-studies/${slug}`}
-      className="group relative bg-industrial-dark border border-industrial-border hover:border-industrial-red/60 rounded-lg overflow-hidden flex flex-col justify-between transition-all duration-300 shadow-industrial-subtle hover:shadow-industrial"
+      className="group bg-white border border-canvas-border hover:border-graphite-900 flex flex-col justify-between transition-all duration-200 hover:shadow-editorial overflow-hidden"
     >
-      {/* Project Image Banner */}
-      <div className="relative h-52 sm:h-60 w-full overflow-hidden bg-industrial-surface">
-        <Image
-          src={imageUrl || fallbackImage}
-          alt={title}
-          fill
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-          className="object-cover object-center transform group-hover:scale-105 transition-transform duration-500 filter brightness-90 group-hover:brightness-100"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-industrial-dark via-industrial-dark/50 to-transparent" />
-
-        {/* Category Badge & Index */}
-        <div className="absolute top-4 left-4 z-10 flex items-center gap-2">
-          {index && <Badge variant="mono">[{index}]</Badge>}
-          <Badge variant="red">{category}</Badge>
-        </div>
-
-        {/* Action Icon */}
-        <div className="absolute top-4 right-4 z-10 w-9 h-9 rounded bg-industrial-dark/80 border border-industrial-border group-hover:border-industrial-red group-hover:bg-industrial-red text-white flex items-center justify-center transition-all">
-          <ArrowUpRight className="w-5 h-5 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-        </div>
+      {/* Specimen / Project Visual Frame */}
+      <div className="relative h-52 sm:h-56 w-full overflow-hidden bg-graphite-900 border-b border-canvas-border">
+        {hasRealImage && imageUrl ? (
+          <Image
+            src={imageUrl}
+            alt={title}
+            fill
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
+          />
+        ) : (
+          <div className="absolute inset-0 bg-graphite-900 bg-architectural-grid-dark flex flex-col justify-between p-5">
+            <div className="flex items-center justify-between">
+              <span className="text-[10px] font-mono uppercase tracking-[0.16em] text-graphite-400">
+                {index ? `CASE ${index}` : 'CASE STUDY'}
+              </span>
+              <span className="w-7 h-7 border border-graphite-700 text-graphite-300 group-hover:bg-accent-red group-hover:border-accent-red group-hover:text-white flex items-center justify-center transition-colors">
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </span>
+            </div>
+            <div className="space-y-1">
+              <div className="text-[10px] font-mono uppercase tracking-widest text-accent-red-light">
+                {category}
+              </div>
+              <div className="text-xs font-mono text-graphite-400">
+                Project Photography — Pending Client Asset
+              </div>
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Card Body */}
       <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
         <div className="space-y-2">
-          <h3 className="text-xl font-bold text-white group-hover:text-industrial-red-bright transition-colors font-mono uppercase tracking-tight">
+          <div className="text-[11px] font-mono uppercase tracking-wider text-accent-red">
+            {category}
+          </div>
+          <h3 className="text-lg font-semibold tracking-tight text-graphite-900 group-hover:text-accent-red transition-colors">
             {title}
           </h3>
-          <p className="text-xs sm:text-sm text-industrial-muted line-clamp-2 leading-relaxed">
+          <p className="text-sm text-graphite-500 leading-relaxed line-clamp-2">
             {description}
           </p>
         </div>
 
-        {/* Verified Outcome Metric line if present */}
         {outcome && (
-          <div className="pt-3 border-t border-industrial-border/60 flex items-center gap-2 text-xs font-mono text-gray-300">
-            <CheckCircle2 className="w-4 h-4 text-industrial-red-bright shrink-0" />
-            <span className="text-industrial-muted line-clamp-1">{outcome}</span>
+          <div className="pt-3 border-t border-canvas-border flex items-start gap-2 text-xs text-graphite-600">
+            <CheckCircle2 className="w-3.5 h-3.5 text-accent-red shrink-0 mt-0.5" />
+            <span className="line-clamp-2">{outcome}</span>
           </div>
         )}
-
-        <div className="pt-2 flex items-center gap-1 text-xs font-mono font-bold text-industrial-red-bright group-hover:text-white uppercase tracking-wider transition">
-          <span>READ CASE STUDY</span>
-          <span>→</span>
-        </div>
       </div>
     </Link>
   );

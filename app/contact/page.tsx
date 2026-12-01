@@ -4,27 +4,26 @@ import Footer from '@/components/layout/Footer';
 import PageHero from '@/components/ui/PageHero';
 import Container from '@/components/ui/Container';
 import QuoteForm from '@/components/forms/QuoteForm';
-import Badge from '@/components/ui/Badge';
 import { MapPin, Phone, Mail, ShieldCheck } from 'lucide-react';
 
 export const metadata = {
   title: 'Contact Us | Al Nawras Steel ME Sharjah UAE',
-  description: 'Contact Al Nawras Steel ME at Hamriyah Free Zone, Sharjah, UAE. Phone: +971 6 527 7885 | Email: admin@alnawrassteel.com.',
+  description:
+    'Contact Al Nawras Steel ME at Hamriyah Free Zone, Sharjah, UAE. Phone: +971 6 527 7885 | Email: admin@alnawrassteel.com.',
 };
 
 export default function ContactPage() {
   return (
-    <div className="min-h-screen bg-industrial-black text-gray-100 font-sans selection:bg-industrial-red selection:text-white">
+    <div className="min-h-screen bg-white text-graphite-900 font-sans">
       <Header />
 
       <PageHero
-        title="GET IN TOUCH WITH OUR TEAM"
-        eyebrow="SHARJAH HEADQUARTERS & PLANT"
-        description="Reach out to our engineering and commercial department in Hamriyah Free Zone, Sharjah, UAE for quotations, technical inquiries, or facility visits."
-        badgeText="CONTACT US"
-        bgImage="/images/hero-bg.jpg"
-        showVideo={true}
-        primaryCtaText="REQUEST A QUOTE"
+        theme="light"
+        badgeText="Contact"
+        eyebrow="Sharjah Headquarters & Plant"
+        title="Get in touch with our team"
+        description="Reach our engineering and commercial department in Hamriyah Free Zone, Sharjah, UAE for quotations, technical inquiries, or facility visits."
+        primaryCtaText="Request a Quote"
         primaryCtaHref="/request-a-quote"
         stats={[
           { value: '+971 6 527 7885', label: 'Main Telephone' },
@@ -34,60 +33,79 @@ export default function ContactPage() {
         breadcrumbs={[{ label: 'Contact' }]}
       />
 
-      <section className="py-20 sm:py-28 bg-industrial-black border-b border-industrial-border">
+      <section className="py-20 sm:py-24 bg-white">
         <Container size="lg">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-            {/* Info Column */}
-            <div className="lg:col-span-5 space-y-8 font-mono">
-              <div className="space-y-4">
-                <Badge variant="mono">[DIRECT CONTACT DETAILS]</Badge>
-                <h2 className="text-2xl font-bold font-mono text-white uppercase">
-                  SHARJAH PLANT & HEADQUARTERS
-                </h2>
+            <div className="lg:col-span-5 space-y-6">
+              <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-graphite-500">
+                <span className="text-accent-red font-semibold">01</span> / Direct Contact Details
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-graphite-900">
+                Sharjah Plant &amp; Headquarters
+              </h2>
 
-                <div className="p-6 bg-industrial-dark border border-industrial-border rounded-lg space-y-6 text-xs text-gray-300">
-                  <div className="flex items-start gap-3">
-                    <MapPin className="w-5 h-5 text-industrial-red-bright shrink-0 mt-0.5" />
-                    <div className="space-y-1">
-                      <p className="font-bold text-white text-sm font-mono">AL NAWRAS STEEL ME FZC</p>
-                      <p>P.O. Box 41702, Hamriyah Free Zone</p>
-                      <p>Plot no. 1L-28,29 — Sharjah, UAE</p>
-                    </div>
+              <div className="divide-y divide-canvas-border border-t border-b border-canvas-border text-sm">
+                <div className="py-5 flex items-start gap-3.5">
+                  <MapPin className="w-5 h-5 text-accent-red shrink-0 mt-0.5" />
+                  <div className="space-y-1">
+                    <p className="font-semibold text-graphite-900">Al Nawras Steel Middle East FZC</p>
+                    <p className="text-graphite-500">P.O. Box 41702, Hamriyah Free Zone</p>
+                    <p className="text-graphite-500">Plot no. 1L-28,29 — Sharjah, UAE</p>
                   </div>
+                </div>
 
-                  <div className="flex items-start gap-3 border-t border-industrial-border pt-4">
-                    <Phone className="w-5 h-5 text-industrial-red-bright shrink-0 mt-0.5" />
-                    <div className="space-y-1">
-                      <p className="font-bold text-white font-mono">TELEPHONE & WHATSAPP</p>
-                      <p><a href="tel:+97165277885" className="hover:text-white">+971 6 527 7885</a></p>
-                      <p><a href="tel:+971506344624" className="hover:text-white text-industrial-muted">+971 50 634 4624</a></p>
-                    </div>
+                <div className="py-5 flex items-start gap-3.5">
+                  <Phone className="w-5 h-5 text-accent-red shrink-0 mt-0.5" />
+                  <div className="space-y-1 font-mono text-xs">
+                    <p className="font-sans font-semibold text-sm text-graphite-900 mb-1">
+                      Telephone &amp; WhatsApp
+                    </p>
+                    <p>
+                      <a href="tel:+97165277885" className="text-graphite-700 hover:text-accent-red">
+                        +971 6 527 7885
+                      </a>
+                    </p>
+                    <p>
+                      <a href="tel:+971506344624" className="text-graphite-500 hover:text-accent-red">
+                        +971 50 634 4624
+                      </a>
+                    </p>
                   </div>
+                </div>
 
-                  <div className="flex items-start gap-3 border-t border-industrial-border pt-4">
-                    <Mail className="w-5 h-5 text-industrial-red-bright shrink-0 mt-0.5" />
-                    <div className="space-y-1">
-                      <p className="font-bold text-white font-mono">EMAIL ENQUIRIES</p>
-                      <p><a href="mailto:admin@alnawrassteel.com" className="hover:text-white">admin@alnawrassteel.com</a></p>
-                    </div>
+                <div className="py-5 flex items-start gap-3.5">
+                  <Mail className="w-5 h-5 text-accent-red shrink-0 mt-0.5" />
+                  <div className="space-y-1">
+                    <p className="font-semibold text-graphite-900">Email Enquiries</p>
+                    <p>
+                      <a
+                        href="mailto:admin@alnawrassteel.com"
+                        className="font-mono text-xs text-graphite-700 hover:text-accent-red"
+                      >
+                        admin@alnawrassteel.com
+                      </a>
+                    </p>
                   </div>
                 </div>
               </div>
 
-              <div className="p-6 bg-industrial-dark border border-industrial-border rounded-lg border-l-4 border-industrial-red space-y-2">
-                <h3 className="text-sm font-bold font-mono text-white uppercase flex items-center gap-2">
-                  <ShieldCheck className="w-4 h-4 text-industrial-red-bright" />
-                  <span>VISIT OUR 15,000 SQM FACILITY</span>
+              <div className="p-6 bg-canvas-warm border-l-2 border-accent-red space-y-2">
+                <h3 className="text-sm font-semibold text-graphite-900 flex items-center gap-2">
+                  <ShieldCheck className="w-4 h-4 text-accent-red" />
+                  <span>Visit Our Sharjah Facility</span>
                 </h3>
-                <p className="text-xs text-industrial-muted leading-relaxed font-sans">
-                  Client visits and third-party inspection tours are welcome by appointment at our Hamriyah Free Zone plant in Sharjah.
+                <p className="text-xs sm:text-sm text-graphite-500 leading-relaxed">
+                  Client technical audits, drawing reviews, and mock assembly inspections can be arranged by appointment at our Hamriyah Free Zone plant.
                 </p>
               </div>
             </div>
 
-            {/* Form Column */}
             <div className="lg:col-span-7">
-              <QuoteForm sourcePage="contact_page" title="SEND US A DIRECT INQUIRY" />
+              <QuoteForm
+                sourcePage="contact_page"
+                title="Send a Direct Enquiry"
+                subtitle="Our commercial and engineering team will review your inquiry."
+              />
             </div>
           </div>
         </Container>
@@ -97,4 +115,3 @@ export default function ContactPage() {
     </div>
   );
 }
-

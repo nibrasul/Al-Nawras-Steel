@@ -1,27 +1,35 @@
-'use client';
-
 import React from 'react';
+import Link from 'next/link';
+import { ArrowUpRight } from 'lucide-react';
 import Container from './Container';
 import Breadcrumbs from './Breadcrumbs';
-import Badge from './Badge';
-import Button from './Button';
-import { FadeIn, ParallaxBox } from './Motion';
+
+interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
+interface StatItem {
+  value: string;
+  label: string;
+}
 
 interface PageHeroProps {
   title: string;
   subtitle?: string;
   eyebrow?: string;
   description?: string;
-  breadcrumbs?: Array<{ label: string; href?: string }>;
   badgeText?: string;
   bgImage?: string;
-  showVideo?: boolean;
   videoUrl?: string;
+  showVideo?: boolean;
+  theme?: 'light' | 'dark';
   primaryCtaText?: string;
   primaryCtaHref?: string;
   secondaryCtaText?: string;
   secondaryCtaHref?: string;
-  stats?: Array<{ value: string; label: string }>;
+  stats?: StatItem[];
+  breadcrumbs?: BreadcrumbItem[];
 }
 
 export default function PageHero({
@@ -29,123 +37,141 @@ export default function PageHero({
   subtitle,
   eyebrow,
   description,
-  breadcrumbs = [],
   badgeText,
-  bgImage = '/images/hero-bg.jpg',
-  showVideo = true,
-  videoUrl = '/videos/steel.mp4',
-  primaryCtaText = 'REQUEST A QUOTE',
-  primaryCtaHref = '/request-a-quote',
+  videoUrl,
+  showVideo = false,
+  theme = 'light',
+  primaryCtaText,
+  primaryCtaHref,
   secondaryCtaText,
   secondaryCtaHref,
   stats,
+  breadcrumbs = [],
 }: PageHeroProps) {
-  // Split title if subtitle is not explicitly passed
-  let mainTitle = title;
-  let accentTitle = subtitle || '';
-
-  if (!subtitle && title.includes(' FABRICATION SOLUTIONS')) {
-    const parts = title.split(' FABRICATION SOLUTIONS');
-    mainTitle = parts[0];
-    accentTitle = 'FABRICATION SOLUTIONS';
-  }
+  const isDark = theme === 'dark' || (showVideo && Boolean(videoUrl));
+  const fullTitle = subtitle ? `${title} — ${subtitle}` : title;
 
   return (
-    <section className="relative min-h-[65vh] flex items-center bg-[#07090D] text-white overflow-hidden border-b border-gray-800 font-sans">
-      {/* Pure Background Video */}
-      <ParallaxBox offset={25} className="absolute inset-0 z-0">
-        {showVideo && (
+    <section
+      className={`relative overflow-hidden border-b ${
+        isDark
+          ? 'bg-graphite-900 text-white border-canvas-border-dark'
+          : 'bg-canvas-warm text-graphite-900 border-canvas-border'
+      }`}
+    >
+      {/* Video Backdrop ONLY when a specific sector videoUrl is provided */}
+      {showVideo && videoUrl ? (
+        <>
           <video
             autoPlay
             loop
             muted
             playsInline
-            className="absolute inset-0 w-full h-full object-cover filter brightness-[0.8] saturate-[1.1] scale-105"
+            className="absolute inset-0 w-full h-full object-cover opacity-35"
           >
             <source src={videoUrl} type="video/mp4" />
           </video>
-        )}
-      </ParallaxBox>
+          <div className="absolute inset-0 bg-gradient-to-r from-graphite-950/95 via-graphite-900/80 to-graphite-900/50" />
+        </>
+      ) : (
+        <div
+          className={`absolute inset-0 pointer-events-none ${
+            isDark ? 'bg-architectural-grid-dark opacity-70' : 'bg-architectural-grid opacity-80'
+          }`}
+        />
+      )}
 
-      {/* Gradient Vignette Overlays for High Legibility */}
-      <div className="absolute inset-0 bg-gradient-to-r from-[#07090D]/95 via-[#07090D]/75 to-transparent z-10" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#07090D] via-transparent to-[#07090D]/40 z-10" />
-
-      {/* Hero Content */}
-      <Container size="lg" className="relative z-20 py-16 sm:py-24">
-        <div className="max-w-4xl space-y-5">
+      <Container size="lg" className="relative z-10 py-14 sm:py-20 lg:py-24">
+        <div className="max-w-4xl space-y-6">
           {breadcrumbs.length > 0 && (
-            <FadeIn direction="up" delay={0.05}>
+            <div className="text-xs">
               <Breadcrumbs items={breadcrumbs} />
-            </FadeIn>
+            </div>
           )}
 
-          <FadeIn direction="up" delay={0.1}>
-            <div className="flex items-center gap-2.5 pt-1 font-mono">
+          {(badgeText || eyebrow) && (
+            <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] uppercase tracking-[0.16em]">
               {badgeText && (
-                <span className="bg-[#DC2626] text-white font-mono font-bold text-[10px] uppercase px-2.5 py-1 rounded">
-                  [{badgeText}]
+                <span className="px-2.5 py-1 bg-accent-red text-white font-semibold">
+                  {badgeText}
                 </span>
               )}
               {eyebrow && (
-                <span className="text-xs font-mono font-bold text-[#EF4444] uppercase tracking-widest">
+                <span className={isDark ? 'text-graphite-300' : 'text-graphite-500'}>
                   {eyebrow}
                 </span>
               )}
             </div>
-          </FadeIn>
+          )}
 
-          <FadeIn direction="up" delay={0.2}>
-            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black text-white font-mono uppercase tracking-tight leading-[1.05]">
-              {mainTitle}
-              {accentTitle && (
-                <>
-                  <br />
-                  <span className="text-[#DC2626]">{accentTitle}</span>
-                </>
-              )}
-            </h1>
-          </FadeIn>
+          <h1
+            className={`text-3xl sm:text-5xl lg:text-6xl font-semibold tracking-[-0.03em] leading-[1.08] ${
+              isDark ? 'text-white' : 'text-graphite-900'
+            }`}
+          >
+            {fullTitle}
+          </h1>
 
           {description && (
-            <FadeIn direction="up" delay={0.3}>
-              <p className="text-sm sm:text-lg text-gray-300 leading-relaxed max-w-3xl font-sans">
-                {description}
-              </p>
-            </FadeIn>
+            <p
+              className={`text-base sm:text-lg leading-relaxed max-w-2xl ${
+                isDark ? 'text-graphite-300' : 'text-graphite-500'
+              }`}
+            >
+              {description}
+            </p>
           )}
 
-          {/* Optional Micro Stats */}
+          {(primaryCtaHref || secondaryCtaHref) && (
+            <div className="pt-2 flex flex-wrap items-center gap-3.5">
+              {primaryCtaHref && primaryCtaText && (
+                <Link
+                  href={primaryCtaHref}
+                  className="inline-flex items-center gap-2 bg-accent-red hover:bg-accent-red-hover text-white px-6 py-3 text-sm font-semibold tracking-tight transition-colors"
+                >
+                  <span>{primaryCtaText}</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </Link>
+              )}
+              {secondaryCtaHref && secondaryCtaText && (
+                <Link
+                  href={secondaryCtaHref}
+                  className={`inline-flex items-center px-6 py-3 text-sm font-semibold border transition-colors ${
+                    isDark
+                      ? 'border-graphite-600 text-white hover:border-white'
+                      : 'border-canvas-border bg-white text-graphite-900 hover:border-graphite-900'
+                  }`}
+                >
+                  {secondaryCtaText}
+                </Link>
+              )}
+            </div>
+          )}
+
           {stats && stats.length > 0 && (
-            <FadeIn direction="up" delay={0.35}>
-              <div className="pt-6 grid grid-cols-2 sm:grid-cols-3 gap-6 border-t border-gray-800/80 max-w-xl font-mono">
-                {stats.map((s, idx) => (
-                  <div key={idx}>
-                    <div className="text-2xl sm:text-3xl font-black text-white">{s.value}</div>
-                    <div className="text-[10px] sm:text-xs text-[#EF4444] font-bold uppercase mt-0.5">{s.label}</div>
+            <div
+              className={`pt-8 mt-4 grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-10 border-t max-w-3xl ${
+                isDark ? 'border-canvas-border-dark' : 'border-canvas-border'
+              }`}
+            >
+              {stats.map((s, idx) => (
+                <div key={idx} className="min-w-0">
+                  <div
+                    className={`text-lg sm:text-xl font-semibold tracking-tight font-mono ${
+                      isDark ? 'text-white' : 'text-graphite-900'
+                    }`}
+                  >
+                    {s.value}
                   </div>
-                ))}
-              </div>
-            </FadeIn>
+                  <div className="text-[11px] font-mono uppercase tracking-wider text-graphite-400 mt-1">
+                    {s.label}
+                  </div>
+                </div>
+              ))}
+            </div>
           )}
-
-          {/* Action CTAs */}
-          <FadeIn direction="up" delay={0.4} className="pt-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
-            {primaryCtaHref && (
-              <Button href={primaryCtaHref} variant="primary" size="lg" showArrow className="bg-[#DC2626] hover:bg-[#B91C1C] text-white">
-                {primaryCtaText}
-              </Button>
-            )}
-            {secondaryCtaHref && secondaryCtaText && (
-              <Button href={secondaryCtaHref} variant="secondary" size="lg" className="border-gray-600 text-white hover:bg-white/10">
-                {secondaryCtaText}
-              </Button>
-            )}
-          </FadeIn>
         </div>
       </Container>
     </section>
   );
 }
-
-

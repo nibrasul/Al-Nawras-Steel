@@ -1,7 +1,22 @@
 # Al Nawras Steel ME — Implementation Status & Module Audit (`IMPLEMENTATION_STATUS.md`)
 
-**Date**: August 2026  
-**Status Audit**: Phase 0 & 1 Readiness Verification  
+**Status**: Milestone 2 Active (`IN_PROGRESS`)  
+**Contract Value**: ₹1,25,000 INR
+
+---
+
+## 0. Contractual Milestone & Payment Status
+
+| Milestone | Stage | Share | Amount (INR) | Milestone Status | Payment Status |
+|---|---|---:|---:|---|---|
+| **M1** | Project Mobilization & Commencement | 30% | ₹37,500 | `COMPLETED` | `PAID` (Advance received; transaction ID, date, and receipt number not provided) |
+| **M2** | Design Wireframes, UI/UX Structure & Finalized Copywriting | 20% | ₹25,000 | `IN PROGRESS / ACTIVE` | `UPCOMING` |
+| **M3** | Upcoming | 30% | ₹37,500 | `UPCOMING` | `UPCOMING` |
+| **M4-A** | Post-Launch Trial | 10% | ₹12,500 | `UPCOMING` | `UPCOMING` |
+| **M4-B** | Final Bug Fixes & Support Completion | 10% | ₹12,500 | `UPCOMING` | `UPCOMING` |
+| **Total** | | **100%** | **₹1,25,000** | | |
+
+> **Note**: M4 split (`M4-A` / `M4-B`) is tracked per the current schedule and applies only as supported by the amended or otherwise agreed contractual payment schedule. M2 remains `IN PROGRESS / ACTIVE` until deliverables are reviewed and approved by client/management.
 
 ---
 
@@ -31,7 +46,7 @@
 | **20. Analytics Layer** | `READY` | Documented in `SEO_AEO_ARCHITECTURE.md` | LinkedIn Insight Tag & LinkedIn CAPI proxy | Client event tracking | GA4 Measurement ID injection setting | Low | P2 |
 | **21. SEO System** | `READY` | Documented in `SEO_AEO_ARCHITECTURE.md` | Dynamic `sitemap.ts` & `robots.ts` | Meta title/desc fields exist | Admin character count preview & canonical overrides | Low | P2 |
 | **22. AEO System** | `READY` | Documented in `SEO_AEO_ARCHITECTURE.md` | `JsonLd` FAQPage, Organization, Service schema | `Faq` model exists | Expand JSON-LD generator for Breadcrumbs & Articles | Low | P2 |
-| **23. Public Website Redesign** | `READY` | Documented in `PROJECT_AUDIT.md` | Obsidian dark theme, Framer Motion animations | Fully styled | Continue UI refinement across custom CMS views | Low | P2 |
+| **23. Public Website Redesign** | `READY` | Documented in `PROJECT_AUDIT.md` | Full editorial industrial redesign (`#0F1115` / `#F7F6F3` / `#FFFFFF` / `#C81E1E`, Swiss grid, asymmetric hero, single-active nav) | Resilient `lib/content.ts` fallback | Client photography & final copy sign-off | Low | P2 |
 | **24. Industry Landing Pages** | `READY` | Documented in `PROJECT_AUDIT.md` | 6 sector landing pages with video hero backdrops | Industry relations exist | Connect dynamic CMS section rendering | Low | P2 |
 | **25. Performance** | `READY` | Documented in `TESTING_REPORT.md` | Fast Core Web Vitals & dynamic imports | Optimized assets | WebP image compression in Media Library | Low | P2 |
 | **26. Security Audit** | `READY` | Documented in `ADMIN_PERMISSIONS.md` | Server-side API validation & secret isolation | Hashed credentials | CSRF token headers on admin POST endpoints | Low | P1 |

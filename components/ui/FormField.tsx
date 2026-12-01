@@ -19,11 +19,11 @@ export default function FormField({
 }: FormFieldProps) {
   return (
     <div className={`space-y-1.5 ${className}`}>
-      <label htmlFor={name} className="block text-xs font-mono font-bold text-gray-200 uppercase tracking-wider">
-        {label} {required && <span className="text-industrial-red">*</span>}
+      <label htmlFor={name} className="block text-xs font-medium text-graphite-700 tracking-tight">
+        {label} {required && <span className="text-accent-red">*</span>}
       </label>
       {children}
-      {error && <p className="text-[11px] text-industrial-red font-mono">{error}</p>}
+      {error && <p className="text-[11px] text-accent-red font-mono">{error}</p>}
     </div>
   );
 }

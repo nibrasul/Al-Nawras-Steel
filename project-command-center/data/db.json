@@ -3,13 +3,67 @@
     "projectName": "Al Nawras Steel Website Revamp",
     "clientName": "Al Nawras Steel Middle East FZC",
     "projectCode": "ANS-WEB-2026",
-    "currentWeek": 1,
+    "currentWeek": 2,
     "totalWeeks": 9,
     "overallStatus": "ON_TRACK",
+    "activeMilestone": "M2",
+    "contractValueINR": 125000,
     "aiProvider": "system",
     "aiApiKey": "",
     "lastBackup": "2026-08-27T20:01:14.469Z"
   },
+  "milestones": [
+    {
+      "id": "M1",
+      "title": "Project Mobilization & Commencement",
+      "sharePercent": 30,
+      "amountINR": 37500,
+      "status": "COMPLETED",
+      "paymentStatus": "PAID",
+      "advanceReceived": true,
+      "paymentTransactionId": null,
+      "paymentDate": null,
+      "receiptNumber": null,
+      "notes": "M1 completed and advance payment received. Payment transaction ID, payment date, and receipt number not provided."
+    },
+    {
+      "id": "M2",
+      "title": "Design Wireframes, UI/UX Structure & Finalized Copywriting",
+      "sharePercent": 20,
+      "amountINR": 25000,
+      "status": "IN_PROGRESS",
+      "paymentStatus": "UPCOMING",
+      "advanceReceived": false,
+      "notes": "Active milestone. Covers Information Architecture, Desktop/Mobile Wireframes, UI/UX Design System, Finalized Copywriting, and Client/Management Approval."
+    },
+    {
+      "id": "M3",
+      "title": "Core Build, CMS, Sector Pages & CRM Integration",
+      "sharePercent": 30,
+      "amountINR": 37500,
+      "status": "UPCOMING",
+      "paymentStatus": "UPCOMING",
+      "notes": "Upcoming contractual stage."
+    },
+    {
+      "id": "M4-A",
+      "title": "Post-Launch Trial",
+      "sharePercent": 10,
+      "amountINR": 12500,
+      "status": "UPCOMING",
+      "paymentStatus": "UPCOMING",
+      "notes": "M4 split applies only as supported by the amended or otherwise agreed contractual payment schedule."
+    },
+    {
+      "id": "M4-B",
+      "title": "Final Bug Fixes & Support Completion",
+      "sharePercent": 10,
+      "amountINR": 12500,
+      "status": "UPCOMING",
+      "paymentStatus": "UPCOMING",
+      "notes": "M4 split applies only as supported by the amended or otherwise agreed contractual payment schedule."
+    }
+  ],
   "tasks": [
     {
       "id": "TSK-001",

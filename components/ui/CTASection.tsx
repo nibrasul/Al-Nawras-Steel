@@ -1,7 +1,7 @@
 import React from 'react';
+import Link from 'next/link';
+import { ArrowUpRight } from 'lucide-react';
 import Container from './Container';
-import Button from './Button';
-import Badge from './Badge';
 
 interface CTASectionProps {
   title?: string;
@@ -13,38 +13,45 @@ interface CTASectionProps {
 }
 
 export default function CTASection({
-  title = 'HAVE A HEAVY FABRICATION PROJECT IN MIND?',
-  subtitle = "Let's build something stronger together. Submit your engineering drawings or project specifications to our Sharjah team for a detailed technical proposal.",
-  buttonText = 'REQUEST A QUOTE',
+  title = 'Ready to discuss your next fabrication project?',
+  subtitle = 'Share your engineering drawings or tender specifications with our Sharjah estimation team for a structured technical proposal.',
+  buttonText = 'Request a Quote',
   buttonHref = '/request-a-quote',
-  secondaryText = 'CONTACT ENGINEERING TEAM',
+  secondaryText = 'Contact Sharjah Plant',
   secondaryHref = '/contact',
 }: CTASectionProps) {
   return (
-    <section className="py-16 sm:py-24 bg-industrial-dark border-y border-industrial-border relative overflow-hidden">
-      <div className="absolute inset-0 bg-grid-pattern opacity-30 pointer-events-none" />
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-px bg-gradient-to-r from-transparent via-industrial-red/60 to-transparent" />
-
+    <section className="py-16 sm:py-20 bg-graphite-800 border-b border-canvas-border-dark relative overflow-hidden">
+      <div className="absolute inset-0 bg-architectural-grid-dark opacity-40 pointer-events-none" />
       <Container size="lg" className="relative z-10">
-        <div className="max-w-4xl mx-auto text-center space-y-6">
-          <Badge variant="mono">[CONVERSION LAYER]</Badge>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-7 space-y-3">
+            <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-accent-red-light">
+              Commercial &amp; Engineering Enquiries
+            </div>
+            <h2 className="text-2xl sm:text-4xl font-semibold text-white tracking-tight leading-[1.15]">
+              {title}
+            </h2>
+            <p className="text-sm sm:text-base text-graphite-300 leading-relaxed max-w-2xl">
+              {subtitle}
+            </p>
+          </div>
 
-          <h2 className="text-3xl sm:text-5xl font-black text-white font-mono uppercase tracking-tight leading-tight">
-            {title}
-          </h2>
-
-          <p className="text-sm sm:text-base text-industrial-muted leading-relaxed max-w-2xl mx-auto font-sans">
-            {subtitle}
-          </p>
-
-          <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
-            <Button href={buttonHref} variant="primary" size="lg" showArrow>
-              {buttonText}
-            </Button>
+          <div className="lg:col-span-5 flex flex-col sm:flex-row lg:justify-end gap-3.5">
+            <Link
+              href={buttonHref}
+              className="inline-flex items-center justify-center gap-2 bg-accent-red hover:bg-accent-red-hover text-white px-6 py-3.5 text-sm font-semibold tracking-tight transition-colors"
+            >
+              <span>{buttonText}</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </Link>
             {secondaryText && secondaryHref && (
-              <Button href={secondaryHref} variant="secondary" size="lg">
+              <Link
+                href={secondaryHref}
+                className="inline-flex items-center justify-center px-6 py-3.5 text-sm font-semibold text-white border border-graphite-600 hover:border-white transition-colors"
+              >
                 {secondaryText}
-              </Button>
+              </Link>
             )}
           </div>
         </div>

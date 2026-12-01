@@ -1,12 +1,11 @@
 import React from 'react';
-import { ShieldCheck, CheckCircle2 } from 'lucide-react';
-import Badge from './Badge';
+import { ShieldCheck } from 'lucide-react';
 
 interface CertificationCardProps {
-  code: string; // e.g. "ISO 9001"
-  title: string; // e.g. "Quality Management System"
+  code: string;
+  title: string;
   description: string;
-  scope: string;
+  scope?: string;
 }
 
 export default function CertificationCard({
@@ -16,27 +15,22 @@ export default function CertificationCard({
   scope,
 }: CertificationCardProps) {
   return (
-    <div className="bg-industrial-dark border border-industrial-border hover:border-industrial-red/50 rounded-lg p-6 space-y-4 transition-all duration-300 relative overflow-hidden group">
-      <div className="flex items-start justify-between">
-        <div className="w-10 h-10 rounded bg-industrial-surface border border-industrial-border group-hover:border-industrial-red text-industrial-red-bright flex items-center justify-center">
-          <ShieldCheck className="w-5 h-5" />
+    <div className="bg-white border border-canvas-border p-6 sm:p-7 space-y-4 flex flex-col justify-between">
+      <div className="space-y-3">
+        <div className="flex items-center justify-between border-b border-canvas-border pb-3">
+          <span className="text-xs font-mono font-semibold text-accent-red tracking-wider">
+            {code}
+          </span>
+          <ShieldCheck className="w-4 h-4 text-graphite-700" />
         </div>
-        <Badge variant="mono">{code}</Badge>
+        <h3 className="text-lg font-semibold tracking-tight text-graphite-900">{title}</h3>
+        <p className="text-sm text-graphite-500 leading-relaxed">{description}</p>
       </div>
-
-      <div className="space-y-1">
-        <h3 className="text-lg font-bold text-white font-mono uppercase tracking-tight">
-          {title}
-        </h3>
-        <p className="text-xs text-industrial-muted leading-relaxed">
-          {description}
-        </p>
-      </div>
-
-      <div className="pt-3 border-t border-industrial-border/60 flex items-center gap-2 text-xs font-mono text-gray-300">
-        <CheckCircle2 className="w-4 h-4 text-industrial-red-bright shrink-0" />
-        <span>SCOPE: {scope}</span>
-      </div>
+      {scope && (
+        <div className="pt-3 border-t border-canvas-border text-[11px] font-mono text-graphite-400">
+          Scope: <span className="text-graphite-700">{scope}</span>
+        </div>
+      )}
     </div>
   );
 }
