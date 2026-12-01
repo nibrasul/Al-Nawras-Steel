@@ -20,9 +20,15 @@ const { processUploadedDocument } = require('./lib/document_processor');
 const { analyzeDocumentKnowledge } = require('./lib/ai_document_analyzer');
 const { detectKnowledgeConflicts } = require('./lib/conflict_detector');
 
-const uploadsDir = path.join(__dirname, 'documents', 'uploads');
-if (!fs.existsSync(uploadsDir)) {
-  fs.mkdirSync(uploadsDir, { recursive: true });
+const uploadsDir = process.env.VERCEL
+  ? path.join('/tmp', 'uploads')
+  : path.join(__dirname, 'documents', 'uploads');
+try {
+  if (!fs.existsSync(uploadsDir)) {
+    fs.mkdirSync(uploadsDir, { recursive: true });
+  }
+} catch (err) {
+  console.warn('[Server] Could not initialize uploads directory:', err.message);
 }
 
 const storage = multer.diskStorage({
@@ -788,32 +794,34 @@ app.get('*', (req, res) => {
 // -------------------------------------------------------------
 // SERVER STARTUP & TERMINAL DASHBOARD
 // -------------------------------------------------------------
-app.listen(PORT, HOST, () => {
-  const lanIp = getLanIp();
-  const lanUrl = `http://${lanIp}:${PORT}`;
-  const localUrl = `http://localhost:${PORT}`;
+if (!process.env.VERCEL && require.main === module) {
+  app.listen(PORT, HOST, () => {
+    const lanIp = getLanIp();
+    const lanUrl = `http://${lanIp}:${PORT}`;
+    const localUrl = `http://localhost:${PORT}`;
 
-  console.log(`\n=============================================================`);
-  console.log(` AL NAWRAS STEEL PROJECT COMMAND CENTER & AI ASSISTANT RUNNING`);
-  console.log(`=============================================================`);
-  console.log(` 🟢 Server Status    : ONLINE`);
-  console.log(` 🐘 Database Engine  : NEON POSTGRESQL (Single Source of Truth)`);
-  console.log(` 💻 Desktop Local    : ${localUrl}`);
-  console.log(` 📱 Phone on Wi-Fi   : ${lanUrl}`);
-  console.log(` ⚡ API Versioning   : /api/v1/*`);
-  console.log(` 📂 Port             : ${PORT}`);
-  console.log(` 📚 Handbook RAG     : INDEXED (18 Pages Loaded)`);
-  console.log(` 🔄 Real-Time SSE    : ACTIVE (/api/v1/events)`);
-  console.log(`=============================================================`);
+    console.log(`\n=============================================================`);
+    console.log(` AL NAWRAS STEEL PROJECT COMMAND CENTER & AI ASSISTANT RUNNING`);
+    console.log(`=============================================================`);
+    console.log(` 🟢 Server Status    : ONLINE`);
+    console.log(` 🐘 Database Engine  : NEON POSTGRESQL (Single Source of Truth)`);
+    console.log(` 💻 Desktop Local    : ${localUrl}`);
+    console.log(` 📱 Phone on Wi-Fi   : ${lanUrl}`);
+    console.log(` ⚡ API Versioning   : /api/v1/*`);
+    console.log(` 📂 Port             : ${PORT}`);
+    console.log(` 📚 Handbook RAG     : INDEXED (18 Pages Loaded)`);
+    console.log(` 🔄 Real-Time SSE    : ACTIVE (/api/v1/events)`);
+    console.log(`=============================================================`);
 
-  if (qrcodeTerminal) {
-    console.log(`\n 📱 SCAN THIS QR CODE ON YOUR PHONE CAMERA TO CONNECT:\n`);
-    qrcodeTerminal.generate(`${lanUrl}`, { small: true });
-  } else {
-    console.log(` 📱 Open ${lanUrl} in your phone browser to connect.`);
-  }
+    if (qrcodeTerminal) {
+      console.log(`\n 📱 SCAN THIS QR CODE ON YOUR PHONE CAMERA TO CONNECT:\n`);
+      qrcodeTerminal.generate(`${lanUrl}`, { small: true });
+    } else {
+      console.log(` 📱 Open ${lanUrl} in your phone browser to connect.`);
+    }
 
-  console.log(`=============================================================\n`);
-});
+    console.log(`=============================================================\n`);
+  });
+}
 
 module.exports = app;
