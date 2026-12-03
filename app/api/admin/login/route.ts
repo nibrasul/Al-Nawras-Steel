@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
-import { comparePassword, recordAuditLog } from '@/lib/auth/session';
+import { comparePassword, issueAdminSessionCookieValue, recordAuditLog } from '@/lib/auth/session';
 
 export async function POST(request: Request) {
   try {
@@ -36,9 +36,14 @@ export async function POST(request: Request) {
       },
     });
 
-    response.cookies.set('admin_token', `token_${user.id}_${Date.now()}`, {
+    const encryptedToken = issueAdminSessionCookieValue(user.id, user.role);
+    const isHttps =
+      request.headers.get('x-forwarded-proto') === 'https' ||
+      request.url.startsWith('https://');
+
+    response.cookies.set('admin_token', encryptedToken, {
       httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
+      secure: isHttps,
       sameSite: 'lax',
       path: '/',
       maxAge: 60 * 60 * 24, // 24 hours

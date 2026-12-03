@@ -1,5 +1,6 @@
 import { prisma } from '@/lib/db';
 import { DefaultCRMAdapter, LeadPayload } from './adapter';
+import { encryptText } from '@/lib/crypto/cipher';
 
 const crmAdapter = new DefaultCRMAdapter();
 
@@ -37,14 +38,14 @@ export async function processLeadQueue(leadId: string): Promise<boolean> {
 
   const result = await crmAdapter.syncLead(payload);
 
-  // Write detailed audit log to CRMSyncLog
+  // Write encrypted audit log to CRMSyncLog (AES-256-GCM at rest)
   await prisma.cRMSyncLog.create({
     data: {
       leadId: lead.id,
       endpoint: process.env.CRM_API_URL || 'STAGING_MOCK_ENDPOINT',
       status: result.success ? 200 : 500,
-      request: JSON.stringify(payload),
-      response: JSON.stringify(result),
+      request: encryptText(JSON.stringify(payload)),
+      response: encryptText(JSON.stringify(result)),
       error: result.error || null,
     },
   });

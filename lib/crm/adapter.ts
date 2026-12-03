@@ -46,6 +46,14 @@ export class DefaultCRMAdapter implements CRMAdapter {
       };
     }
 
+    // Enforce encrypted HTTPS transport for external CRM endpoints
+    if (!apiUrl.startsWith('https://') && !apiUrl.includes('localhost') && !apiUrl.includes('127.0.0.1')) {
+      return {
+        success: false,
+        error: 'Security Error: CRM_API_URL must use HTTPS for encrypted server-to-server transport.',
+      };
+    }
+
     try {
       const response = await fetch(apiUrl, {
         method: 'POST',

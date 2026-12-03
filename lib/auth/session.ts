@@ -1,5 +1,9 @@
 import bcrypt from 'bcryptjs';
 import { prisma } from '@/lib/db';
+import {
+  createEncryptedSessionToken,
+  verifyEncryptedSessionToken,
+} from '@/lib/crypto/cipher';
 
 export async function hashPassword(password: string): Promise<string> {
   return await bcrypt.hash(password, 10);
@@ -21,12 +25,21 @@ export function parseCookies(cookieHeader: string | null): Record<string, string
   return cookies;
 }
 
-export function getAdminUserIdFromRequest(request: Request): string | null {
+export function issueAdminSessionCookieValue(userId: string, role: string): string {
+  return createEncryptedSessionToken(userId, role);
+}
+
+export function getAdminSessionFromRequest(request: Request): { userId: string; role: string } | null {
   const cookies = parseCookies(request.headers.get('cookie'));
   const token = cookies['admin_token'];
-  if (!token || !token.startsWith('token_')) return null;
-  const parts = token.split('_');
-  return parts.length >= 3 ? parts[1] : null;
+  if (!token) return null;
+  const verified = verifyEncryptedSessionToken(token);
+  if (!verified) return null;
+  return { userId: verified.userId, role: verified.role };
+}
+
+export function getAdminUserIdFromRequest(request: Request): string | null {
+  return getAdminSessionFromRequest(request)?.userId ?? null;
 }
 
 export async function recordAuditLog(userId: string | null, action: string, details: string) {
