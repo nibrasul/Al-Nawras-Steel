@@ -840,7 +840,7 @@ export default function AdminPage() {
                       <div>
                         <div className="text-sm font-semibold text-graphite-900">{b.title}</div>
                         <div className="text-[11px] font-mono text-graphite-400">
-                          /insights/{b.slug} • {b.category} • {b.authorName}
+                          /blog/{b.slug} • {b.category} • {b.authorName}
                         </div>
                       </div>
                       <span
@@ -863,7 +863,7 @@ export default function AdminPage() {
                         {b.published ? 'Move to Draft' : 'Publish'}
                       </button>
                       <Link
-                        href={`/insights/${b.slug}`}
+                        href={`/blog/${b.slug}`}
                         target="_blank"
                         className="inline-flex items-center gap-1 text-graphite-600 hover:text-accent-red"
                       >

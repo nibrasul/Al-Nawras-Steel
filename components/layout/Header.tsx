@@ -222,6 +222,13 @@ export default function Header() {
             )}
           </Link>
 
+          <Link href="/blog" className={navLinkClass('/blog')}>
+            Blog
+            {isActive('/blog') && (
+              <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-accent-red" />
+            )}
+          </Link>
+
           <Link href="/insights" className={navLinkClass('/insights')}>
             Insights
             {isActive('/insights') && (
@@ -382,6 +389,14 @@ export default function Header() {
                   }`}
                 >
                   Case Studies
+                </Link>
+                <Link
+                  href="/blog"
+                  className={`block py-3 text-base font-medium border-b border-canvas-border ${
+                    isActive('/blog') ? 'text-accent-red font-semibold' : 'text-graphite-900'
+                  }`}
+                >
+                  Blog
                 </Link>
                 <Link
                   href="/insights"
