@@ -1,10 +1,13 @@
+import { getAdminSessionFromRequest, unauthorizedAdminResponse } from '@/lib/auth/session';
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
 import { hashPassword, getAdminUserIdFromRequest, recordAuditLog } from '@/lib/auth/session';
 
 const VALID_ROLES = ['SUPER_ADMIN', 'CONTENT_MANAGER', 'LEAD_MANAGER', 'SALES', 'SEO_MANAGER'] as const;
 
-export async function GET() {
+export async function GET(request: Request) {
+  if (!getAdminSessionFromRequest(request)) return unauthorizedAdminResponse();
+  if (!getAdminSessionFromRequest(request)) return unauthorizedAdminResponse();
   try {
     const users = await prisma.user.findMany({
       orderBy: { createdAt: 'desc' },
@@ -28,6 +31,7 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  if (!getAdminSessionFromRequest(request)) return unauthorizedAdminResponse();
   try {
     const { name, email, password, role } = await request.json();
 
@@ -81,6 +85,7 @@ export async function POST(request: Request) {
 }
 
 export async function PATCH(request: Request) {
+  if (!getAdminSessionFromRequest(request)) return unauthorizedAdminResponse();
   try {
     const { id, role } = await request.json();
     if (!id || !VALID_ROLES.includes(role)) {
@@ -108,6 +113,7 @@ export async function PATCH(request: Request) {
 }
 
 export async function DELETE(request: Request) {
+  if (!getAdminSessionFromRequest(request)) return unauthorizedAdminResponse();
   try {
     const { searchParams } = new URL(request.url);
     const id = searchParams.get('id');

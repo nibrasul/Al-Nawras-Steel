@@ -1,7 +1,9 @@
+import { getAdminSessionFromRequest, unauthorizedAdminResponse } from '@/lib/auth/session';
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
 
 export async function GET(request: Request) {
+  if (!getAdminSessionFromRequest(request)) return unauthorizedAdminResponse();
   try {
     const { searchParams } = new URL(request.url);
     const folder = searchParams.get('folder') || undefined;
@@ -19,6 +21,7 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
+  if (!getAdminSessionFromRequest(request)) return unauthorizedAdminResponse();
   try {
     const body = await request.json();
     const { filename, url, mimeType, size, folder, altText, caption } = body;
@@ -47,6 +50,7 @@ export async function POST(request: Request) {
 }
 
 export async function DELETE(request: Request) {
+  if (!getAdminSessionFromRequest(request)) return unauthorizedAdminResponse();
   try {
     const { searchParams } = new URL(request.url);
     const id = searchParams.get('id');

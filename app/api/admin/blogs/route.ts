@@ -1,8 +1,11 @@
+import { getAdminSessionFromRequest, unauthorizedAdminResponse } from '@/lib/auth/session';
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
 import { getAdminUserIdFromRequest, recordAuditLog } from '@/lib/auth/session';
 
-export async function GET() {
+export async function GET(request: Request) {
+  if (!getAdminSessionFromRequest(request)) return unauthorizedAdminResponse();
+  if (!getAdminSessionFromRequest(request)) return unauthorizedAdminResponse();
   try {
     const posts = await prisma.blogPost.findMany({
       orderBy: [{ publishedAt: 'desc' }, { createdAt: 'desc' }],
@@ -15,6 +18,7 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  if (!getAdminSessionFromRequest(request)) return unauthorizedAdminResponse();
   try {
     const body = await request.json();
     const { title, slug, excerpt, content, category, authorName, coverImage, published } = body;
@@ -59,6 +63,7 @@ export async function POST(request: Request) {
 }
 
 export async function PUT(request: Request) {
+  if (!getAdminSessionFromRequest(request)) return unauthorizedAdminResponse();
   try {
     const body = await request.json();
     const { id, title, excerpt, content, category, authorName, coverImage, published } = body;
@@ -91,6 +96,7 @@ export async function PUT(request: Request) {
 }
 
 export async function DELETE(request: Request) {
+  if (!getAdminSessionFromRequest(request)) return unauthorizedAdminResponse();
   try {
     const { searchParams } = new URL(request.url);
     const id = searchParams.get('id');

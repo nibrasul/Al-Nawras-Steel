@@ -1,7 +1,10 @@
+import { getAdminSessionFromRequest, unauthorizedAdminResponse } from '@/lib/auth/session';
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
 
-export async function GET() {
+export async function GET(request: Request) {
+  if (!getAdminSessionFromRequest(request)) return unauthorizedAdminResponse();
+  if (!getAdminSessionFromRequest(request)) return unauthorizedAdminResponse();
   try {
     const logs = await prisma.auditLog.findMany({
       take: 100,

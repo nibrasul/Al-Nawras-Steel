@@ -1,7 +1,10 @@
+import { getAdminSessionFromRequest, unauthorizedAdminResponse } from '@/lib/auth/session';
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
 
-export async function GET() {
+export async function GET(request: Request) {
+  if (!getAdminSessionFromRequest(request)) return unauthorizedAdminResponse();
+  if (!getAdminSessionFromRequest(request)) return unauthorizedAdminResponse();
   try {
     const posts = await prisma.linkedInHighlight.findMany({
       orderBy: [
@@ -17,6 +20,7 @@ export async function GET() {
 }
 
 export async function POST(req: Request) {
+  if (!getAdminSessionFromRequest(req)) return unauthorizedAdminResponse();
   try {
     const body = await req.json();
     const { author, position, postExcerpt, publishedDate, imageUrl, postUrl, category, featured, displayOrder } = body;
@@ -46,6 +50,7 @@ export async function POST(req: Request) {
 }
 
 export async function PUT(req: Request) {
+  if (!getAdminSessionFromRequest(req)) return unauthorizedAdminResponse();
   try {
     const body = await req.json();
     const { id, author, position, postExcerpt, publishedDate, imageUrl, postUrl, category, featured, displayOrder } = body;
@@ -76,6 +81,7 @@ export async function PUT(req: Request) {
 }
 
 export async function DELETE(req: Request) {
+  if (!getAdminSessionFromRequest(req)) return unauthorizedAdminResponse();
   try {
     const { searchParams } = new URL(req.url);
     const id = searchParams.get('id');

@@ -62,3 +62,10 @@ export async function recordAuditLog(userId: string | null, action: string, deta
     console.warn('[AuditLog] Failed to record entry:', err);
   }
 }
+
+export function unauthorizedAdminResponse() {
+  return new Response(
+    JSON.stringify({ success: false, error: 'Unauthorized: encrypted admin session required.' }),
+    { status: 401, headers: { 'Content-Type': 'application/json' } }
+  );
+}

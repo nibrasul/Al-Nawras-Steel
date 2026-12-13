@@ -1,8 +1,11 @@
+import { getAdminSessionFromRequest, unauthorizedAdminResponse } from '@/lib/auth/session';
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
 import { processLeadQueue } from '@/lib/crm/queue';
 
-export async function GET() {
+export async function GET(request: Request) {
+  if (!getAdminSessionFromRequest(request)) return unauthorizedAdminResponse();
+  if (!getAdminSessionFromRequest(request)) return unauthorizedAdminResponse();
   try {
     const syncLogs = await prisma.cRMSyncLog.findMany({
       take: 50,
@@ -36,6 +39,7 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  if (!getAdminSessionFromRequest(request)) return unauthorizedAdminResponse();
   try {
     const body = await request.json();
     const { action, leadId } = body;
