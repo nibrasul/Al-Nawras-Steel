@@ -13,157 +13,153 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-graphite-900 text-white border-t border-canvas-border-dark">
+    <footer className="bg-industrial-black text-white border-t border-industrial-border">
+      {/* Integrated Conversion Lead Banner */}
       <CTASection />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
-        {/* Col 1: Brand & Certifications */}
-        <div className="lg:col-span-4 space-y-6">
+      {/* Brand Gradient Accent Divider */}
+      <div className="h-1 w-full bg-brand-gradient-bar" />
+      {/* Main Multi-Column Footer Grid */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+        {/* Col 1: Company Profile & ISO Badges */}
+        <div className="space-y-6">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-white text-graphite-900 flex items-center justify-center font-mono font-bold text-sm tracking-tighter">
-              AN
-            </div>
+            <img
+              src="/images/brand/ansme-seal-white.png"
+              alt="Al Nawras Steel Middle East"
+              className="w-12 h-12 object-contain shrink-0"
+            />
             <div>
-              <div className="text-base font-bold text-white tracking-tight">Al Nawras Steel</div>
-              <div className="text-[10px] font-mono uppercase tracking-[0.15em] text-graphite-400">
-                Middle East FZC • Est. 1986
-              </div>
+              <h3 className="text-base font-extrabold text-white uppercase tracking-tight font-display">
+                AL NAWRAS STEEL
+              </h3>
+              <p className="text-[10px] text-[#C8202F] font-bold uppercase tracking-wider font-mono">
+                MIDDLE EAST FZC
+              </p>
             </div>
           </div>
 
-          <p className="text-sm text-graphite-300 leading-relaxed max-w-sm">
-            ISO-certified heavy steel fabrication and engineering contractor in Hamriyah Free Zone, Sharjah, UAE, serving Oil &amp; Gas, Marine Engineering, Steel Structures, and Heavy Industrial Manufacturing.
+          <p className="text-xs text-industrial-muted leading-relaxed font-sans">
+            Leading ISO-certified steel fabrication company operating since 1986 in Sharjah, UAE. Specializing in oil & gas, marine, civil engineering, and heavy industrial steel fabrication across a 15,000 sqm plant.
           </p>
 
-          <div className="flex flex-wrap gap-2 pt-1 font-mono text-[11px]">
-            <span className="inline-flex items-center gap-1.5 bg-graphite-800 border border-canvas-border-dark text-graphite-200 px-2.5 py-1">
-              <ShieldCheck className="w-3.5 h-3.5 text-accent-red-light" /> ISO 9001:2015
-            </span>
-            <span className="inline-flex items-center gap-1.5 bg-graphite-800 border border-canvas-border-dark text-graphite-200 px-2.5 py-1">
-              <ShieldCheck className="w-3.5 h-3.5 text-accent-red-light" /> ISO 14001:2015
-            </span>
-            <span className="inline-flex items-center gap-1.5 bg-graphite-800 border border-canvas-border-dark text-graphite-200 px-2.5 py-1">
-              <ShieldCheck className="w-3.5 h-3.5 text-accent-red-light" /> ISO 45001:2018
-            </span>
+          <div className="space-y-2 pt-2 font-mono">
+            <div className="text-[10px] font-bold tracking-widest text-industrial-muted uppercase">
+              CERTIFIED MANAGEMENT SYSTEMS
+            </div>
+            <div className="flex flex-wrap gap-2 text-xs font-semibold">
+              <span className="inline-flex items-center gap-1.5 bg-industrial-dark border border-industrial-border text-gray-300 px-2.5 py-1 rounded">
+                <ShieldCheck className="w-3.5 h-3.5 text-industrial-red-bright" /> ISO 9001:2015
+              </span>
+              <span className="inline-flex items-center gap-1.5 bg-industrial-dark border border-industrial-border text-gray-300 px-2.5 py-1 rounded">
+                <ShieldCheck className="w-3.5 h-3.5 text-industrial-red-bright" /> ISO 14001:2015
+              </span>
+              <span className="inline-flex items-center gap-1.5 bg-industrial-dark border border-industrial-border text-gray-300 px-2.5 py-1 rounded">
+                <ShieldCheck className="w-3.5 h-3.5 text-industrial-red-bright" /> ISO 45001:2018
+              </span>
+            </div>
           </div>
         </div>
 
-        {/* Col 2: Navigation */}
-        <div className="lg:col-span-2 space-y-4">
-          <h4 className="text-[11px] font-mono uppercase tracking-[0.15em] text-graphite-400 pb-2 border-b border-canvas-border-dark">
-            Navigation
+        {/* Col 2: Navigation Links */}
+        <div className="space-y-4 font-mono">
+          <h4 className="text-xs font-bold tracking-widest uppercase text-industrial-red-bright border-b border-industrial-border pb-2">
+            NAVIGATION
           </h4>
-          <ul className="space-y-2.5 text-sm text-graphite-300">
+          <ul className="space-y-2.5 text-xs text-industrial-muted">
             <li>
-              <Link href="/about" className="hover:text-white transition-colors">
-                About Us
+              <Link href="/about" className="hover:text-white transition inline-flex items-center gap-1">
+                About Al Nawras Steel <ArrowUpRight className="w-3 h-3 text-industrial-subtle" />
               </Link>
             </li>
             <li>
-              <Link href="/industries" className="hover:text-white transition-colors">
-                Industries
+              <Link href="/industries" className="hover:text-white transition inline-flex items-center gap-1">
+                Industries Served <ArrowUpRight className="w-3 h-3 text-industrial-subtle" />
               </Link>
             </li>
             <li>
-              <Link href="/services" className="hover:text-white transition-colors">
-                Services
+              <Link href="/services" className="hover:text-white transition inline-flex items-center gap-1">
+                Fabrication Services <ArrowUpRight className="w-3 h-3 text-industrial-subtle" />
               </Link>
             </li>
             <li>
-              <Link href="/case-studies" className="hover:text-white transition-colors">
-                Case Studies
+              <Link href="/products" className="hover:text-white transition inline-flex items-center gap-1">
+                Product Catalogue <ArrowUpRight className="w-3 h-3 text-industrial-subtle" />
               </Link>
             </li>
             <li>
-              <Link href="/blog" className="hover:text-white transition-colors">
-                Blog Articles
+              <Link href="/case-studies" className="hover:text-white transition inline-flex items-center gap-1">
+                Project Case Studies <ArrowUpRight className="w-3 h-3 text-industrial-subtle" />
               </Link>
             </li>
             <li>
-              <Link href="/insights" className="hover:text-white transition-colors">
-                Insights
+              <Link href="/blog" className="hover:text-white transition inline-flex items-center gap-1">
+                Blog Articles <ArrowUpRight className="w-3 h-3 text-industrial-subtle" />
               </Link>
             </li>
             <li>
-              <Link href="/request-a-quote" className="hover:text-white transition-colors inline-flex items-center gap-1 text-white font-medium">
-                Request a Quote <ArrowUpRight className="w-3.5 h-3.5 text-accent-red-light" />
+              <Link href="/talent" className="hover:text-white transition inline-flex items-center gap-1">
+                LinkedIn Talent <ArrowUpRight className="w-3 h-3 text-industrial-subtle" />
+              </Link>
+            </li>
+            <li>
+              <Link href="/careers" className="hover:text-white transition inline-flex items-center gap-1">
+                Careers <ArrowUpRight className="w-3 h-3 text-industrial-subtle" />
+              </Link>
+            </li>
+            <li>
+              <Link href="/request-a-quote" className="hover:text-white transition inline-flex items-center gap-1">
+                Request a Quotation <ArrowUpRight className="w-3 h-3 text-industrial-subtle" />
               </Link>
             </li>
           </ul>
         </div>
 
-        {/* Col 3: Capabilities */}
-        <div className="lg:col-span-3 space-y-4">
-          <h4 className="text-[11px] font-mono uppercase tracking-[0.15em] text-graphite-400 pb-2 border-b border-canvas-border-dark">
-            Core Capabilities
+        {/* Col 3: Core Solutions */}
+        <div className="space-y-4 font-mono">
+          <h4 className="text-xs font-bold tracking-widest uppercase text-industrial-red-bright border-b border-industrial-border pb-2">
+            VERIFIED SOLUTIONS
           </h4>
-          <ul className="space-y-2.5 text-sm text-graphite-300">
-            <li>
-              <Link href="/services/substructure-mast-manufacturing" className="hover:text-white transition-colors">
-                Substructure Masts (PSL 1)
-              </Link>
-            </li>
-            <li>
-              <Link href="/services/mud-tank-systems" className="hover:text-white transition-colors">
-                Mud Tank Systems
-              </Link>
-            </li>
-            <li>
-              <Link href="/services/piping-solutions" className="hover:text-white transition-colors">
-                High-Pressure Piping
-              </Link>
-            </li>
-            <li>
-              <Link href="/services/steel-structure-fabrication-erection" className="hover:text-white transition-colors">
-                Steel Structure Fabrication
-              </Link>
-            </li>
-            <li>
-              <Link href="/services/cnc-plasma-cutting" className="hover:text-white transition-colors">
-                CNC Plasma Cutting
-              </Link>
-            </li>
-            <li>
-              <Link href="/services/blasting-and-painting" className="hover:text-white transition-colors">
-                In-House Blasting &amp; Painting
-              </Link>
-            </li>
+          <ul className="space-y-2 text-xs text-industrial-muted">
+            <li>• Fabrication Drawings Preparation</li>
+            <li>• Substructure Masts (PSL 1)</li>
+            <li>• Steel Structures Erection</li>
+            <li>• Mud Tank Systems & Skids</li>
+            <li>• High-Pressure Piping Spools</li>
+            <li>• General Metal Fabrication</li>
+            <li>• CNC Plasma Cutting & Machining</li>
+            <li>• In-House Blasting & Painting</li>
+            <li>• Installation & Onsite Repairs</li>
+            <li>• Technical Manpower & Labour</li>
           </ul>
         </div>
 
-        {/* Col 4: Sharjah Plant */}
-        <div className="lg:col-span-3 space-y-4">
-          <h4 className="text-[11px] font-mono uppercase tracking-[0.15em] text-graphite-400 pb-2 border-b border-canvas-border-dark">
-            Sharjah Plant
+        {/* Col 4: Verified Contact Info */}
+        <div className="space-y-4 font-mono">
+          <h4 className="text-xs font-bold tracking-widest uppercase text-industrial-red-bright border-b border-industrial-border pb-2">
+            SHARJAH HEADQUARTERS
           </h4>
-          <div className="space-y-3.5 text-sm text-graphite-300">
+          <div className="space-y-3.5 text-xs text-industrial-muted">
             <div className="flex items-start gap-2.5">
-              <MapPin className="w-4 h-4 text-accent-red-light shrink-0 mt-1" />
+              <MapPin className="w-4 h-4 text-industrial-red-bright shrink-0 mt-0.5" />
               <div>
-                <p className="font-semibold text-white">Al Nawras Steel ME FZC</p>
-                <p className="text-xs text-graphite-400 mt-0.5">
-                  P.O. Box 41702, Hamriyah Free Zone
-                  <br />
-                  Plot 1L-28,29 — Sharjah, UAE
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-2.5">
-              <Phone className="w-4 h-4 text-accent-red-light shrink-0 mt-1" />
-              <div className="text-xs space-y-0.5 font-mono">
-                <a href="tel:+97165277885" className="hover:text-white block">
-                  +971 6 527 7885
-                </a>
-                <a href="tel:+971506344624" className="hover:text-white block text-graphite-400">
-                  +971 50 634 4624
-                </a>
+                <p className="font-bold text-white">AL NAWRAS STEEL ME FZC</p>
+                <p>P.O. Box 41702, Hamriyah Free Zone</p>
+                <p>Plot no. 1L-28,29 — Sharjah, UAE</p>
               </div>
             </div>
 
             <div className="flex items-center gap-2.5">
-              <Mail className="w-4 h-4 text-accent-red-light shrink-0" />
-              <a href="mailto:admin@alnawrassteel.com" className="text-xs font-mono hover:text-white">
+              <Phone className="w-4 h-4 text-industrial-red-bright shrink-0" />
+              <div>
+                <a href="tel:+97165277885" className="hover:text-white block">+971 6 527 7885</a>
+                <a href="tel:+971506344624" className="hover:text-white block text-gray-400">+971 50 634 4624</a>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2.5">
+              <Mail className="w-4 h-4 text-industrial-red-bright shrink-0" />
+              <a href="mailto:admin@alnawrassteel.com" className="hover:text-white">
                 admin@alnawrassteel.com
               </a>
             </div>
@@ -171,24 +167,19 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Bottom Legal Bar */}
-      <div className="border-t border-canvas-border-dark bg-graphite-950">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-graphite-400">
+      {/* Copyright Bar */}
+      <div className="bg-industrial-dark border-t border-industrial-border py-6 px-4 text-xs font-mono text-industrial-muted">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
           <p>© {new Date().getFullYear()} Al Nawras Steel Middle East FZC. All rights reserved.</p>
           <div className="flex items-center gap-6">
-            <Link href="/contact" className="hover:text-white transition-colors">
-              Contact
-            </Link>
-            <Link href="/admin" className="hover:text-white transition-colors">
-              Admin Portal
-            </Link>
+            <Link href="/contact" className="hover:text-white">Contact</Link>
+            <Link href="/admin" className="hover:text-white">Admin Portal</Link>
             <button
-              type="button"
               onClick={scrollToTop}
-              className="p-2 bg-graphite-800 hover:bg-accent-red text-white border border-canvas-border-dark transition-colors"
+              className="p-2 bg-industrial-surface hover:bg-industrial-red text-white border border-industrial-border rounded transition"
               aria-label="Scroll to top"
             >
-              <ArrowUp className="w-3.5 h-3.5" />
+              <ArrowUp className="w-4 h-4" />
             </button>
           </div>
         </div>

@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   });
   if (!prod) return { title: 'Product Not Found' };
   return {
-    title: `${prod.title} | B2B Catalogue | Al Nawras Steel ME`,
+    title: `${prod.title} | B2B Catalogue`,
     description: prod.description,
   };
 }

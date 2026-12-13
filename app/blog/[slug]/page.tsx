@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   const post = await getBlogPostBySlug(params.slug);
   if (!post) return { title: 'Article Not Found' };
   return {
-    title: `${post.title} | Blog | Al Nawras Steel ME`,
+    title: `${post.title} | Blog`,
     description: post.excerpt,
   };
 }
@@ -25,42 +25,43 @@ export default async function BlogArticlePage({ params }: { params: { slug: stri
   if (!post || !post.published) notFound();
 
   return (
-    <div className="min-h-screen bg-white text-graphite-900 font-sans">
+    <div className="min-h-screen bg-industrial-black text-gray-100 font-sans selection:bg-industrial-red selection:text-white">
       <Header />
 
       <PageHero
-        theme="light"
-        badgeText={post.category}
-        eyebrow={`${post.authorName} • ${new Date(post.publishedAt).toLocaleDateString()}`}
         title={post.title}
+        eyebrow={`${post.authorName} • ${new Date(post.publishedAt).toLocaleDateString()}`}
         description={post.excerpt}
+        badgeText={post.category}
+        bgImage="/images/hero-bg.jpg"
+        showVideo={true}
         breadcrumbs={[
           { label: 'Blog', href: '/blog' },
           { label: post.title },
         ]}
       />
 
-      <section className="py-20 sm:py-24 bg-white">
+      <section className="py-20 sm:py-28 bg-industrial-black border-b border-industrial-border">
         <Container size="lg">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             <article className="lg:col-span-7 space-y-6">
               <Link
                 href="/blog"
-                className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-graphite-500 hover:text-graphite-900"
+                className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-industrial-muted hover:text-white"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
-                <span>Back to Blog Articles</span>
+                <span>BACK TO BLOG ARTICLES</span>
               </Link>
 
-              <div className="pt-4 border-t border-canvas-border text-base text-graphite-700 leading-relaxed whitespace-pre-line">
+              <div className="p-6 sm:p-8 bg-industrial-dark border border-industrial-border rounded-lg text-sm sm:text-base text-gray-200 leading-relaxed whitespace-pre-line">
                 {post.content}
               </div>
             </article>
 
-            <div className="lg:col-span-5 lg:sticky lg:top-28">
+            <div className="lg:col-span-5">
               <QuoteForm
                 sourcePage={`blog_${post.slug}`}
-                title="Enquire With Our Engineering Team"
+                title="ENQUIRE WITH OUR TEAM"
                 subtitle="Discuss fabrication requirements related to this article."
               />
             </div>

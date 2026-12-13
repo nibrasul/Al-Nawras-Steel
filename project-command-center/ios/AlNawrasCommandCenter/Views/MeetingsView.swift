@@ -10,79 +10,115 @@ public struct MeetingsView: View {
     public init() {}
 
     public var body: some View {
-        NavigationStack {
-            VStack {
-                if localDb.meetings.isEmpty {
-                    VStack(spacing: 12) {
-                        Image(systemName: "person.2.fill")
-                            .font(.system(size: 40))
-                            .foregroundColor(.gray)
-                        Text("No Recorded Meetings")
-                            .font(.headline)
-                        Text("Record meeting summaries, attendee lists, and client decisions.")
-                            .font(.caption)
-                            .foregroundColor(.secondary)
-                            .multilineTextAlignment(.center)
-                            .padding(.horizontal)
+        ScrollView(showsIndicators: false) {
+            VStack(spacing: 14) {
+                // Top Action Header Card
+                GlassCard {
+                    HStack {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("Project Meetings (3x / Wk)")
+                                .font(.headline)
+                                .foregroundColor(AppColors.textPrimary)
+                            Text("Record summaries, attendee lists & client decisions")
+                                .font(.caption)
+                                .foregroundColor(AppColors.textSecondary)
+                        }
+                        Spacer()
+                        GlassButton("Record", icon: "plus.circle.fill", isPrimary: true) {
+                            showCreateModal = true
+                        }
                     }
-                    .frame(maxHeight: .infinity)
+                }
+
+                if localDb.meetings.isEmpty {
+                    GlassCard {
+                        VStack(spacing: 12) {
+                            Image(systemName: "person.2.fill")
+                                .font(.system(size: 40))
+                                .foregroundColor(AppColors.textMuted)
+                            Text("No Recorded Meetings")
+                                .font(.headline)
+                                .foregroundColor(AppColors.textPrimary)
+                            Text("Record meeting summaries, attendee lists, and client decisions directly to local project memory.")
+                                .font(.caption)
+                                .foregroundColor(AppColors.textSecondary)
+                                .multilineTextAlignment(.center)
+                        }
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 24)
+                    }
                 } else {
-                    List {
-                        ForEach(localDb.meetings) { m in
-                            VStack(alignment: .leading, spacing: 6) {
+                    ForEach(localDb.meetings) { m in
+                        GlassCard {
+                            VStack(alignment: .leading, spacing: 8) {
                                 HStack {
                                     Text(m.title)
-                                        .font(.headline)
+                                        .font(.system(size: 16, weight: .bold, design: .rounded))
+                                        .foregroundColor(AppColors.textPrimary)
                                     Spacer()
-                                    Text(m.date)
-                                        .font(.caption2)
-                                        .foregroundColor(.gray)
+                                    GlassBadge(m.date, color: AppColors.accentPurple)
                                 }
 
                                 Text(m.summary)
                                     .font(.subheadline)
-                                    .foregroundColor(.secondary)
+                                    .foregroundColor(AppColors.textSecondary)
                             }
-                            .padding(.vertical, 4)
                         }
                     }
                 }
             }
-            .navigationTitle("Project Meetings")
-            .toolbar {
-                ToolbarItem(placement: .primaryAction) {
-                    Button(action: { showCreateModal = true }) {
-                        Image(systemName: "plus.circle.fill")
-                            .font(.title3)
-                            .foregroundColor(.red)
-                    }
-                }
-            }
-            .sheet(isPresented: $showCreateModal) {
-                NavigationStack {
-                    Form {
-                        Section("Meeting Summary") {
-                            TextField("Meeting Title", text: $newTitle)
-                            TextField("Key Notes & Decisions", text: $newSummary, axis: .vertical)
-                                .lineLimit(3...6)
-                        }
-                    }
-                    .navigationTitle("Record Meeting")
-                    .navigationBarTitleDisplayMode(.inline)
-                    .toolbar {
-                        ToolbarItem(placement: .cancellationAction) {
-                            Button("Cancel") { showCreateModal = false }
-                        }
-                        ToolbarItem(placement: .confirmationAction) {
-                            Button("Save") {
-                                let m = MeetingEntity(id: "MTG-\(Date().timeIntervalSince1970)", title: newTitle, summary: newSummary)
-                                localDb.insertMeeting(m)
-                                newTitle = ""
-                                newSummary = ""
-                                showCreateModal = false
+            .padding()
+            .padding(.bottom, 80)
+        }
+        .navigationTitle("Project Meetings")
+        .sheet(isPresented: $showCreateModal) {
+            NavigationStack {
+                ZStack {
+                    LiquidBackgroundView()
+                        .ignoresSafeArea()
+
+                    VStack(spacing: 16) {
+                        GlassCard {
+                            VStack(alignment: .leading, spacing: 12) {
+                                Text("MEETING SUMMARY")
+                                    .font(.system(size: 10, weight: .bold, design: .monospaced))
+                                    .foregroundColor(AppColors.textMuted)
+
+                                TextField("Meeting Title", text: $newTitle)
+                                    .padding(10)
+                                    .background(Color.white.opacity(0.08))
+                                    .cornerRadius(10)
+                                    .foregroundColor(AppColors.textPrimary)
+
+                                TextEditor(text: $newSummary)
+                                    .frame(height: 120)
+                                    .padding(4)
+                                    .background(Color.white.opacity(0.08))
+                                    .cornerRadius(10)
+                                    .foregroundColor(AppColors.textPrimary)
                             }
-                            .disabled(newTitle.isEmpty)
                         }
+                        Spacer()
+                    }
+                    .padding()
+                }
+                .navigationTitle("Record Meeting")
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button("Cancel") { showCreateModal = false }
+                            .foregroundColor(AppColors.textSecondary)
+                    }
+                    ToolbarItem(placement: .confirmationAction) {
+                        Button("Save") {
+                            let m = MeetingEntity(id: "MTG-\(Date().timeIntervalSince1970)", title: newTitle, summary: newSummary)
+                            localDb.insertMeeting(m)
+                            newTitle = ""
+                            newSummary = ""
+                            showCreateModal = false
+                        }
+                        .disabled(newTitle.trimmingCharacters(in: .whitespaces).isEmpty)
+                        .foregroundColor(AppColors.primaryRed)
                     }
                 }
             }

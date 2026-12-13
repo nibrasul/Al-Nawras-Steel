@@ -43,140 +43,109 @@ public struct DocumentReviewView: View {
     }
 
     public var body: some View {
-        NavigationStack {
-            ScrollView {
-                VStack(spacing: 16) {
-                    // Document Overview Banner
+        ScrollView(showsIndicators: false) {
+            VStack(spacing: 16) {
+                // Document Overview Glass Banner
+                GlassCard {
                     VStack(alignment: .leading, spacing: 8) {
                         HStack {
                             Image(systemName: "doc.fill")
-                                .foregroundColor(.red)
+                                .foregroundColor(AppColors.primaryRed)
                             Text(documentName)
                                 .font(.headline)
                                 .fontWeight(.bold)
+                                .foregroundColor(AppColors.textPrimary)
                             Spacer()
-                            Text("\(totalPages) Pages")
-                                .font(.caption)
-                                .padding(.horizontal, 8)
-                                .padding(.vertical, 4)
-                                .background(Color.red.opacity(0.12))
-                                .foregroundColor(.red)
-                                .cornerRadius(6)
+                            GlassBadge("\(totalPages) Pages", color: AppColors.primaryRed)
                         }
 
                         HStack(spacing: 16) {
                             Label("\(itemsList.count) Requirements", systemImage: "text.badge.checkmark")
                                 .font(.caption)
-                                .foregroundColor(.secondary)
+                                .foregroundColor(AppColors.textSecondary)
                             Label("\(tasksList.count) Tasks Found", systemImage: "checkmark.square")
                                 .font(.caption)
-                                .foregroundColor(.secondary)
+                                .foregroundColor(AppColors.textSecondary)
                         }
                     }
-                    .padding()
-                    .background(Color(.secondarySystemGroupedBackground))
-                    .cornerRadius(16)
+                }
 
-                    if let msg = statusMessage {
+                if let msg = statusMessage {
+                    GlassCard {
                         Text(msg)
                             .font(.caption)
-                            .foregroundColor(.green)
-                            .padding()
-                            .background(Color.green.opacity(0.12))
-                            .cornerRadius(10)
+                            .foregroundColor(AppColors.accentGreen)
                     }
+                }
 
-                    // Extracted Knowledge Items Section
-                    VStack(alignment: .leading, spacing: 12) {
-                        Text("EXTRACTED KNOWLEDGE ITEMS")
-                            .font(.caption)
-                            .fontWeight(.bold)
-                            .foregroundColor(.secondary)
+                // Extracted Knowledge Items Section
+                VStack(alignment: .leading, spacing: 12) {
+                    Text("EXTRACTED KNOWLEDGE ITEMS")
+                        .font(.system(size: 10, weight: .bold, design: .monospaced))
+                        .foregroundColor(AppColors.textMuted)
 
-                        ForEach(itemsList) { item in
+                    ForEach(itemsList) { item in
+                        GlassCard {
                             VStack(alignment: .leading, spacing: 8) {
                                 HStack {
-                                    Text(item.itemType)
-                                        .font(.system(size: 9, weight: .bold))
-                                        .padding(.horizontal, 6)
-                                        .padding(.vertical, 3)
-                                        .background(Color.blue.opacity(0.12))
-                                        .foregroundColor(.blue)
-                                        .cornerRadius(4)
-
+                                    GlassBadge(item.itemType, color: AppColors.accentBlue)
                                     Spacer()
-
-                                    Text("Page: \(item.pageNumber != nil ? "\(item.pageNumber!)" : "Not available")")
+                                    Text("Page: \(item.pageNumber != nil ? "\(item.pageNumber!)" : "N/A")")
                                         .font(.caption2)
-                                        .foregroundColor(.gray)
+                                        .foregroundColor(AppColors.textMuted)
                                 }
 
                                 Text(item.title)
                                     .font(.subheadline)
                                     .fontWeight(.semibold)
+                                    .foregroundColor(AppColors.textPrimary)
 
                                 Text(item.description)
                                     .font(.caption)
-                                    .foregroundColor(.secondary)
+                                    .foregroundColor(AppColors.textSecondary)
 
                                 HStack(spacing: 8) {
-                                    Button("✓ Save Memory") {
+                                    GlassButton("Save Memory", icon: "checkmark", isPrimary: true) {
                                         saveAsMemory(item)
                                     }
-                                    .buttonStyle(.borderedProminent)
-                                    .tint(.red)
-                                    .font(.caption2)
 
-                                    Button("✓ Save Decision") {
+                                    GlassButton("Save Decision", icon: "gavel.fill", isPrimary: false) {
                                         saveAsDecision(item)
                                     }
-                                    .buttonStyle(.bordered)
-                                    .tint(.blue)
-                                    .font(.caption2)
 
                                     Spacer()
 
-                                    Button("✕ Reject") {
+                                    Button("Reject") {
                                         rejectItem(item.id)
                                     }
                                     .font(.caption2)
-                                    .foregroundColor(.gray)
+                                    .foregroundColor(AppColors.textMuted)
                                 }
                                 .padding(.top, 4)
                             }
-                            .padding()
-                            .background(Color(.secondarySystemGroupedBackground))
-                            .cornerRadius(14)
                         }
                     }
+                }
 
-                    // Batch Save All Verified Button
-                    Button(action: saveAllVerified) {
-                        HStack {
-                            Image(systemName: "checkmark.circle.fill")
-                            Text("SAVE ALL VERIFIED ITEMS TO NEON")
-                                .fontWeight(.bold)
-                        }
-                        .frame(maxWidth: .infinity)
-                        .padding()
-                        .background(Color.red)
-                        .foregroundColor(.white)
-                        .cornerRadius(14)
-                    }
-                }
-                .padding()
-            }
-            .navigationTitle("Review Document Knowledge")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Close") { dismiss() }
+                // Batch Save Button
+                GlassButton("SAVE ALL VERIFIED ITEMS TO NEON", icon: "checkmark.circle.fill", isPrimary: true) {
+                    saveAllVerified()
                 }
             }
-            .onAppear {
-                self.itemsList = extractedItems
-                self.tasksList = potentialTasks
+            .padding()
+            .padding(.bottom, 80)
+        }
+        .navigationTitle("Review Document Knowledge")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .cancellationAction) {
+                Button("Close") { dismiss() }
+                    .foregroundColor(AppColors.textSecondary)
             }
+        }
+        .onAppear {
+            self.itemsList = extractedItems
+            self.tasksList = potentialTasks
         }
     }
 

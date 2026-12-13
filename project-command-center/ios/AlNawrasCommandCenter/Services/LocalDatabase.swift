@@ -6,6 +6,8 @@ public final class LocalDatabase: ObservableObject {
     public static let shared = LocalDatabase()
 
     @Published public var tasks: [TaskEntity] = []
+    @Published public var taskReminders: [TaskReminderEntity] = []
+    @Published public var projectSettings: ProjectSettingsEntity = ProjectSettingsEntity.default
     @Published public var memories: [MemoryEntity] = []
     @Published public var memoryVersions: [MemoryVersionEntity] = []
     @Published public var doubts: [DoubtEntity] = []
@@ -28,6 +30,8 @@ public final class LocalDatabase: ObservableObject {
            let data = try? Data(contentsOf: dbFileURL),
            let store = try? JSONDecoder().decode(LocalStoreData.self, from: data) {
             self.tasks = store.tasks
+            self.taskReminders = store.taskReminders ?? []
+            self.projectSettings = store.projectSettings ?? ProjectSettingsEntity.default
             self.memories = store.memories
             self.memoryVersions = store.memoryVersions
             self.doubts = store.doubts
@@ -44,6 +48,8 @@ public final class LocalDatabase: ObservableObject {
     public func saveLocalStore() {
         let store = LocalStoreData(
             tasks: tasks,
+            taskReminders: taskReminders,
+            projectSettings: projectSettings,
             memories: memories,
             memoryVersions: memoryVersions,
             doubts: doubts,
@@ -59,11 +65,72 @@ public final class LocalDatabase: ObservableObject {
     }
 
     private func seedDefaultData() {
+        let calendar = Calendar.current
+        let tomorrow9AM = calendar.date(bySettingHour: 9, minute: 0, second: 0, of: calendar.date(byAdding: .day, value: 1, to: Date()) ?? Date()) ?? Date()
+        let today11AM = calendar.date(bySettingHour: 11, minute: 0, second: 0, of: Date()) ?? Date()
+
         self.tasks = [
-            TaskEntity(id: "TSK-001", title: "Complete Phase 6 Offline Architecture Implementation", taskDescription: "Ensure app runs 100% offline on iPhone 8 with local persistence.", priority: "CRITICAL", status: "IN_PROGRESS", category: "Core App", dueDate: "Today"),
-            TaskEntity(id: "TSK-002", title: "Verify CRM API Documentation with Client IT", taskDescription: "Request official CRM lead submission API specification.", priority: "HIGH", status: "BLOCKED", category: "CRM Integration", dueDate: "Tomorrow", isBlocked: true, blockedReason: "Awaiting Client IT response"),
-            TaskEntity(id: "TSK-003", title: "Review LinkedIn Auto-Feed Synchronization", taskDescription: "Ensure official Al Nawras Steel LinkedIn page posts update automatically.", priority: "MEDIUM", status: "TODO", category: "Social Integration", dueDate: "Next Week")
+            TaskEntity(
+                id: "TSK-001",
+                title: "Complete Phase 8 Offline Reminder Architecture",
+                taskDescription: "Ensure task notifications fire offline at 9:00 AM without server dependency.",
+                priority: "CRITICAL",
+                status: "IN_PROGRESS",
+                category: "Core App",
+                dueDate: "Today",
+                reminderEnabled: true,
+                reminderDate: today11AM,
+                reminderTime: "11:00 AM",
+                reminderStatus: "SCHEDULED"
+            ),
+            TaskEntity(
+                id: "TSK-002",
+                title: "Verify CRM API Documentation with Client IT",
+                taskDescription: "Request official CRM lead submission API specification.",
+                priority: "HIGH",
+                status: "BLOCKED",
+                category: "CRM Integration",
+                dueDate: "Tomorrow",
+                isBlocked: true,
+                blockedReason: "Awaiting Client IT response",
+                reminderEnabled: true,
+                reminderDate: tomorrow9AM,
+                reminderTime: "09:00 AM",
+                reminderStatus: "SCHEDULED"
+            ),
+            TaskEntity(
+                id: "TSK-003",
+                title: "Review LinkedIn Auto-Feed Synchronization",
+                taskDescription: "Ensure official Al Nawras Steel LinkedIn page posts update automatically.",
+                priority: "MEDIUM",
+                status: "TODO",
+                category: "Social Integration",
+                dueDate: "Next Week",
+                reminderEnabled: false,
+                reminderStatus: "NONE"
+            )
         ]
+
+        self.taskReminders = [
+            TaskReminderEntity(
+                taskId: "TSK-001",
+                taskTitle: "Complete Phase 8 Offline Reminder Architecture",
+                scheduledAt: today11AM,
+                reminderTimeText: "11:00 AM",
+                reminderType: "BEFORE_OFFICE",
+                status: "SCHEDULED"
+            ),
+            TaskReminderEntity(
+                taskId: "TSK-002",
+                taskTitle: "Verify CRM API Documentation with Client IT",
+                scheduledAt: tomorrow9AM,
+                reminderTimeText: "09:00 AM",
+                reminderType: "BEFORE_OFFICE",
+                status: "SCHEDULED"
+            )
+        ]
+
+        self.projectSettings = ProjectSettingsEntity.default
 
         self.memories = [
             MemoryEntity(id: "MEM-001", title: "LinkedIn Feed Auto Display Requirement", category: "Requirements", content: "The website must automatically fetch and render company posts from the official Al Nawras Steel LinkedIn page.", source: "Client Kickoff Meeting", sourceType: "MEETING", verificationStatus: "CLIENT_CONFIRMED", clientConfirmed: true),
@@ -86,19 +153,80 @@ public final class LocalDatabase: ObservableObject {
 
     public func insertTask(_ task: TaskEntity) {
         tasks.insert(task, at: 0)
+        if task.reminderEnabled, let date = task.reminderDate {
+            let rem = TaskReminderEntity(
+                taskId: task.id,
+                taskTitle: task.title,
+                scheduledAt: date,
+                reminderTimeText: task.reminderTime ?? "09:00 AM",
+                reminderType: task.reminderOffset ?? "BEFORE_OFFICE",
+                status: "SCHEDULED"
+            )
+            taskReminders.removeAll { $0.taskId == task.id }
+            taskReminders.insert(rem, at: 0)
+            TaskReminderManager.shared.scheduleTaskReminder(task: task, reminderDate: date)
+        }
         saveLocalStore()
     }
 
     public func updateTask(_ task: TaskEntity) {
         if let idx = tasks.firstIndex(where: { $0.id == task.id }) {
             tasks[idx] = task
+            if task.reminderEnabled, let date = task.reminderDate {
+                let rem = TaskReminderEntity(
+                    taskId: task.id,
+                    taskTitle: task.title,
+                    scheduledAt: date,
+                    reminderTimeText: task.reminderTime ?? "09:00 AM",
+                    reminderType: task.reminderOffset ?? "BEFORE_OFFICE",
+                    status: "SCHEDULED"
+                )
+                taskReminders.removeAll { $0.taskId == task.id }
+                taskReminders.insert(rem, at: 0)
+                TaskReminderManager.shared.scheduleTaskReminder(task: task, reminderDate: date)
+            } else {
+                taskReminders.removeAll { $0.taskId == task.id }
+                TaskReminderManager.shared.cancelTaskReminder(taskId: task.id)
+            }
+            saveLocalStore()
+        }
+    }
+
+    public func completeTask(taskId: String) {
+        if let idx = tasks.firstIndex(where: { $0.id == taskId }) {
+            tasks[idx].status = "COMPLETED"
+            tasks[idx].reminderStatus = "COMPLETED"
+            TaskReminderManager.shared.cancelTaskReminder(taskId: taskId)
+            if let remIdx = taskReminders.firstIndex(where: { $0.taskId == taskId }) {
+                taskReminders[remIdx].status = "COMPLETED"
+            }
             saveLocalStore()
         }
     }
 
     public func deleteTask(id: String) {
         tasks.removeAll { $0.id == id }
+        taskReminders.removeAll { $0.taskId == id }
+        TaskReminderManager.shared.cancelTaskReminder(taskId: id)
         saveLocalStore()
+    }
+
+    public func cancelReminder(for taskId: String) {
+        if let idx = tasks.firstIndex(where: { $0.id == taskId }) {
+            tasks[idx].reminderEnabled = false
+            tasks[idx].reminderStatus = "CANCELLED"
+        }
+        if let remIdx = taskReminders.firstIndex(where: { $0.taskId == taskId }) {
+            taskReminders[remIdx].status = "CANCELLED"
+        }
+        TaskReminderManager.shared.cancelTaskReminder(taskId: taskId)
+        saveLocalStore()
+    }
+
+    public func updateProjectSettings(_ settings: ProjectSettingsEntity) {
+        self.projectSettings = settings
+        saveLocalStore()
+        TaskReminderManager.shared.scheduleDailyMorningSummary(localDb: self)
     }
 
     public func insertMemory(_ mem: MemoryEntity) {
@@ -119,6 +247,8 @@ public final class LocalDatabase: ObservableObject {
 
 public struct LocalStoreData: Codable {
     public var tasks: [TaskEntity]
+    public var taskReminders: [TaskReminderEntity]?
+    public var projectSettings: ProjectSettingsEntity?
     public var memories: [MemoryEntity]
     public var memoryVersions: [MemoryVersionEntity]
     public var doubts: [DoubtEntity]

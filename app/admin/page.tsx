@@ -584,7 +584,7 @@ export default function AdminPage() {
     },
     blogs: {
       title: 'Blog Articles CMS',
-      subtitle: 'Write, publish, and manage technical articles displayed on /insights.',
+      subtitle: 'Write, publish, and manage technical articles displayed on /blog.',
     },
     projects: {
       title: 'Projects Catalogue',
@@ -945,7 +945,7 @@ export default function AdminPage() {
                 onChange={(e) => setNewBlog({ ...newBlog, published: e.target.checked })}
                 className="w-4 h-4 accent-accent-red"
               />
-              <span>Publish immediately on /insights</span>
+              <span>Publish immediately on /blog</span>
             </label>
             <button
               type="submit"

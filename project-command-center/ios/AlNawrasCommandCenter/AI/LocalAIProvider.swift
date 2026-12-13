@@ -26,22 +26,17 @@ public final class LocalAIProvider: ObservableObject {
     public init() {}
 
     public func processQuery(_ query: String, localDb: LocalDatabase, isOnline: Bool) async -> AIQueryResponse {
-        let ragResults = LocalRAGEngine.shared.retrieveRelevantContext(query: query, localDb: localDb)
+        let convResult = await LocalConversationEngine.shared.process(
+            message: query,
+            source: .voice,
+            localDb: localDb
+        )
 
-        if let topMatch = ragResults.first {
-            return AIQueryResponse(
-                answer: "Based on project records: \(topMatch.text)",
-                source: topMatch.source,
-                pageNumber: topMatch.pageNumber,
-                verificationStatus: topMatch.verificationStatus
-            )
-        } else {
-            return AIQueryResponse(
-                answer: "I couldn't find a confirmed project record for '\(query)'. Would you like to create a doubt or record a new decision?",
-                source: "Project Assistant",
-                pageNumber: nil,
-                verificationStatus: "UNVERIFIED"
-            )
-        }
+        return AIQueryResponse(
+            answer: convResult.text,
+            source: convResult.sourceTitle,
+            pageNumber: convResult.pageNumber,
+            verificationStatus: convResult.verificationStatus
+        )
     }
 }

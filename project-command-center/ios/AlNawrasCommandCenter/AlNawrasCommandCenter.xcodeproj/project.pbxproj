@@ -36,6 +36,33 @@
 		110000012800000100000027 /* Views/OnboardingWizardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110000012800000000000027 /* Views/OnboardingWizardView.swift */; };
 		110000012800000100000028 /* AI/LocalRAGEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110000012800000000000028 /* AI/LocalRAGEngine.swift */; };
 		110000012800000100000029 /* AI/LocalAIProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110000012800000000000029 /* AI/LocalAIProvider.swift */; };
+		110000012800000100000030 /* Design/Colors/AppColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110000012800000000000030 /* Design/Colors/AppColors.swift */; };
+		110000012800000100000031 /* Design/Glass/GlassTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110000012800000000000031 /* Design/Glass/GlassTheme.swift */; };
+		110000012800000100000032 /* Design/Glass/GlassModifiers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110000012800000000000032 /* Design/Glass/GlassModifiers.swift */; };
+		110000012800000100000033 /* Design/Glass/GlassComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110000012800000000000033 /* Design/Glass/GlassComponents.swift */; };
+		110000012800000100000034 /* Design/Glass/LiquidBackgroundView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110000012800000000000034 /* Design/Glass/LiquidBackgroundView.swift */; };
+		110000012800000100000035 /* Design/Theme/UIThemeManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110000012800000000000035 /* Design/Theme/UIThemeManager.swift */; };
+		110000012800000100000036 /* Views/AIOrbView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110000012800000000000036 /* Views/AIOrbView.swift */; };
+		110000012800000100000040 /* AI/AssistantPersona.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110000012800000000000040 /* AI/AssistantPersona.swift */; };
+		110000012800000100000041 /* AI/ModelManifest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110000012800000000000041 /* AI/ModelManifest.swift */; };
+		110000012800000100000042 /* AI/ModelManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110000012800000000000042 /* AI/ModelManager.swift */; };
+		110000012800000100000043 /* AI/LocalLLMEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110000012800000000000043 /* AI/LocalLLMEngine.swift */; };
+		110000012800000100000044 /* AI/ConversationMemory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110000012800000000000044 /* AI/ConversationMemory.swift */; };
+		110000012800000100000045 /* AI/ConversationContext.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110000012800000000000045 /* AI/ConversationContext.swift */; };
+		110000012800000100000046 /* AI/IntentRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110000012800000000000046 /* AI/IntentRouter.swift */; };
+		110000012800000100000047 /* AI/QueryUnderstanding.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110000012800000000000047 /* AI/QueryUnderstanding.swift */; };
+		110000012800000100000048 /* AI/ProvenanceResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110000012800000000000048 /* AI/ProvenanceResolver.swift */; };
+		110000012800000100000049 /* AI/ActionPlanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110000012800000000000049 /* AI/ActionPlanner.swift */; };
+		110000012800000100000051 /* AI/ResponseGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110000012800000000000051 /* AI/ResponseGenerator.swift */; };
+		110000012800000100000052 /* AI/LocalConversationEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110000012800000000000052 /* AI/LocalConversationEngine.swift */; };
+		110000012800000100000053 /* Services/AudioSessionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110000012800000000000053 /* Services/AudioSessionManager.swift */; };
+		110000012800000100000054 /* Services/SpeechSynthesisManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110000012800000000000054 /* Services/SpeechSynthesisManager.swift */; };
+		110000012800000100000055 /* Services/VoiceDiagnostics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110000012800000000000055 /* Services/VoiceDiagnostics.swift */; };
+		110000012800000100000056 /* Views/VoicePersonalAssistantView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110000012800000000000056 /* Views/VoicePersonalAssistantView.swift */; };
+		110000012800000100000060 /* AI/DateTimeParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110000012800000000000060 /* AI/DateTimeParser.swift */; };
+		110000012800000100000061 /* Services/TaskReminderManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110000012800000000000061 /* Services/TaskReminderManager.swift */; };
+		110000012800000100000062 /* Views/ReminderCenterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110000012800000000000062 /* Views/ReminderCenterView.swift */; };
+		110000012800000100000063 /* Views/ReminderSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110000012800000000000063 /* Views/ReminderSettingsView.swift */; };
 		110000012800000100000050 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 110000012800000000000050 /* Assets.xcassets */; };
 /* End PBXBuildFile section */
 
@@ -69,6 +96,33 @@
 		110000012800000000000027 /* Views/OnboardingWizardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/OnboardingWizardView.swift; sourceTree = "<group>"; };
 		110000012800000000000028 /* AI/LocalRAGEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AI/LocalRAGEngine.swift; sourceTree = "<group>"; };
 		110000012800000000000029 /* AI/LocalAIProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AI/LocalAIProvider.swift; sourceTree = "<group>"; };
+		110000012800000000000030 /* Design/Colors/AppColors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Design/Colors/AppColors.swift; sourceTree = "<group>"; };
+		110000012800000000000031 /* Design/Glass/GlassTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Design/Glass/GlassTheme.swift; sourceTree = "<group>"; };
+		110000012800000000000032 /* Design/Glass/GlassModifiers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Design/Glass/GlassModifiers.swift; sourceTree = "<group>"; };
+		110000012800000000000033 /* Design/Glass/GlassComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Design/Glass/GlassComponents.swift; sourceTree = "<group>"; };
+		110000012800000000000034 /* Design/Glass/LiquidBackgroundView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Design/Glass/LiquidBackgroundView.swift; sourceTree = "<group>"; };
+		110000012800000000000035 /* Design/Theme/UIThemeManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Design/Theme/UIThemeManager.swift; sourceTree = "<group>"; };
+		110000012800000000000036 /* Views/AIOrbView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/AIOrbView.swift; sourceTree = "<group>"; };
+		110000012800000000000040 /* AI/AssistantPersona.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AI/AssistantPersona.swift; sourceTree = "<group>"; };
+		110000012800000000000041 /* AI/ModelManifest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AI/ModelManifest.swift; sourceTree = "<group>"; };
+		110000012800000000000042 /* AI/ModelManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AI/ModelManager.swift; sourceTree = "<group>"; };
+		110000012800000000000043 /* AI/LocalLLMEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AI/LocalLLMEngine.swift; sourceTree = "<group>"; };
+		110000012800000000000044 /* AI/ConversationMemory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AI/ConversationMemory.swift; sourceTree = "<group>"; };
+		110000012800000000000045 /* AI/ConversationContext.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AI/ConversationContext.swift; sourceTree = "<group>"; };
+		110000012800000000000046 /* AI/IntentRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AI/IntentRouter.swift; sourceTree = "<group>"; };
+		110000012800000000000047 /* AI/QueryUnderstanding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AI/QueryUnderstanding.swift; sourceTree = "<group>"; };
+		110000012800000000000048 /* AI/ProvenanceResolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AI/ProvenanceResolver.swift; sourceTree = "<group>"; };
+		110000012800000000000049 /* AI/ActionPlanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AI/ActionPlanner.swift; sourceTree = "<group>"; };
+		110000012800000000000051 /* AI/ResponseGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AI/ResponseGenerator.swift; sourceTree = "<group>"; };
+		110000012800000000000052 /* AI/LocalConversationEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AI/LocalConversationEngine.swift; sourceTree = "<group>"; };
+		110000012800000000000053 /* Services/AudioSessionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/AudioSessionManager.swift; sourceTree = "<group>"; };
+		110000012800000000000054 /* Services/SpeechSynthesisManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/SpeechSynthesisManager.swift; sourceTree = "<group>"; };
+		110000012800000000000055 /* Services/VoiceDiagnostics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/VoiceDiagnostics.swift; sourceTree = "<group>"; };
+		110000012800000000000056 /* Views/VoicePersonalAssistantView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/VoicePersonalAssistantView.swift; sourceTree = "<group>"; };
+		110000012800000000000060 /* AI/DateTimeParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AI/DateTimeParser.swift; sourceTree = "<group>"; };
+		110000012800000000000061 /* Services/TaskReminderManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/TaskReminderManager.swift; sourceTree = "<group>"; };
+		110000012800000000000062 /* Views/ReminderCenterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/ReminderCenterView.swift; sourceTree = "<group>"; };
+		110000012800000000000063 /* Views/ReminderSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/ReminderSettingsView.swift; sourceTree = "<group>"; };
 		110000012800000000000050 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		110000012800000000000099 /* AlNawrasCommandCenter.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AlNawrasCommandCenter.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -116,6 +170,33 @@
 				110000012800000000000027 /* Views/OnboardingWizardView.swift */,
 				110000012800000000000028 /* AI/LocalRAGEngine.swift */,
 				110000012800000000000029 /* AI/LocalAIProvider.swift */,
+				110000012800000000000030 /* Design/Colors/AppColors.swift */,
+				110000012800000000000031 /* Design/Glass/GlassTheme.swift */,
+				110000012800000000000032 /* Design/Glass/GlassModifiers.swift */,
+				110000012800000000000033 /* Design/Glass/GlassComponents.swift */,
+				110000012800000000000034 /* Design/Glass/LiquidBackgroundView.swift */,
+				110000012800000000000035 /* Design/Theme/UIThemeManager.swift */,
+				110000012800000000000036 /* Views/AIOrbView.swift */,
+				110000012800000000000040 /* AI/AssistantPersona.swift */,
+				110000012800000000000041 /* AI/ModelManifest.swift */,
+				110000012800000000000042 /* AI/ModelManager.swift */,
+				110000012800000000000043 /* AI/LocalLLMEngine.swift */,
+				110000012800000000000044 /* AI/ConversationMemory.swift */,
+				110000012800000000000045 /* AI/ConversationContext.swift */,
+				110000012800000000000046 /* AI/IntentRouter.swift */,
+				110000012800000000000047 /* AI/QueryUnderstanding.swift */,
+				110000012800000000000048 /* AI/ProvenanceResolver.swift */,
+				110000012800000000000049 /* AI/ActionPlanner.swift */,
+				110000012800000000000051 /* AI/ResponseGenerator.swift */,
+				110000012800000000000052 /* AI/LocalConversationEngine.swift */,
+				110000012800000000000053 /* Services/AudioSessionManager.swift */,
+				110000012800000000000054 /* Services/SpeechSynthesisManager.swift */,
+				110000012800000000000055 /* Services/VoiceDiagnostics.swift */,
+				110000012800000000000056 /* Views/VoicePersonalAssistantView.swift */,
+				110000012800000000000060 /* AI/DateTimeParser.swift */,
+				110000012800000000000061 /* Services/TaskReminderManager.swift */,
+				110000012800000000000062 /* Views/ReminderCenterView.swift */,
+				110000012800000000000063 /* Views/ReminderSettingsView.swift */,
 				110000012800000000000050 /* Assets.xcassets */,
 				110000012800000000000099 /* AlNawrasCommandCenter.app */,
 			);
@@ -219,6 +300,33 @@
 				110000012800000100000027 /* Views/OnboardingWizardView.swift in Sources */,
 				110000012800000100000028 /* AI/LocalRAGEngine.swift in Sources */,
 				110000012800000100000029 /* AI/LocalAIProvider.swift in Sources */,
+				110000012800000100000030 /* Design/Colors/AppColors.swift in Sources */,
+				110000012800000100000031 /* Design/Glass/GlassTheme.swift in Sources */,
+				110000012800000100000032 /* Design/Glass/GlassModifiers.swift in Sources */,
+				110000012800000100000033 /* Design/Glass/GlassComponents.swift in Sources */,
+				110000012800000100000034 /* Design/Glass/LiquidBackgroundView.swift in Sources */,
+				110000012800000100000035 /* Design/Theme/UIThemeManager.swift in Sources */,
+				110000012800000100000036 /* Views/AIOrbView.swift in Sources */,
+				110000012800000100000040 /* AI/AssistantPersona.swift in Sources */,
+				110000012800000100000041 /* AI/ModelManifest.swift in Sources */,
+				110000012800000100000042 /* AI/ModelManager.swift in Sources */,
+				110000012800000100000043 /* AI/LocalLLMEngine.swift in Sources */,
+				110000012800000100000044 /* AI/ConversationMemory.swift in Sources */,
+				110000012800000100000045 /* AI/ConversationContext.swift in Sources */,
+				110000012800000100000046 /* AI/IntentRouter.swift in Sources */,
+				110000012800000100000047 /* AI/QueryUnderstanding.swift in Sources */,
+				110000012800000100000048 /* AI/ProvenanceResolver.swift in Sources */,
+				110000012800000100000049 /* AI/ActionPlanner.swift in Sources */,
+				110000012800000100000051 /* AI/ResponseGenerator.swift in Sources */,
+				110000012800000100000052 /* AI/LocalConversationEngine.swift in Sources */,
+				110000012800000100000053 /* Services/AudioSessionManager.swift in Sources */,
+				110000012800000100000054 /* Services/SpeechSynthesisManager.swift in Sources */,
+				110000012800000100000055 /* Services/VoiceDiagnostics.swift in Sources */,
+				110000012800000100000056 /* Views/VoicePersonalAssistantView.swift in Sources */,
+				110000012800000100000060 /* AI/DateTimeParser.swift in Sources */,
+				110000012800000100000061 /* Services/TaskReminderManager.swift in Sources */,
+				110000012800000100000062 /* Views/ReminderCenterView.swift in Sources */,
+				110000012800000100000063 /* Views/ReminderSettingsView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

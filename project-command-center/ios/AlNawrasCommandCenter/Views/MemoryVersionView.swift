@@ -28,85 +28,81 @@ public struct MemoryVersionView: View {
     }
 
     public var body: some View {
-        NavigationStack {
-            VStack {
+        ScrollView(showsIndicators: false) {
+            VStack(spacing: 16) {
                 if isLoading {
                     ProgressView("Loading Memory Version History...")
-                        .tint(.red)
+                        .tint(AppColors.primaryRed)
                         .padding()
                 } else if versions.isEmpty {
-                    VStack(spacing: 12) {
-                        Image(systemName: "clock.arrow.circlepath")
-                            .font(.system(size: 40))
-                            .foregroundColor(.gray)
-                        Text("No Previous Versions")
-                            .font(.headline)
-                        Text("This memory item is currently at Version 1 (Initial Revision). Previous versions will appear here whenever changes are saved.")
-                            .font(.caption)
-                            .foregroundColor(.secondary)
-                            .multilineTextAlignment(.center)
-                            .padding(.horizontal)
+                    GlassCard {
+                        VStack(spacing: 12) {
+                            Image(systemName: "clock.arrow.circlepath")
+                                .font(.system(size: 44))
+                                .foregroundColor(AppColors.textMuted)
+                            Text("No Previous Versions")
+                                .font(.headline)
+                                .foregroundColor(AppColors.textPrimary)
+                            Text("This memory item is currently at Version 1 (Initial Revision). Previous versions will appear here whenever changes are saved.")
+                                .font(.caption)
+                                .foregroundColor(AppColors.textSecondary)
+                                .multilineTextAlignment(.center)
+                        }
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 24)
                     }
-                    .padding()
                 } else {
-                    List {
-                        ForEach(versions) { ver in
+                    ForEach(versions) { ver in
+                        GlassCard {
                             VStack(alignment: .leading, spacing: 8) {
                                 HStack {
-                                    Text("Version \(ver.versionNumber)")
-                                        .font(.caption)
-                                        .fontWeight(.bold)
-                                        .padding(.horizontal, 8)
-                                        .padding(.vertical, 4)
-                                        .background(Color.blue.opacity(0.12))
-                                        .foregroundColor(.blue)
-                                        .cornerRadius(6)
+                                    GlassBadge("Version \(ver.versionNumber)", color: AppColors.accentBlue)
 
                                     Spacer()
 
                                     Text(ver.changedAt)
                                         .font(.caption2)
-                                        .foregroundColor(.gray)
+                                        .foregroundColor(AppColors.textMuted)
                                 }
 
                                 Text(ver.previousTitle)
                                     .font(.subheadline)
                                     .fontWeight(.bold)
+                                    .foregroundColor(AppColors.textPrimary)
 
                                 Text(ver.previousContent)
                                     .font(.caption)
-                                    .foregroundColor(.secondary)
+                                    .foregroundColor(AppColors.textSecondary)
 
                                 if let reason = ver.changeReason {
                                     Text("Reason: \(reason)")
                                         .font(.caption2)
                                         .italic()
-                                        .foregroundColor(.gray)
+                                        .foregroundColor(AppColors.textMuted)
                                 }
 
-                                Button("Restore This Version") {
+                                GlassButton("Restore This Version", icon: "arrow.uturn.backward", isPrimary: true) {
                                     restoreVersion(ver.id)
                                 }
-                                .font(.caption)
-                                .fontWeight(.bold)
-                                .foregroundColor(.red)
                                 .padding(.top, 4)
                             }
-                            .padding(.vertical, 4)
                         }
                     }
                 }
             }
-            .navigationTitle("Memory Version History")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Close") { dismiss() }
-                }
+            .padding()
+            .padding(.bottom, 80)
+        }
+        .navigationTitle("Memory Version History")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .cancellationAction) {
+                Button("Close") { dismiss() }
+                    .foregroundColor(AppColors.textSecondary)
             }
-            .task {
-                await loadHistory()
-            }
+        }
+        .task {
+            await loadHistory()
         }
     }
 

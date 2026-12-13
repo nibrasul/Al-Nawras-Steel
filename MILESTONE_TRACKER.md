@@ -27,25 +27,27 @@ M2 cannot be marked `COMPLETED` until all 6 approval steps below are satisfied:
 | Step | Activity | Deliverable / Reference | Status |
 |---|---|---|---|
 | 1 | Prepare wireframes (IA, desktop & mobile page layouts) | [M2_WIREFRAMES_AND_IA.md](file:///Users/mohammednibrasulhaqq/Documents/Web/Clients/Steel_Fabrication_Services/docs/M2_WIREFRAMES_AND_IA.md) | `COMPLETED — IMPLEMENTED IN NEXT.JS` |
-| 2 | Present proposed UI/UX direction & design system | [M2_UI_UX_DESIGN_SYSTEM.md](file:///Users/mohammednibrasulhaqq/Documents/Web/Clients/Steel_Fabrication_Services/docs/M2_UI_UX_DESIGN_SYSTEM.md) | `COMPLETED — IMPLEMENTED IN NEXT.JS` |
-| 3 | Incorporate revisions to conform to agreed requirements | Client feedback log | `PENDING CLIENT REVIEW` |
-| 4 | Finalize website copy & SEO/AEO metadata | [M2_COPYWRITING_AND_CONTENT_AUDIT.md](file:///Users/mohammednibrasulhaqq/Documents/Web/Clients/Steel_Fabrication_Services/docs/M2_COPYWRITING_AND_CONTENT_AUDIT.md) | `IMPLEMENTED WITH VERIFIED COPY — PENDING CLIENT FACTS` |
-| 5 | Obtain required client / management approval | Written sign-off from Al Nawras Steel ME | `PENDING APPROVAL` |
+| 2 | Present proposed UI/UX direction & official ANSME Brand Kit | [M2_UI_UX_DESIGN_SYSTEM.md](file:///Users/mohammednibrasulhaqq/Documents/Web/Clients/Steel_Fabrication_Services/docs/M2_UI_UX_DESIGN_SYSTEM.md) | `COMPLETED — ANSME BRAND KIT APPLIED` |
+| 3 | Incorporate revisions to conform to agreed requirements | Restored dark-industrial UI, `/talent`, `/careers`, `/blog`, `CaseStudiesFilter`, fixed duplicate titles | `COMPLETED — READY FOR REVIEW` |
+| 4 | Finalize website copy & SEO/AEO metadata | [M2_COPYWRITING_AND_CONTENT_AUDIT.md](file:///Users/mohammednibrasulhaqq/Documents/Web/Clients/Steel_Fabrication_Services/docs/M2_COPYWRITING_AND_CONTENT_AUDIT.md) | `IMPLEMENTED — PENDING CLIENT FACTS SIGN-OFF` |
+| 5 | Obtain required client / management approval | Written sign-off from Al Nawras Steel ME | `PENDING CLIENT APPROVAL` |
 | 6 | Record approval and mark M2 completed | Update `MILESTONE_TRACKER.md` & `db.json` | `PENDING` |
 
 ---
 
 ## 2B. Website Implementation & QA Status (All Agreed Routes)
 
-| Route | Key Components | Functionality & Build | Responsive QA (`1440/1280/768/390`) | Outstanding Dependencies |
+| Route | Key Components | Functionality & Build | Responsive QA (`1440/1280/1024/768/390/360`) | Outstanding Dependencies |
 |---|---|---|---|---|
-| `/` | `Header`, `IndustryCard`, `ProjectCard`, `Footer` | Resilient `lib/content.ts`, verified copy, `npm run build` pass | `PASS` (0 overflow, 0 console errors) | Real plant/project photos, confirmed metrics |
-| `/about` | `PageHero`, `QuoteForm`, `CertificationCard`, `Footer` | Verified Est. 1986 & ISO copy, RFQ form | `PASS` (0 overflow) | ISO certificate PDFs (optional) |
-| `/industries`, `/industries/[slug]` | `PageHero`, `IndustryCard`, `QuoteForm`, `JsonLd` | 4 core sectors, FAQPage JSON-LD, video hero | `PASS` (0 overflow) | Confirm sector naming alignment |
-| `/services`, `/services/[slug]` | `PageHero`, `CapabilityCard`, `QuoteForm`, `JsonLd` | 12 services, Service JSON-LD, specs | `PASS` (0 overflow) | None |
-| `/case-studies`, `/case-studies/[slug]` | `PageHero`, `ProjectCard`, `QuoteForm` | 5 baseline case studies, coherent placeholder | `PASS` (0 overflow) | Client names, tonnages, real photos |
-| `/insights` | `PageHero`, `ArticleCard`, `LinkedInCard`, `QuoteForm` | Manual LinkedIn & Newsletter CMS, EmptyState | `PASS` (0 overflow) | Approved newsletter PDFs & LinkedIn posts |
-| `/contact`, `/request-a-quote` | `PageHero`, `QuoteForm` | `/api/lead` + honeypot + CRM queue | `PASS` (0 overflow) | Live Enterprise CRM API credentials |
+| `/` | `Header`, `IndustryCard`, `ProjectCard`, `Footer` | ANSME Brand Kit (`#001F5B` / `#C8202F`, `Rubik` / `Outfit`, official seal), `/blog` & `/talent` links, `npm run build` pass | `PASS` (0 overflow) | Real plant/project photos, confirmed metrics |
+| `/about` | `PageHero`, `QuoteForm`, `CertificationCard`, `Footer` | Verified ISO copy, RFQ form | `PASS` (0 overflow) | Confirm Est. 1986 / 150+ / 15,000 m² wording |
+| `/industries`, `/industries/[slug]` | `PageHero`, `IndustryCard`, `QuoteForm`, `JsonLd` | 6 sectors, FAQPage JSON-LD | `PASS` (0 overflow) | Confirm sector naming alignment |
+| `/services`, `/services/[slug]` | `PageHero`, `CapabilityCard`, `QuoteForm`, `JsonLd` | 12 services, Service JSON-LD, specs | `PASS` (0 overflow) | Service Inventory Confirmation |
+| `/case-studies`, `/case-studies/[slug]` | `PageHero`, `CaseStudiesFilter`, `ProjectCard`, `QuoteForm` | Filter by sector/service, 5 baseline case studies | `PASS` (0 overflow) | Client names, tonnages, real photos |
+| `/blog`, `/blog/[slug]` | `PageHero`, `ArticleCard`, `QuoteForm` | Database-backed `BlogPost` CMS + fallback | `PASS` (0 overflow) | Approved technical articles |
+| `/talent`, `/careers` | `PageHero`, `LinkedInCard`, `QuoteForm` | LinkedIn Talent & Sharjah plant careers | `PASS` (0 overflow) | Executive LinkedIn profiles & open roles |
+| `/contact`, `/request-a-quote` | `PageHero`, `QuoteForm` | `/api/lead` + honeypot + encrypted CRM queue | `PASS` (0 overflow) | Live Enterprise CRM API credentials |
+| `/admin`, `/admin/insights/linkedin` | `AdminShell`, `middleware.ts` | AES-256-GCM session gate, Lead Queue, Blog CMS, Users, Audit Logs | `PASS` (0 overflow) | Confirm 3 equal admin roles vs RBAC logs |
 
 ---
 

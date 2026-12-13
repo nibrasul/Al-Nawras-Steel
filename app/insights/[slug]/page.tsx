@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   const post = await getBlogPostBySlug(params.slug);
   if (!post) return { title: 'Article Not Found' };
   return {
-    title: `${post.title} | Insights | Al Nawras Steel ME`,
+    title: `${post.title} | Insights`,
     description: post.excerpt,
   };
 }
@@ -29,7 +29,6 @@ export default async function BlogDetailPage({ params }: { params: { slug: strin
       <Header />
 
       <PageHero
-        theme="light"
         badgeText={post.category}
         eyebrow={`${post.authorName} • ${new Date(post.publishedAt).toLocaleDateString()}`}
         title={post.title}

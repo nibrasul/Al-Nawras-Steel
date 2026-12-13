@@ -1,8 +1,9 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { CheckCircle2, AlertCircle, ArrowUpRight, Loader2 } from 'lucide-react';
+import { Send, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
 import FormField from '../ui/FormField';
+import Button from '../ui/Button';
 import { trackLinkedInConversion } from '@/lib/linkedin/tracking';
 
 interface QuoteFormProps {
@@ -20,8 +21,8 @@ export default function QuoteForm({
   defaultService = '',
   defaultIndustry = '',
   defaultProduct = '',
-  title = 'Request a Technical Quotation',
-  subtitle = 'Submit your engineering specifications or project inquiry to our Sharjah commercial team.',
+  title = 'REQUEST A CUSTOM TECHNICAL QUOTATION',
+  subtitle = 'Submit your engineering specifications or project inquiry directly to our Sharjah technical department.',
   className = '',
 }: QuoteFormProps) {
   const [formData, setFormData] = useState({
@@ -83,6 +84,7 @@ export default function QuoteForm({
         throw new Error(data.error || 'Failed to process inquiry.');
       }
 
+      // Trigger LinkedIn conversion tracking (client tag + server CAPI deduplication)
       trackLinkedInConversion({
         eventName: sourcePage.includes('contact') ? 'contact_form_submit' : 'quote_form_submit',
         userEmail: formData.email,
@@ -110,34 +112,28 @@ export default function QuoteForm({
     }
   };
 
-  const inputClass =
-    'w-full text-sm px-3.5 py-2.5 bg-canvas-warm/60 border border-canvas-border text-graphite-900 placeholder-graphite-400 focus:bg-white focus:outline-none focus:border-graphite-900 transition-colors';
-
   return (
-    <div className={`bg-white border border-canvas-border shadow-editorial p-6 sm:p-8 relative ${className}`}>
-      <div className="absolute top-0 left-0 right-0 h-[3px] bg-accent-red" />
+    <div className={`bg-industrial-dark border border-industrial-border rounded-lg p-6 sm:p-8 shadow-2xl relative overflow-hidden ${className}`}>
+      {/* Red Accent Marker */}
+      <div className="absolute top-0 left-0 w-full h-1 bg-industrial-red" />
 
-      <div className="mb-6 pb-5 border-b border-canvas-border">
-        <div className="text-[10px] font-mono uppercase tracking-[0.16em] text-graphite-400 mb-1.5">
-          Commercial &amp; Engineering Desk
-        </div>
-        <h3 className="text-xl font-semibold tracking-tight text-graphite-900">{title}</h3>
-        <p className="text-xs sm:text-sm text-graphite-500 mt-1 leading-relaxed">{subtitle}</p>
+      <div className="border-l-2 border-industrial-red pl-4 mb-6">
+        <h3 className="text-xl font-bold font-mono text-white tracking-tight">{title}</h3>
+        <p className="text-xs text-industrial-muted mt-1">{subtitle}</p>
       </div>
 
       {status === 'success' ? (
-        <div className="bg-canvas-warm border border-canvas-border p-8 text-center space-y-4 animate-fadeIn">
-          <CheckCircle2 className="w-12 h-12 text-accent-red mx-auto" />
-          <h4 className="text-lg font-semibold text-graphite-900">Quotation Request Logged</h4>
-          <p className="text-sm text-graphite-500 max-w-md mx-auto leading-relaxed">
-            Thank you for contacting Al Nawras Steel ME. Your engineering request has been recorded for review by our Sharjah sales and estimation team.
+        <div className="bg-industrial-surface border border-industrial-border rounded-lg p-8 text-center space-y-4 animate-fadeIn">
+          <CheckCircle2 className="w-14 h-14 text-industrial-red-bright mx-auto" />
+          <h4 className="text-xl font-bold font-mono text-white">Quotation Request Logged</h4>
+          <p className="text-xs sm:text-sm text-industrial-muted max-w-md mx-auto leading-relaxed">
+            Thank you for contacting Al Nawras Steel ME. Your engineering request has been logged and queued for our Sharjah sales & engineering division.
           </p>
           <button
-            type="button"
             onClick={() => setStatus('idle')}
-            className="text-xs font-mono uppercase tracking-wider font-semibold text-accent-red hover:underline pt-2 inline-block"
+            className="text-xs font-mono font-bold text-industrial-red-bright hover:underline pt-2 inline-block"
           >
-            Submit Another Inquiry
+            SUBMIT ANOTHER PROJECT INQUIRY
           </button>
         </div>
       ) : (
@@ -155,7 +151,7 @@ export default function QuoteForm({
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <FormField label="First Name" name="firstName" required>
+            <FormField label="FIRST NAME" name="firstName" required>
               <input
                 type="text"
                 name="firstName"
@@ -163,12 +159,12 @@ export default function QuoteForm({
                 required
                 value={formData.firstName}
                 onChange={handleChange}
-                placeholder="First name"
-                className={inputClass}
+                placeholder="John"
+                className="w-full text-xs p-3 bg-industrial-surface border border-industrial-border rounded text-white placeholder-gray-500 focus:outline-none focus:border-industrial-red transition"
               />
             </FormField>
 
-            <FormField label="Last Name" name="lastName" required>
+            <FormField label="LAST NAME" name="lastName" required>
               <input
                 type="text"
                 name="lastName"
@@ -176,14 +172,14 @@ export default function QuoteForm({
                 required
                 value={formData.lastName}
                 onChange={handleChange}
-                placeholder="Last name"
-                className={inputClass}
+                placeholder="Doe"
+                className="w-full text-xs p-3 bg-industrial-surface border border-industrial-border rounded text-white placeholder-gray-500 focus:outline-none focus:border-industrial-red transition"
               />
             </FormField>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <FormField label="Business Email" name="email" required>
+            <FormField label="BUSINESS EMAIL" name="email" required>
               <input
                 type="email"
                 name="email"
@@ -191,12 +187,12 @@ export default function QuoteForm({
                 required
                 value={formData.email}
                 onChange={handleChange}
-                placeholder="name@company.com"
-                className={inputClass}
+                placeholder="john@company.com"
+                className="w-full text-xs p-3 bg-industrial-surface border border-industrial-border rounded text-white placeholder-gray-500 focus:outline-none focus:border-industrial-red transition"
               />
             </FormField>
 
-            <FormField label="Phone / WhatsApp" name="phone" required>
+            <FormField label="PHONE / WHATSAPP" name="phone" required>
               <input
                 type="tel"
                 name="phone"
@@ -204,45 +200,45 @@ export default function QuoteForm({
                 required
                 value={formData.phone}
                 onChange={handleChange}
-                placeholder="+971 50 000 0000"
-                className={inputClass}
+                placeholder="+971 50 123 4567"
+                className="w-full text-xs p-3 bg-industrial-surface border border-industrial-border rounded text-white placeholder-gray-500 focus:outline-none focus:border-industrial-red transition"
               />
             </FormField>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <FormField label="Company Name" name="company">
+            <FormField label="COMPANY NAME" name="company">
               <input
                 type="text"
                 name="company"
                 id="company"
                 value={formData.company}
                 onChange={handleChange}
-                placeholder="Organization name"
-                className={inputClass}
+                placeholder="Energy Infrastructure LLC"
+                className="w-full text-xs p-3 bg-industrial-surface border border-industrial-border rounded text-white placeholder-gray-500 focus:outline-none focus:border-industrial-red transition"
               />
             </FormField>
 
-            <FormField label="Industry Sector" name="industry">
+            <FormField label="TARGET SECTOR" name="industry">
               <select
                 name="industry"
                 id="industry"
                 value={formData.industry}
                 onChange={handleChange}
-                className={inputClass}
+                className="w-full text-xs p-3 bg-industrial-surface border border-industrial-border rounded text-white focus:outline-none focus:border-industrial-red transition"
               >
                 <option value="">Select Industry Sector</option>
-                <option value="Oil & Gas">Oil &amp; Gas</option>
-                <option value="Marine Engineering">Marine Engineering</option>
-                <option value="Steel Structures">Steel Structures</option>
-                <option value="Heavy Industrial Machine Manufacturing">
-                  Heavy Industrial Machine Manufacturing
-                </option>
+                <option value="Oil & Gas">Oil & Gas Infrastructure</option>
+                <option value="Marine">Marine & Offshore</option>
+                <option value="Civil Engineering">Civil Engineering</option>
+                <option value="Industrial">Industrial Manufacturing</option>
+                <option value="Construction">Industrial Construction</option>
+                <option value="Energy">Energy & Power Plants</option>
               </select>
             </FormField>
           </div>
 
-          <FormField label="Project Requirements & Specifications" name="message" required>
+          <FormField label="PROJECT REQUIREMENTS & SPECS" name="message" required>
             <textarea
               name="message"
               id="message"
@@ -250,35 +246,28 @@ export default function QuoteForm({
               rows={4}
               value={formData.message}
               onChange={handleChange}
-              placeholder="Outline your structural steelwork, piping, mud tank, or fabrication scope..."
-              className={inputClass}
+              placeholder="Describe your structural steelwork, piping, mud tank, or fabrication requirements (e.g. tonnage, material grade, specs)..."
+              className="w-full text-xs p-3 bg-industrial-surface border border-industrial-border rounded text-white placeholder-gray-500 focus:outline-none focus:border-industrial-red transition"
             />
           </FormField>
 
           {status === 'error' && (
-            <div className="bg-red-50 border border-red-200 text-red-800 p-3 text-xs flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 shrink-0 text-accent-red" />
+            <div className="bg-red-950/60 border border-industrial-red text-red-200 p-3 rounded text-xs flex items-center gap-2">
+              <AlertCircle className="w-4 h-4 shrink-0 text-industrial-red-bright" />
               <span>{errorMsg}</span>
             </div>
           )}
 
-          <button
+          <Button
             type="submit"
-            disabled={status === 'loading'}
-            className="w-full inline-flex items-center justify-center gap-2 bg-graphite-900 hover:bg-accent-red disabled:opacity-60 text-white py-3.5 px-5 text-sm font-semibold tracking-tight transition-colors"
+            variant="primary"
+            size="lg"
+            isLoading={status === 'loading'}
+            showArrow
+            className="w-full"
           >
-            {status === 'loading' ? (
-              <>
-                <Loader2 className="w-4 h-4 animate-spin" />
-                <span>Submitting Inquiry...</span>
-              </>
-            ) : (
-              <>
-                <span>Submit Quotation Request</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </>
-            )}
-          </button>
+            SUBMIT QUOTATION REQUEST
+          </Button>
         </form>
       )}
     </div>

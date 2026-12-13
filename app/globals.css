@@ -5,78 +5,34 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #FFFFFF;
-    color: #0F1115;
+    background-color: #07080A;
+    color: #F3F4F6;
   }
 
   body {
-    color: #0F1115;
-    background-color: #FFFFFF;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-    text-rendering: optimizeLegibility;
+    font-family: "Outfit", system-ui, sans-serif;
+    background-color: #07080A;
+    color: #E4E6EA;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
-  /* Accessible focus ring */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Rubik", system-ui, sans-serif;
+  }
+
   *:focus-visible {
-    outline: 2px solid #C81E1E;
+    outline: 2px solid #C8202F;
     outline-offset: 2px;
   }
 }
 
-/* Subtle Architectural Hairline Grid */
-.bg-architectural-grid {
-  background-size: 48px 48px;
-  background-image:
-    linear-gradient(to right, rgba(15, 17, 21, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 17, 21, 0.045) 1px, transparent 1px);
+.bg-grid-pattern {
+  background-image: linear-gradient(to right, rgba(185, 194, 211, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(185, 194, 211, 0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
 }
 
-.bg-architectural-grid-dark {
-  background-size: 48px 48px;
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-}
-
-/* Refined Scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: #F7F6F3;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #C4C2BA;
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #0F1115;
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-fadeIn {
-  animation: fadeIn 0.3s ease-out forwards;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, ::before, ::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
+.bg-brand-gradient-bar {
+  background: linear-gradient(90deg, #001F5B 0%, #C8202F 100%);
 }

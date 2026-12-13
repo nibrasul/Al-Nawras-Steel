@@ -28,19 +28,20 @@ public struct MemoryView: View {
     }
 
     public var body: some View {
-        NavigationStack {
-            VStack(spacing: 0) {
-                // Search Bar
-                HStack {
-                    Image(systemName: "magnifyingglass")
-                        .foregroundColor(.gray)
-                    TextField("Search Project Knowledge...", text: $searchQuery)
-                }
-                .padding(10)
-                .background(Color(.secondarySystemGroupedBackground))
-                .cornerRadius(10)
-                .padding(.horizontal)
-                .padding(.top, 8)
+        VStack(spacing: 0) {
+            // Glass Navigation Header
+            GlassNavigationBar(
+                title: "Project Knowledge",
+                subtitle: "\(localDb.memories.count) VERIFIED MEMORIES",
+                statusText: "RAG READY",
+                statusColor: AppColors.accentPurple
+            )
+            .padding(.horizontal)
+            .padding(.top, 4)
+
+            // Search Bar & Filter Controls
+            VStack(spacing: 8) {
+                GlassSearchBar(text: $searchQuery, placeholder: "Search project knowledge...")
 
                 // Category Filter Pills
                 ScrollView(.horizontal, showsIndicators: false) {
@@ -51,113 +52,149 @@ public struct MemoryView: View {
                         CategoryPill(title: "CRM", isSelected: selectedCategory == "CRM") { selectedCategory = "CRM" }
                         CategoryPill(title: "LinkedIn", isSelected: selectedCategory == "LinkedIn") { selectedCategory = "LinkedIn" }
                     }
-                    .padding(.horizontal)
-                    .padding(.vertical, 8)
                 }
+            }
+            .padding()
 
-                if filteredMemories.isEmpty {
-                    VStack(spacing: 12) {
-                        Image(systemName: "brain.head.profile")
-                            .font(.system(size: 40))
-                            .foregroundColor(.gray)
-                        Text("No Knowledge Items Found")
-                            .font(.headline)
-                        Text("Add verified project requirements or upload documents to ingest knowledge.")
-                            .font(.caption)
-                            .foregroundColor(.secondary)
-                            .multilineTextAlignment(.center)
-                            .padding(.horizontal)
+            ScrollView(showsIndicators: false) {
+                VStack(spacing: 12) {
+                    // Create Memory Action Button
+                    HStack {
+                        Spacer()
+                        GlassButton("+ Add Memory", icon: "plus.circle.fill", isPrimary: true) {
+                            showCreateModal = true
+                        }
                     }
-                    .frame(maxHeight: .infinity)
-                } else {
-                    List {
-                        ForEach(filteredMemories) { mem in
-                            VStack(alignment: .leading, spacing: 8) {
-                                HStack {
-                                    Text(mem.verificationStatus)
-                                        .font(.system(size: 8, weight: .black))
-                                        .padding(.horizontal, 6)
-                                        .padding(.vertical, 3)
-                                        .background(mem.clientConfirmed ? Color.green.opacity(0.15) : Color.orange.opacity(0.15))
-                                        .foregroundColor(mem.clientConfirmed ? .green : .orange)
-                                        .cornerRadius(4)
 
-                                    Spacer()
-
-                                    Text(mem.category)
-                                        .font(.caption2)
-                                        .foregroundColor(.secondary)
-                                }
-
-                                Text(mem.title)
+                    if filteredMemories.isEmpty {
+                        GlassCard {
+                            VStack(spacing: 12) {
+                                Image(systemName: "brain.head.profile")
+                                    .font(.system(size: 44))
+                                    .foregroundColor(AppColors.textMuted)
+                                Text("No Knowledge Items Found")
                                     .font(.headline)
+                                    .foregroundColor(AppColors.textPrimary)
+                                Text("Add verified project requirements or upload documents to ingest knowledge.")
+                                    .font(.caption)
+                                    .foregroundColor(AppColors.textSecondary)
+                                    .multilineTextAlignment(.center)
+                            }
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 24)
+                        }
+                    } else {
+                        ForEach(filteredMemories) { mem in
+                            GlassCard(padding: 14) {
+                                VStack(alignment: .leading, spacing: 8) {
+                                    HStack {
+                                        GlassBadge(
+                                            mem.verificationStatus,
+                                            color: mem.clientConfirmed ? AppColors.accentGreen : AppColors.accentOrange
+                                        )
 
-                                Text(mem.content)
-                                    .font(.subheadline)
-                                    .foregroundColor(.secondary)
+                                        Spacer()
 
-                                HStack(spacing: 8) {
-                                    Text("Source: \(mem.source)")
-                                        .font(.caption2)
-                                        .foregroundColor(.gray)
+                                        Text(mem.category)
+                                            .font(.caption2)
+                                            .foregroundColor(AppColors.textMuted)
+                                    }
 
-                                    if let page = mem.pdfPage {
-                                        Button(action: {
-                                            pdfTargetPage = page
-                                            showPdfModal = true
-                                        }) {
-                                            Text("Page \(page)")
+                                    Text(mem.title)
+                                        .font(.system(size: 16, weight: .bold, design: .rounded))
+                                        .foregroundColor(AppColors.textPrimary)
+
+                                    Text(mem.content)
+                                        .font(.subheadline)
+                                        .foregroundColor(AppColors.textSecondary)
+
+                                    HStack(spacing: 8) {
+                                        Text("Source: \(mem.source)")
+                                            .font(.caption2)
+                                            .foregroundColor(AppColors.textMuted)
+
+                                        if let page = mem.pdfPage {
+                                            Button(action: {
+                                                pdfTargetPage = page
+                                                showPdfModal = true
+                                            }) {
+                                                HStack(spacing: 2) {
+                                                    Image(systemName: "book.fill")
+                                                    Text("Page \(page)")
+                                                }
                                                 .font(.caption2)
                                                 .fontWeight(.bold)
-                                                .foregroundColor(.blue)
+                                                .foregroundColor(AppColors.accentBlue)
+                                            }
                                         }
                                     }
                                 }
                             }
-                            .padding(.vertical, 4)
                         }
                     }
                 }
+                .padding(.horizontal)
+                .padding(.bottom, 80)
             }
-            .navigationTitle("Project Knowledge")
-            .toolbar {
-                ToolbarItem(placement: .primaryAction) {
-                    Button(action: { showCreateModal = true }) {
-                        Image(systemName: "plus.circle.fill")
-                            .font(.title3)
-                            .foregroundColor(.red)
+        }
+        .navigationTitle("Knowledge")
+        .navigationBarTitleDisplayMode(.inline)
+        .sheet(isPresented: $showCreateModal) {
+            NavigationStack {
+                ZStack {
+                    LiquidBackgroundView()
+                        .ignoresSafeArea()
+
+                    VStack(spacing: 16) {
+                        GlassCard {
+                            VStack(alignment: .leading, spacing: 12) {
+                                Text("KNOWLEDGE MEMORY DETAILS")
+                                    .font(.system(size: 10, weight: .bold, design: .monospaced))
+                                    .foregroundColor(AppColors.textMuted)
+
+                                TextField("Requirement Title", text: $newTitle)
+                                    .padding(10)
+                                    .background(Color.white.opacity(0.08))
+                                    .cornerRadius(10)
+                                    .foregroundColor(AppColors.textPrimary)
+
+                                TextEditor(text: $newContent)
+                                    .frame(height: 100)
+                                    .padding(4)
+                                    .background(Color.white.opacity(0.08))
+                                    .cornerRadius(10)
+                                    .foregroundColor(AppColors.textPrimary)
+
+                                Picker("Category", selection: $newCategory) {
+                                    Text("Requirements").tag("Requirements")
+                                    Text("Architecture").tag("Architecture")
+                                    Text("CRM").tag("CRM")
+                                    Text("LinkedIn").tag("LinkedIn")
+                                }
+                                .pickerStyle(.segmented)
+
+                                Toggle("Client Confirmed Fact", isOn: $isClientConfirmed)
+                                    .foregroundColor(AppColors.textPrimary)
+                            }
+                        }
+                        Spacer()
                     }
+                    .padding()
                 }
-            }
-            .sheet(isPresented: $showCreateModal) {
-                NavigationStack {
-                    Form {
-                        Section("Knowledge Details") {
-                            TextField("Requirement Title", text: $newTitle)
-                            TextField("Content Description", text: $newContent, axis: .vertical)
-                                .lineLimit(4...8)
-                            Picker("Category", selection: $newCategory) {
-                                Text("Requirements").tag("Requirements")
-                                Text("Architecture").tag("Architecture")
-                                Text("CRM").tag("CRM")
-                                Text("LinkedIn").tag("LinkedIn")
-                            }
-                            Toggle("Client Confirmed Fact", isOn: $isClientConfirmed)
-                        }
+                .navigationTitle("Add Knowledge Memory")
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button("Cancel") { showCreateModal = false }
+                            .foregroundColor(AppColors.textSecondary)
                     }
-                    .navigationTitle("Add Project Knowledge")
-                    .navigationBarTitleDisplayMode(.inline)
-                    .toolbar {
-                        ToolbarItem(placement: .cancellationAction) {
-                            Button("Cancel") { showCreateModal = false }
+                    ToolbarItem(placement: .confirmationAction) {
+                        Button("Save Memory") {
+                            saveNewMemory()
+                            showCreateModal = false
                         }
-                        ToolbarItem(placement: .confirmationAction) {
-                            Button("Save Memory") {
-                                saveNewMemory()
-                                showCreateModal = false
-                            }
-                            .disabled(newTitle.isEmpty || newContent.isEmpty)
-                        }
+                        .disabled(newTitle.isEmpty || newContent.isEmpty)
+                        .foregroundColor(AppColors.primaryRed)
                     }
                 }
             }
@@ -194,10 +231,13 @@ public struct CategoryPill: View {
                 .fontWeight(isSelected ? .bold : .medium)
                 .padding(.horizontal, 12)
                 .padding(.vertical, 6)
-                .background(isSelected ? Color.red : Color(.secondarySystemGroupedBackground))
-                .foregroundColor(isSelected ? .white : .primary)
+                .background(isSelected ? AppColors.primaryRed : Color.white.opacity(0.08))
+                .foregroundColor(isSelected ? .white : AppColors.textSecondary)
                 .cornerRadius(12)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 12, style: .continuous)
+                        .stroke(isSelected ? AppColors.primaryRed : Color.white.opacity(0.12), lineWidth: 1)
+                )
         }
     }
 }
-

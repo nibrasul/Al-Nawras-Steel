@@ -13,6 +13,12 @@ public struct TaskEntity: Identifiable, Codable {
     public var blockedReason: String?
     public var sourceDocument: String?
     public var pdfPage: Int?
+    public var reminderEnabled: Bool
+    public var reminderDate: Date?
+    public var reminderTime: String?
+    public var reminderOffset: String?
+    public var reminderIdentifier: String?
+    public var reminderStatus: String // NONE, SCHEDULED, DELIVERED, CANCELLED, COMPLETED
     public var createdAt: String
     public var updatedAt: String
     public var syncStatus: String
@@ -31,6 +37,12 @@ public struct TaskEntity: Identifiable, Codable {
         blockedReason: String? = nil,
         sourceDocument: String? = nil,
         pdfPage: Int? = nil,
+        reminderEnabled: Bool = false,
+        reminderDate: Date? = nil,
+        reminderTime: String? = nil,
+        reminderOffset: String? = nil,
+        reminderIdentifier: String? = nil,
+        reminderStatus: String = "NONE",
         createdAt: String = ISO8601DateFormatter().string(from: Date()),
         updatedAt: String = ISO8601DateFormatter().string(from: Date()),
         syncStatus: String = "PENDING_UPLOAD",
@@ -48,6 +60,12 @@ public struct TaskEntity: Identifiable, Codable {
         self.blockedReason = blockedReason
         self.sourceDocument = sourceDocument
         self.pdfPage = pdfPage
+        self.reminderEnabled = reminderEnabled
+        self.reminderDate = reminderDate
+        self.reminderTime = reminderTime
+        self.reminderOffset = reminderOffset
+        self.reminderIdentifier = reminderIdentifier
+        self.reminderStatus = reminderStatus
         self.createdAt = createdAt
         self.updatedAt = updatedAt
         self.syncStatus = syncStatus
@@ -410,3 +428,79 @@ public struct SyncOperationEntity: Identifiable, Codable {
         self.createdAt = createdAt
     }
 }
+
+public struct TaskReminderEntity: Identifiable, Codable {
+    public var id: String
+    public var taskId: String
+    public var taskTitle: String
+    public var scheduledAt: Date
+    public var reminderTimeText: String
+    public var reminderType: String // "BEFORE_OFFICE", "CUSTOM_TIME", "DUE_TIME", "OFFSET"
+    public var status: String // "SCHEDULED", "DELIVERED", "CANCELLED", "COMPLETED", "SNOOZED"
+    public var notificationIdentifier: String
+    public var createdAt: String
+    public var updatedAt: String
+
+    public init(
+        id: String = UUID().uuidString,
+        taskId: String,
+        taskTitle: String = "",
+        scheduledAt: Date,
+        reminderTimeText: String = "09:00 AM",
+        reminderType: String = "BEFORE_OFFICE",
+        status: String = "SCHEDULED",
+        notificationIdentifier: String = "",
+        createdAt: String = ISO8601DateFormatter().string(from: Date()),
+        updatedAt: String = ISO8601DateFormatter().string(from: Date())
+    ) {
+        self.id = id
+        self.taskId = taskId
+        self.taskTitle = taskTitle
+        self.scheduledAt = scheduledAt
+        self.reminderTimeText = reminderTimeText
+        self.reminderType = reminderType
+        self.status = status
+        self.notificationIdentifier = notificationIdentifier.isEmpty ? "task-reminder-\(taskId)" : notificationIdentifier
+        self.createdAt = createdAt
+        self.updatedAt = updatedAt
+    }
+}
+
+public struct ProjectSettingsEntity: Codable {
+    public var officeStartTime: String
+    public var officeEndTime: String
+    public var defaultReminderTime: String
+    public var timezone: String
+    public var notificationsEnabled: Bool
+    public var dailySummaryEnabled: Bool
+    public var weekendRemindersEnabled: Bool
+
+    public static let `default` = ProjectSettingsEntity(
+        officeStartTime: "10:00 AM",
+        officeEndTime: "06:00 PM",
+        defaultReminderTime: "09:00 AM",
+        timezone: TimeZone.current.identifier,
+        notificationsEnabled: true,
+        dailySummaryEnabled: false,
+        weekendRemindersEnabled: true
+    )
+
+    public init(
+        officeStartTime: String = "10:00 AM",
+        officeEndTime: String = "06:00 PM",
+        defaultReminderTime: String = "09:00 AM",
+        timezone: String = TimeZone.current.identifier,
+        notificationsEnabled: Bool = true,
+        dailySummaryEnabled: Bool = false,
+        weekendRemindersEnabled: Bool = true
+    ) {
+        self.officeStartTime = officeStartTime
+        self.officeEndTime = officeEndTime
+        self.defaultReminderTime = defaultReminderTime
+        self.timezone = timezone
+        self.notificationsEnabled = notificationsEnabled
+        self.dailySummaryEnabled = dailySummaryEnabled
+        self.weekendRemindersEnabled = weekendRemindersEnabled
+    }
+}
+

@@ -8,7 +8,7 @@ import ProductCard from '@/components/ui/ProductCard';
 import { prisma } from '@/lib/db';
 
 export const metadata = {
-  title: 'B2B Product Catalogue | Al Nawras Steel ME Sharjah',
+  title: 'B2B Product Catalogue',
   description: 'Browse verified B2B fabricated steel products including Mud Tank Skids, PSL 1 Substructure Masts, and industrial structural assemblies.',
 };
 

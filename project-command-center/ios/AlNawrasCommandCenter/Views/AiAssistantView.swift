@@ -13,70 +13,88 @@ public struct AiAssistantView: View {
     @Binding var pdfTargetPage: Int
 
     @State private var messages: [AiChatMessage] = [
-        AiChatMessage(sender: "ai", text: "Hello! I am your Al Nawras Project AI Assistant connected to Neon PostgreSQL. Ask me any question about the project!")
+        AiChatMessage(sender: "ai", text: "Hello! I am your Al Nawras Project AI Assistant connected to Neon PostgreSQL and local project memory. Ask me any technical or project question!")
     ]
     @State private var queryInput: String = ""
     @State private var isAsking: Bool = false
 
+    public init(showPdfModal: Binding<Bool>, pdfTargetPage: Binding<Int>) {
+        self._showPdfModal = showPdfModal
+        self._pdfTargetPage = pdfTargetPage
+    }
+
     public var body: some View {
-        NavigationStack {
-            VStack {
-                ScrollViewReader { proxy in
-                    ScrollView {
-                        VStack(spacing: 12) {
-                            ForEach(messages) { msg in
-                                if msg.sender == "user" {
-                                    HStack {
-                                        Spacer()
-                                        Text(msg.text)
-                                            .padding()
-                                            .background(Color.blue)
-                                            .foregroundColor(.white)
-                                            .cornerRadius(16)
-                                            .frame(maxWidth: 280, alignment: .trailing)
-                                    }
-                                } else {
+        VStack(spacing: 0) {
+            // Glass Top Header Bar
+            GlassNavigationBar(
+                title: "🤖 AI Assistant Chat",
+                subtitle: "NEON POSTGRESQL + LOCAL RAG",
+                statusText: "READY",
+                statusColor: AppColors.accentBlue
+            )
+            .padding(.horizontal)
+            .padding(.top, 4)
+
+            ScrollViewReader { proxy in
+                ScrollView(showsIndicators: false) {
+                    VStack(spacing: 14) {
+                        ForEach(messages) { msg in
+                            if msg.sender == "user" {
+                                HStack {
+                                    Spacer()
+                                    Text(msg.text)
+                                        .font(.subheadline)
+                                        .foregroundColor(AppColors.textContrastOnRed)
+                                        .padding(14)
+                                        .background(AppColors.primaryRed)
+                                        .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+                                        .frame(maxWidth: 280, alignment: .trailing)
+                                }
+                            } else {
+                                GlassCard {
                                     VStack(alignment: .leading, spacing: 8) {
                                         HStack {
                                             Label("AI RESPONSE", systemImage: "sparkles")
                                                 .font(.caption2)
                                                 .fontWeight(.bold)
-                                                .foregroundColor(.blue)
+                                                .foregroundColor(AppColors.accentBlue)
                                             Spacer()
                                             if let res = msg.responseData {
-                                                Text(res.projectStatus)
-                                                    .font(.caption2)
-                                                    .fontWeight(.bold)
-                                                    .foregroundColor(.green)
+                                                GlassBadge(res.projectStatus, color: AppColors.accentGreen)
                                             }
                                         }
 
                                         Text(msg.text)
                                             .font(.subheadline)
+                                            .foregroundColor(AppColors.textPrimary)
 
                                         if let res = msg.responseData {
                                             VStack(alignment: .leading, spacing: 4) {
                                                 Text("RECOMMENDED SOLUTION:")
-                                                    .font(.caption2)
-                                                    .fontWeight(.bold)
-                                                    .foregroundColor(.green)
+                                                    .font(.system(size: 8, weight: .bold, design: .monospaced))
+                                                    .foregroundColor(AppColors.accentGreen)
                                                 Text(res.recommendedSolution)
                                                     .font(.caption)
-                                                    .foregroundColor(.green)
+                                                    .foregroundColor(AppColors.textPrimary)
                                             }
-                                            .padding(8)
-                                            .background(Color.green.opacity(0.1))
-                                            .cornerRadius(8)
+                                            .padding(10)
+                                            .background(AppColors.accentGreen.opacity(0.12))
+                                            .cornerRadius(10)
 
                                             HStack {
                                                 if let page = res.page {
-                                                    Button("Handbook Page \(page)") {
+                                                    Button(action: {
                                                         pdfTargetPage = page
                                                         showPdfModal = true
+                                                    }) {
+                                                        HStack(spacing: 4) {
+                                                            Image(systemName: "book.fill")
+                                                            Text("Handbook Page \(page)")
+                                                        }
+                                                        .font(.caption2)
+                                                        .fontWeight(.bold)
+                                                        .foregroundColor(AppColors.accentOrange)
                                                     }
-                                                    .font(.caption2)
-                                                    .fontWeight(.bold)
-                                                    .foregroundColor(.orange)
                                                 }
 
                                                 Spacer()
@@ -95,41 +113,46 @@ public struct AiAssistantView: View {
                                                     }
                                                 }
                                                 .font(.caption2)
-                                                .buttonStyle(.bordered)
+                                                .fontWeight(.bold)
+                                                .foregroundColor(AppColors.accentBlue)
                                             }
                                         }
                                     }
-                                    .padding()
-                                    .background(Color(.secondarySystemBackground))
-                                    .cornerRadius(16)
-                                    .frame(maxWidth: 320, alignment: .leading)
                                 }
+                                .frame(maxWidth: 320, alignment: .leading)
                             }
                         }
-                        .padding()
                     }
-                    .onChange(of: messages.count) { _ in
-                        if let last = messages.last {
-                            proxy.scrollTo(last.id, anchor: .bottom)
-                        }
+                    .padding()
+                    .padding(.bottom, 90)
+                }
+                .onChange(of: messages.count) { _ in
+                    if let last = messages.last {
+                        proxy.scrollTo(last.id, anchor: .bottom)
                     }
                 }
+            }
 
+            // Glass Query Input Field Bar
+            GlassCard(padding: 10) {
                 HStack(spacing: 8) {
                     TextField("Ask project question...", text: $queryInput)
-                        .textFieldStyle(.roundedBorder)
+                        .padding(10)
+                        .background(Color.white.opacity(0.08))
+                        .cornerRadius(12)
+                        .foregroundColor(AppColors.textPrimary)
 
-                    Button("Ask") {
+                    GlassButton("Ask", icon: "paperplane.fill", isPrimary: true, isLoading: isAsking) {
                         Task { await sendAiQuery() }
                     }
-                    .buttonStyle(.borderedProminent)
-                    .tint(.blue)
                     .disabled(queryInput.trimmingCharacters(in: .whitespaces).isEmpty || isAsking)
                 }
-                .padding()
             }
-            .navigationTitle("🤖 AI Assistant")
+            .padding(.horizontal)
+            .padding(.bottom, 80)
         }
+        .navigationTitle("AI Assistant")
+        .navigationBarTitleDisplayMode(.inline)
     }
 
     private func sendAiQuery() async {
@@ -142,7 +165,7 @@ public struct AiAssistantView: View {
             let response = try await apiService.askAi(question: q)
             messages.append(AiChatMessage(sender: "ai", text: response.answer, responseData: response))
         } catch {
-            messages.append(AiChatMessage(sender: "ai", text: "Error connecting to AI service. Ensure Command Center backend server is online."))
+            messages.append(AiChatMessage(sender: "ai", text: "Error connecting to AI service. Ensure Command Center backend server is online or switch to Voice AI for local RAG."))
         }
 
         isAsking = false

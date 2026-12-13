@@ -19,227 +19,261 @@ public struct DashboardView: View {
     }
 
     public var body: some View {
-        NavigationStack {
-            ZStack {
-                Color(.systemGroupedBackground)
-                    .ignoresSafeArea()
-
-                ScrollView(showsIndicators: false) {
-                    VStack(spacing: 16) {
-                        // Custom Branded App Header
-                        HStack(spacing: 12) {
-                            ZStack {
-                                RoundedRectangle(cornerRadius: 10, style: .continuous)
-                                    .fill(
-                                        LinearGradient(
-                                            colors: [.red, Color(red: 0.7, green: 0.1, blue: 0.1)],
-                                            startPoint: .topLeading,
-                                            endPoint: .bottomTrailing
-                                        )
+        ScrollView(showsIndicators: false) {
+            VStack(spacing: 16) {
+                // Branded Liquid Glass Header
+                GlassCard {
+                    HStack(spacing: 12) {
+                        ZStack {
+                            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                                .fill(
+                                    LinearGradient(
+                                        colors: [AppColors.primaryRed, Color(red: 0.65, green: 0.10, blue: 0.10)],
+                                        startPoint: .topLeading,
+                                        endPoint: .bottomTrailing
                                     )
+                                )
+                                .frame(width: 44, height: 44)
+
+                            if let uiImg = UIImage(contentsOfFile: Bundle.main.path(forResource: "app_logo", ofType: "png") ?? "") {
+                                Image(uiImage: uiImg)
+                                    .resizable()
+                                    .aspectRatio(contentMode: .fit)
                                     .frame(width: 40, height: 40)
-
-                                if let uiImg = UIImage(contentsOfFile: Bundle.main.path(forResource: "app_logo", ofType: "png") ?? "") {
-                                    Image(uiImage: uiImg)
-                                        .resizable()
-                                        .aspectRatio(contentMode: .fit)
-                                        .frame(width: 38, height: 38)
-                                        .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
-                                } else {
-                                    Image("AppLogo")
-                                        .resizable()
-                                        .aspectRatio(contentMode: .fit)
-                                        .frame(width: 38, height: 38)
-                                        .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
-                                }
+                                    .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                            } else {
+                                Image(systemName: "building.2.crop.circle.fill")
+                                    .font(.system(size: 26))
+                                    .foregroundColor(.white)
                             }
+                        }
 
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text("Al Nawras Steel")
-                                    .font(.system(size: 17, weight: .bold, design: .rounded))
-                                Text("PROJECT COMMAND CENTER")
-                                    .font(.system(size: 9, weight: .bold, design: .monospaced))
-                                    .foregroundColor(.red)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Al Nawras Steel")
+                                .font(.system(size: 18, weight: .bold, design: .rounded))
+                                .foregroundColor(AppColors.textPrimary)
+                            Text("PROJECT COMMAND CENTER")
+                                .font(.system(size: 9, weight: .bold, design: .monospaced))
+                                .foregroundColor(AppColors.primaryRed)
+                        }
+
+                        Spacer()
+
+                        GlassBadge(
+                            networkMonitor.isConnected ? "NEON DB" : "OFFLINE DATA",
+                            icon: networkMonitor.isConnected ? "server.rack" : "wifi.slash",
+                            color: networkMonitor.isConnected ? AppColors.accentBlue : AppColors.primaryRed
+                        )
+                    }
+                }
+                .padding(.horizontal)
+                .padding(.top, 4)
+
+                // Project Health & Progress Glass Card (LOCAL FIRST IMMEDIATE RENDER)
+                GlassCard {
+                    VStack(alignment: .leading, spacing: 14) {
+                        HStack(alignment: .top) {
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text(dashboardData?.settings.projectName ?? "Al Nawras Steel Website Revamp")
+                                    .font(.headline)
+                                    .fontWeight(.bold)
+                                    .foregroundColor(AppColors.textPrimary)
+                                Text("Week \(dashboardData?.settings.currentWeek ?? 6) of \(dashboardData?.settings.totalWeeks ?? 12) • \(dashboardData?.settings.clientName ?? "Al Nawras Steel Management")")
+                                    .font(.caption)
+                                    .foregroundColor(AppColors.textSecondary)
                             }
 
                             Spacer()
 
-                            // Connection & Offline Mode Badge
-                            HStack(spacing: 5) {
+                            // Progress Circular Gauge
+                            ZStack {
                                 Circle()
-                                    .fill(networkMonitor.isConnected ? Color.green : Color.red)
-                                    .frame(width: 6, height: 6)
-                                Text(networkMonitor.isConnected ? "NEON DB" : "OFFLINE DATA")
-                                    .font(.system(size: 9, weight: .black))
-                                    .foregroundColor(networkMonitor.isConnected ? .blue : .red)
+                                    .stroke(Color.white.opacity(0.12), lineWidth: 6)
+                                    .frame(width: 52, height: 52)
+                                Circle()
+                                    .trim(from: 0.0, to: CGFloat(dashboardData?.progressPercent ?? calculateProgress()) / 100.0)
+                                    .stroke(
+                                        LinearGradient(colors: [AppColors.primaryRed, AppColors.accentOrange], startPoint: .top, endPoint: .bottom),
+                                        style: StrokeStyle(lineWidth: 6, lineCap: .round)
+                                    )
+                                    .rotationEffect(.degrees(-90))
+                                    .frame(width: 52, height: 52)
+
+                                Text("\(dashboardData?.progressPercent ?? calculateProgress())%")
+                                    .font(.system(size: 12, weight: .black, design: .rounded))
+                                    .foregroundColor(AppColors.primaryRed)
                             }
-                            .padding(.horizontal, 8)
-                            .padding(.vertical, 4)
-                            .background(networkMonitor.isConnected ? Color.blue.opacity(0.12) : Color.red.opacity(0.12))
-                            .cornerRadius(12)
                         }
-                        .padding(.horizontal)
-                        .padding(.top, 4)
 
-                        // Main Health & Metrics Dashboard Card (ALWAYS RENDERS IMMEDIATELY)
-                        VStack(alignment: .leading, spacing: 14) {
-                            HStack(alignment: .top) {
-                                VStack(alignment: .leading, spacing: 4) {
-                                    Text(dashboardData?.settings.projectName ?? "Al Nawras Steel Website Revamp")
-                                        .font(.headline)
-                                        .fontWeight(.bold)
-                                    Text("Week \(dashboardData?.settings.currentWeek ?? 6) of \(dashboardData?.settings.totalWeeks ?? 12) • \(dashboardData?.settings.clientName ?? "Al Nawras Steel Management")")
-                                        .font(.caption)
-                                        .foregroundColor(.secondary)
-                                }
+                        Divider()
+                            .background(Color.white.opacity(0.12))
 
+                        HStack(spacing: 12) {
+                            MetricPill(title: "Status", value: localDb.tasks.contains { $0.isBlocked } ? "AT_RISK" : "ON_TRACK", color: AppColors.accentOrange)
+                            MetricPill(title: "Tasks", value: "\(localDb.tasks.count) Total", color: AppColors.accentBlue)
+                            MetricPill(title: "Blocked", value: "\(localDb.tasks.filter { $0.isBlocked }.count) Items", color: AppColors.primaryRed)
+                        }
+                    }
+                }
+                .padding(.horizontal)
+
+                // Quick Action Buttons Grid
+                HStack(spacing: 12) {
+                    GlassButton("🚨 I'm Stuck", icon: "exclamationmark.shield.fill", isPrimary: true) {
+                        showStuckModal = true
+                    }
+                    .frame(maxWidth: .infinity)
+
+                    GlassButton("Handbook PDF", icon: "book.fill", isPrimary: false) {
+                        pdfTargetPage = 1
+                        showPdfModal = true
+                    }
+                    .frame(maxWidth: .infinity)
+                }
+                .padding(.horizontal)
+
+                // Metrics 2x2 Grid
+                LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
+                    UltraMetricCard(
+                        title: "TASKS TODO",
+                        value: "\(localDb.tasks.filter { $0.status == "TODO" }.count)",
+                        subtitle: "\(localDb.tasks.filter { $0.status == "IN_PROGRESS" }.count) In Progress",
+                        icon: "checkmark.square.fill",
+                        color: AppColors.accentBlue
+                    )
+
+                    UltraMetricCard(
+                        title: "BLOCKED ITEMS",
+                        value: "\(localDb.tasks.filter { $0.isBlocked }.count)",
+                        subtitle: "Requires Attention",
+                        icon: "exclamationmark.triangle.fill",
+                        color: AppColors.primaryRed
+                    )
+
+                    UltraMetricCard(
+                        title: "KNOWLEDGE MEMORIES",
+                        value: "\(localDb.memories.count)",
+                        subtitle: "\(localDb.memories.filter { $0.clientConfirmed }.count) Client Confirmed",
+                        icon: "brain.head.profile",
+                        color: AppColors.accentPurple
+                    )
+
+                    UltraMetricCard(
+                        title: "CLIENT DECISIONS",
+                        value: "\(localDb.decisions.count)",
+                        subtitle: "Approved Requirements",
+                        icon: "checkmark.seal.fill",
+                        color: AppColors.accentGreen
+                    )
+                }
+                .padding(.horizontal)
+
+                // Today's Reminders Glass Card
+                VStack(alignment: .leading, spacing: 8) {
+                    HStack {
+                        Image(systemName: "bell.badge.fill")
+                            .foregroundColor(AppColors.primaryRed)
+                        Text("TODAY'S REMINDERS")
+                            .font(.system(size: 11, weight: .bold, design: .monospaced))
+                            .foregroundColor(AppColors.textMuted)
+                        Spacer()
+                        NavigationLink(destination: ReminderCenterView()) {
+                            HStack(spacing: 3) {
+                                Text("View All")
+                                Image(systemName: "chevron.right")
+                            }
+                            .font(.caption2)
+                            .fontWeight(.bold)
+                            .foregroundColor(AppColors.primaryRed)
+                        }
+                    }
+                    .padding(.horizontal)
+
+                    let todayReminders = localDb.taskReminders.filter { Calendar.current.isDateInToday($0.scheduledAt) && $0.status == "SCHEDULED" }
+                    if todayReminders.isEmpty {
+                        GlassCard(padding: 12) {
+                            HStack(spacing: 10) {
+                                Image(systemName: "checkmark.circle.fill")
+                                    .foregroundColor(AppColors.accentGreen)
+                                Text("No pending reminders scheduled for today")
+                                    .font(.caption)
+                                    .foregroundColor(AppColors.textSecondary)
                                 Spacer()
-
-                                // Progress Circular Gauge
-                                ZStack {
-                                    Circle()
-                                        .stroke(Color.gray.opacity(0.2), lineWidth: 5)
-                                        .frame(width: 48, height: 48)
-                                    Circle()
-                                        .trim(from: 0.0, to: CGFloat(dashboardData?.progressPercent ?? calculateProgress()) / 100.0)
-                                        .stroke(
-                                            LinearGradient(colors: [.red, .orange], startPoint: .top, endPoint: .bottom),
-                                            style: StrokeStyle(lineWidth: 5, lineCap: .round)
-                                        )
-                                        .rotationEffect(.degrees(-90))
-                                        .frame(width: 48, height: 48)
-
-                                    Text("\(dashboardData?.progressPercent ?? calculateProgress())%")
-                                        .font(.system(size: 12, weight: .black))
-                                        .foregroundColor(.red)
-                                }
-                            }
-
-                            Divider()
-
-                            HStack(spacing: 12) {
-                                MetricPill(title: "Status", value: localDb.tasks.contains { $0.isBlocked } ? "AT_RISK" : "ON_TRACK", color: .orange)
-                                MetricPill(title: "Tasks", value: "\(localDb.tasks.count) Total", color: .blue)
-                                MetricPill(title: "Blocked", value: "\(localDb.tasks.filter { $0.isBlocked }.count) Items", color: .red)
                             }
                         }
-                        .padding()
-                        .background(Color(.secondarySystemGroupedBackground))
-                        .cornerRadius(20)
                         .padding(.horizontal)
-
-                        // Quick Action Buttons Grid
-                        LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
-                            Button(action: { showStuckModal = true }) {
+                    } else {
+                        ForEach(todayReminders.prefix(3)) { item in
+                            GlassCard(padding: 10) {
                                 HStack {
-                                    Image(systemName: "exclamationmark.shield.fill")
-                                        .foregroundColor(.red)
-                                    Text("🚨 I'm Stuck")
-                                        .fontWeight(.bold)
-                                        .foregroundColor(.red)
+                                    GlassBadge(item.reminderTimeText, color: AppColors.primaryRed)
+                                    Text(item.taskTitle)
+                                        .font(.subheadline)
+                                        .fontWeight(.semibold)
+                                        .foregroundColor(AppColors.textPrimary)
+                                        .lineLimit(1)
+                                    Spacer()
+                                    Button(action: {
+                                        localDb.completeTask(taskId: item.taskId)
+                                    }) {
+                                        Image(systemName: "checkmark.circle")
+                                            .foregroundColor(AppColors.accentGreen)
+                                            .font(.title3)
+                                    }
                                 }
-                                .frame(maxWidth: .infinity)
-                                .padding()
-                                .background(Color.red.opacity(0.12))
-                                .cornerRadius(14)
                             }
-
-                            Button(action: {
-                                pdfTargetPage = 1
-                                showPdfModal = true
-                            }) {
-                                HStack {
-                                    Image(systemName: "book.fill")
-                                        .foregroundColor(.blue)
-                                    Text("Handbook PDF")
-                                        .fontWeight(.bold)
-                                        .foregroundColor(.blue)
-                                }
-                                .frame(maxWidth: .infinity)
-                                .padding()
-                                .background(Color.blue.opacity(0.12))
-                                .cornerRadius(14)
-                            }
+                            .padding(.horizontal)
                         }
+                    }
+                }
+
+                // Recent Active Tasks Section
+                VStack(alignment: .leading, spacing: 10) {
+                    Text("ACTIVE TASKS & REQUIREMENTS")
+                        .font(.system(size: 11, weight: .bold, design: .monospaced))
+                        .foregroundColor(AppColors.textMuted)
                         .padding(.horizontal)
 
-                        // Metrics 2x2 Grid
-                        LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
-                            UltraMetricCard(
-                                title: "TASKS TODO",
-                                value: "\(localDb.tasks.filter { $0.status == "TODO" }.count)",
-                                subtitle: "\(localDb.tasks.filter { $0.status == "IN_PROGRESS" }.count) In Progress",
-                                icon: "checkmark.square.fill",
-                                color: .blue
-                            )
-
-                            UltraMetricCard(
-                                title: "BLOCKED ITEMS",
-                                value: "\(localDb.tasks.filter { $0.isBlocked }.count)",
-                                subtitle: "Requires Attention",
-                                icon: "exclamationmark.triangle.fill",
-                                color: .red
-                            )
-
-                            UltraMetricCard(
-                                title: "KNOWLEDGE MEMORIES",
-                                value: "\(localDb.memories.count)",
-                                subtitle: "\(localDb.memories.filter { $0.clientConfirmed }.count) Client Confirmed",
-                                icon: "brain.head.profile",
-                                color: .purple
-                            )
-
-                            UltraMetricCard(
-                                title: "CLIENT DECISIONS",
-                                value: "\(localDb.decisions.count)",
-                                subtitle: "Approved Requirements",
-                                icon: "checkmark.seal.fill",
-                                color: .green
-                            )
+                    if localDb.tasks.isEmpty {
+                        GlassCard {
+                            VStack(spacing: 8) {
+                                Text("No tasks in local memory yet")
+                                    .font(.caption)
+                                    .foregroundColor(AppColors.textSecondary)
+                            }
+                            .frame(maxWidth: .infinity)
                         }
                         .padding(.horizontal)
-
-                        // Recent Critical Items List
-                        VStack(alignment: .leading, spacing: 10) {
-                            Text("ACTIVE TASKS & REQUIREMENTS")
-                                .font(.system(size: 11, weight: .bold, design: .monospaced))
-                                .foregroundColor(.secondary)
-                                .padding(.horizontal)
-
-                            ForEach(localDb.tasks.prefix(5)) { task in
+                    } else {
+                        ForEach(localDb.tasks.prefix(5)) { task in
+                            GlassCard(padding: 12) {
                                 HStack {
                                     VStack(alignment: .leading, spacing: 3) {
                                         Text(task.title)
                                             .font(.subheadline)
                                             .fontWeight(.semibold)
+                                            .foregroundColor(AppColors.textPrimary)
                                         Text("\(task.category) • Due \(task.dueDate.isEmpty ? "Soon" : task.dueDate)")
                                             .font(.caption2)
-                                            .foregroundColor(.secondary)
+                                            .foregroundColor(AppColors.textSecondary)
                                     }
                                     Spacer()
 
-                                    Text(task.priority)
-                                        .font(.system(size: 8, weight: .black))
-                                        .padding(.horizontal, 6)
-                                        .padding(.vertical, 3)
-                                        .background(task.priority == "CRITICAL" ? Color.red.opacity(0.15) : Color.blue.opacity(0.15))
-                                        .foregroundColor(task.priority == "CRITICAL" ? .red : .blue)
-                                        .cornerRadius(4)
+                                    GlassBadge(
+                                        task.priority,
+                                        color: task.priority == "CRITICAL" ? AppColors.primaryRed : AppColors.accentBlue
+                                    )
                                 }
-                                .padding()
-                                .background(Color(.secondarySystemGroupedBackground))
-                                .cornerRadius(12)
-                                .padding(.horizontal)
                             }
+                            .padding(.horizontal)
                         }
                     }
-                    .padding(.bottom, 20)
                 }
             }
-            .navigationBarHidden(true)
-            .task {
-                await loadDashboardBackground()
-            }
+            .padding(.bottom, 80)
+        }
+        .task {
+            await loadDashboardBackground()
         }
     }
 
@@ -269,14 +303,14 @@ public struct MetricPill: View {
         VStack(alignment: .leading, spacing: 2) {
             Text(title.uppercased())
                 .font(.system(size: 8, weight: .bold))
-                .foregroundColor(.secondary)
+                .foregroundColor(AppColors.textMuted)
             Text(value)
-                .font(.system(size: 11, weight: .bold))
+                .font(.system(size: 11, weight: .bold, design: .rounded))
                 .foregroundColor(color)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(8)
-        .background(color.opacity(0.08))
+        .background(color.opacity(0.12))
         .cornerRadius(8)
     }
 }
@@ -289,31 +323,27 @@ public struct UltraMetricCard: View {
     public var color: Color
 
     public var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack {
-                Text(title)
-                    .font(.system(size: 10, weight: .bold))
-                    .foregroundColor(.secondary)
-                Spacer()
-                Image(systemName: icon)
-                    .font(.caption)
+        GlassCard(padding: 14) {
+            VStack(alignment: .leading, spacing: 8) {
+                HStack {
+                    Text(title)
+                        .font(.system(size: 10, weight: .bold, design: .monospaced))
+                        .foregroundColor(AppColors.textMuted)
+                    Spacer()
+                    Image(systemName: icon)
+                        .font(.caption)
+                        .foregroundColor(color)
+                }
+
+                Text(value)
+                    .font(.system(size: 26, weight: .black, design: .rounded))
+                    .foregroundColor(AppColors.textPrimary)
+
+                Text(subtitle)
+                    .font(.caption2)
                     .foregroundColor(color)
+                    .fontWeight(.medium)
             }
-
-            Text(value)
-                .font(.system(size: 26, weight: .black, design: .rounded))
-                .foregroundColor(.primary)
-
-            Text(subtitle)
-                .font(.caption2)
-                .foregroundColor(color)
-                .fontWeight(.medium)
         }
-        .padding(14)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color(.secondarySystemGroupedBackground))
-        .cornerRadius(16)
-        .shadow(color: Color.black.opacity(0.03), radius: 6, x: 0, y: 2)
     }
 }
-

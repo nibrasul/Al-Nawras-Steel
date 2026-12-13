@@ -6,91 +6,93 @@ public struct DownloadsView: View {
     public init() {}
 
     public var body: some View {
-        NavigationStack {
-            List {
-                Section {
-                    HStack(spacing: 12) {
-                        Button("Pause All") {
-                            downloadManager.pauseAll()
-                        }
-                        .buttonStyle(.bordered)
-                        .font(.caption)
+        ScrollView(showsIndicators: false) {
+            VStack(spacing: 16) {
+                // Global Pause/Resume Control Glass Card
+                GlassCard {
+                    VStack(alignment: .leading, spacing: 10) {
+                        Text("GLOBAL DOWNLOAD CONTROLS")
+                            .font(.system(size: 10, weight: .bold, design: .monospaced))
+                            .foregroundColor(AppColors.textMuted)
 
-                        Button("Resume All") {
-                            downloadManager.resumeAll()
-                        }
-                        .buttonStyle(.borderedProminent)
-                        .tint(.red)
-                        .font(.caption)
-                    }
-                    .padding(.vertical, 4)
-                } header: {
-                    Text("GLOBAL CONTROLS")
-                }
-
-                Section {
-                    ForEach(downloadManager.downloadItems) { item in
-                        VStack(alignment: .leading, spacing: 8) {
-                            HStack {
-                                Text(item.name)
-                                    .font(.headline)
-                                Spacer()
-                                Text(item.status.rawValue)
-                                    .font(.system(size: 9, weight: .black))
-                                    .padding(.horizontal, 6)
-                                    .padding(.vertical, 3)
-                                    .background(statusColor(item.status).opacity(0.15))
-                                    .foregroundColor(statusColor(item.status))
-                                    .cornerRadius(4)
+                        HStack(spacing: 12) {
+                            GlassButton("Pause All", icon: "pause.fill", isPrimary: false) {
+                                downloadManager.pauseAll()
                             }
 
-                            Text(item.itemDescription)
-                                .font(.caption)
-                                .foregroundColor(.secondary)
+                            GlassButton("Resume All", icon: "play.fill", isPrimary: true) {
+                                downloadManager.resumeAll()
+                            }
+                        }
+                    }
+                }
 
-                            ProgressView(value: item.progressPercent, total: 100.0)
-                                .tint(.red)
+                // Offline Package List Section
+                VStack(alignment: .leading, spacing: 12) {
+                    Text("OFFLINE PACKAGES & DATA")
+                        .font(.system(size: 10, weight: .bold, design: .monospaced))
+                        .foregroundColor(AppColors.textMuted)
+                        .padding(.horizontal, 4)
 
-                            HStack {
-                                Text("\(formatBytes(item.downloadedBytes)) / \(formatBytes(item.totalBytes))")
-                                    .font(.caption2)
-                                    .foregroundColor(.gray)
+                    ForEach(downloadManager.downloadItems) { item in
+                        GlassCard {
+                            VStack(alignment: .leading, spacing: 10) {
+                                HStack {
+                                    Text(item.name)
+                                        .font(.system(size: 16, weight: .bold, design: .rounded))
+                                        .foregroundColor(AppColors.textPrimary)
+                                    Spacer()
+                                    GlassBadge(item.status.rawValue, color: statusColor(item.status))
+                                }
 
-                                Spacer()
+                                Text(item.itemDescription)
+                                    .font(.caption)
+                                    .foregroundColor(AppColors.textSecondary)
 
-                                if item.status == .downloading {
-                                    Button("Pause") {
-                                        downloadManager.pauseDownload(item.id)
+                                ProgressView(value: item.progressPercent, total: 100.0)
+                                    .tint(AppColors.primaryRed)
+
+                                HStack {
+                                    Text("\(formatBytes(item.downloadedBytes)) / \(formatBytes(item.totalBytes))")
+                                        .font(.caption2)
+                                        .foregroundColor(AppColors.textMuted)
+
+                                    Spacer()
+
+                                    if item.status == .downloading {
+                                        Button("Pause") {
+                                            downloadManager.pauseDownload(item.id)
+                                        }
+                                        .font(.caption2)
+                                        .fontWeight(.bold)
+                                        .foregroundColor(AppColors.accentOrange)
+                                    } else if item.status == .paused || item.status == .notStarted {
+                                        Button("Resume") {
+                                            downloadManager.resumeDownload(item.id)
+                                        }
+                                        .font(.caption2)
+                                        .fontWeight(.bold)
+                                        .foregroundColor(AppColors.primaryRed)
                                     }
-                                    .font(.caption2)
-                                    .foregroundColor(.orange)
-                                } else if item.status == .paused || item.status == .notStarted {
-                                    Button("Resume") {
-                                        downloadManager.resumeDownload(item.id)
-                                    }
-                                    .font(.caption2)
-                                    .fontWeight(.bold)
-                                    .foregroundColor(.red)
                                 }
                             }
                         }
-                        .padding(.vertical, 6)
                     }
-                } header: {
-                    Text("OFFLINE PACKAGES")
                 }
             }
-            .navigationTitle("Offline Data & Downloads")
+            .padding()
+            .padding(.bottom, 80)
         }
+        .navigationTitle("Offline Data & Downloads")
     }
 
     private func statusColor(_ status: DownloadManager.DownloadStatus) -> Color {
         switch status {
-        case .completed: return .green
-        case .downloading: return .blue
-        case .paused: return .orange
-        case .failed: return .red
-        default: return .gray
+        case .completed: return AppColors.accentGreen
+        case .downloading: return AppColors.accentBlue
+        case .paused: return AppColors.accentOrange
+        case .failed: return AppColors.primaryRed
+        default: return AppColors.textMuted
         }
     }
 

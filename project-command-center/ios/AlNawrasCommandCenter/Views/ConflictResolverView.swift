@@ -21,80 +21,80 @@ public struct ConflictResolverView: View {
     }
 
     public var body: some View {
-        NavigationStack {
-            VStack {
+        ScrollView(showsIndicators: false) {
+            VStack(spacing: 16) {
                 if isLoading {
                     ProgressView("Checking Knowledge Conflicts...")
-                        .tint(.red)
+                        .tint(AppColors.primaryRed)
+                        .padding()
                 } else if conflicts.isEmpty {
-                    VStack(spacing: 12) {
-                        Image(systemName: "checkmark.seal.fill")
-                            .font(.system(size: 44))
-                            .foregroundColor(.green)
-                        Text("No Knowledge Conflicts")
-                            .font(.headline)
-                        Text("All project memory items and newly uploaded document extractions are consistent with verified client requirements.")
-                            .font(.caption)
-                            .foregroundColor(.secondary)
-                            .multilineTextAlignment(.center)
-                            .padding(.horizontal)
+                    GlassCard {
+                        VStack(spacing: 12) {
+                            Image(systemName: "checkmark.seal.fill")
+                                .font(.system(size: 44))
+                                .foregroundColor(AppColors.accentGreen)
+                            Text("No Knowledge Conflicts")
+                                .font(.headline)
+                                .foregroundColor(AppColors.textPrimary)
+                            Text("All project memory items and newly uploaded document extractions are consistent with verified client requirements.")
+                                .font(.caption)
+                                .foregroundColor(AppColors.textSecondary)
+                                .multilineTextAlignment(.center)
+                        }
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 24)
                     }
-                    .padding()
                 } else {
-                    List {
-                        ForEach(conflicts) { c in
+                    ForEach(conflicts) { c in
+                        GlassCard {
                             VStack(alignment: .leading, spacing: 10) {
                                 HStack {
                                     Image(systemName: "exclamationmark.triangle.fill")
-                                        .foregroundColor(.red)
+                                        .foregroundColor(AppColors.primaryRed)
                                     Text("⚠ POSSIBLE CONTRADICTION")
                                         .font(.caption)
                                         .fontWeight(.bold)
-                                        .foregroundColor(.red)
+                                        .foregroundColor(AppColors.primaryRed)
                                     Spacer()
                                     Text(c.sourceDocument)
                                         .font(.caption2)
-                                        .foregroundColor(.gray)
+                                        .foregroundColor(AppColors.textMuted)
                                 }
 
                                 VStack(alignment: .leading, spacing: 4) {
                                     Text("EXISTING VERIFIED MEMORY:")
-                                        .font(.system(size: 9, weight: .bold))
-                                        .foregroundColor(.green)
+                                        .font(.system(size: 8, weight: .bold, design: .monospaced))
+                                        .foregroundColor(AppColors.accentGreen)
                                     Text(c.existingTitle)
                                         .font(.subheadline)
                                         .fontWeight(.semibold)
+                                        .foregroundColor(AppColors.textPrimary)
                                 }
                                 .padding(8)
-                                .background(Color.green.opacity(0.08))
+                                .background(AppColors.accentGreen.opacity(0.12))
                                 .cornerRadius(8)
 
                                 VStack(alignment: .leading, spacing: 4) {
                                     Text("NEW DOCUMENT EXTRACTION:")
-                                        .font(.system(size: 9, weight: .bold))
-                                        .foregroundColor(.orange)
+                                        .font(.system(size: 8, weight: .bold, design: .monospaced))
+                                        .foregroundColor(AppColors.accentOrange)
                                     Text(c.newTitle)
                                         .font(.subheadline)
                                         .fontWeight(.semibold)
+                                        .foregroundColor(AppColors.textPrimary)
                                 }
                                 .padding(8)
-                                .background(Color.orange.opacity(0.08))
+                                .background(AppColors.accentOrange.opacity(0.12))
                                 .cornerRadius(8)
 
                                 HStack(spacing: 12) {
-                                    Button("Keep Existing") {
+                                    GlassButton("Keep Existing", icon: "checkmark", isPrimary: true) {
                                         resolve(c.id, action: "KEEP_EXISTING")
                                     }
-                                    .buttonStyle(.borderedProminent)
-                                    .tint(.green)
-                                    .font(.caption2)
 
-                                    Button("Update Memory") {
+                                    GlassButton("Update Memory", icon: "arrow.triangle.2.circlepath", isPrimary: false) {
                                         resolve(c.id, action: "UPDATE_MEMORY")
                                     }
-                                    .buttonStyle(.bordered)
-                                    .tint(.orange)
-                                    .font(.caption2)
 
                                     Spacer()
 
@@ -102,25 +102,27 @@ public struct ConflictResolverView: View {
                                         resolve(c.id, action: "DISMISS")
                                     }
                                     .font(.caption2)
-                                    .foregroundColor(.gray)
+                                    .foregroundColor(AppColors.textMuted)
                                 }
                                 .padding(.top, 4)
                             }
-                            .padding(.vertical, 6)
                         }
                     }
                 }
             }
-            .navigationTitle("Knowledge Conflicts")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Close") { dismiss() }
-                }
+            .padding()
+            .padding(.bottom, 80)
+        }
+        .navigationTitle("Knowledge Conflicts")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .cancellationAction) {
+                Button("Close") { dismiss() }
+                    .foregroundColor(AppColors.textSecondary)
             }
-            .task {
-                await loadConflicts()
-            }
+        }
+        .task {
+            await loadConflicts()
         }
     }
 

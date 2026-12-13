@@ -1,6 +1,8 @@
 import React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { ArrowUpRight } from 'lucide-react';
+import Badge from './Badge';
 
 interface IndustryCardProps {
   slug: string;
@@ -15,48 +17,46 @@ export default function IndustryCard({
   slug,
   title,
   description,
+  imageUrl = '/images/hero-bg.jpg',
   capabilities = [],
   index,
 }: IndustryCardProps) {
   return (
     <Link
       href={`/industries/${slug}`}
-      className="group bg-white border border-canvas-border hover:border-graphite-900 p-7 sm:p-8 flex flex-col justify-between transition-all duration-200 hover:shadow-editorial"
+      className="group relative bg-white border border-gray-200 hover:border-[#C8202F] rounded-xl overflow-hidden flex flex-col justify-between transition-all duration-300 shadow-sm hover:shadow-xl"
     >
-      <div className="space-y-5">
-        <div className="flex items-center justify-between border-b border-canvas-border pb-4">
-          <span className="text-xs font-mono font-semibold text-accent-red tracking-wider">
-            {index || '01'}
-          </span>
-          <span className="w-8 h-8 border border-canvas-border group-hover:bg-graphite-900 group-hover:border-graphite-900 group-hover:text-white text-graphite-700 flex items-center justify-center transition-colors">
-            <ArrowUpRight className="w-4 h-4" />
-          </span>
+      {/* Background Image Container */}
+      <div className="relative h-48 sm:h-52 w-full overflow-hidden bg-gray-100">
+        <Image
+          src={imageUrl}
+          alt={title}
+          fill
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 20vw"
+          className="object-cover object-center transform group-hover:scale-105 transition-transform duration-500"
+        />
+        
+        {/* Red Icon Badge */}
+        <div className="absolute -bottom-4 left-6 z-10 w-10 h-10 rounded-lg bg-white border border-gray-200 text-[#C8202F] flex items-center justify-center shadow-md group-hover:bg-[#C8202F] group-hover:text-white transition-colors duration-300">
+          <ArrowUpRight className="w-5 h-5 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
         </div>
+      </div>
 
-        <div className="space-y-2.5">
-          <h3 className="text-xl font-semibold tracking-tight text-graphite-900 group-hover:text-accent-red transition-colors">
+      {/* Card Content Body */}
+      <div className="p-6 pt-7 flex-1 flex flex-col justify-between space-y-4">
+        <div className="space-y-2">
+          <h3 className="text-lg font-black text-gray-900 group-hover:text-[#C8202F] transition-colors font-mono uppercase tracking-tight">
             {title}
           </h3>
-          <p className="text-sm text-graphite-500 leading-relaxed line-clamp-3">
+          <p className="text-xs sm:text-sm text-gray-600 line-clamp-2 leading-relaxed">
             {description}
           </p>
         </div>
 
-        {capabilities.length > 0 && (
-          <ul className="space-y-1.5 pt-2 border-t border-canvas-border/60">
-            {capabilities.slice(0, 3).map((cap, idx) => (
-              <li key={idx} className="text-xs text-graphite-600 flex items-start gap-2">
-                <span className="w-1 h-1 rounded-full bg-accent-red mt-1.5 shrink-0" />
-                <span className="line-clamp-1">{cap}</span>
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
-
-      <div className="pt-6 mt-6 border-t border-canvas-border flex items-center justify-between text-xs font-mono uppercase tracking-wider text-graphite-700 group-hover:text-accent-red transition-colors">
-        <span>Explore Sector</span>
-        <span>→</span>
+        <div className="pt-2 flex items-center justify-between border-t border-gray-100 text-xs font-mono font-bold text-[#C8202F] uppercase tracking-wider">
+          <span>EXPLORE SECTOR</span>
+          <span className="group-hover:translate-x-1 transition-transform">→</span>
+        </div>
       </div>
     </Link>
   );

@@ -6,83 +6,97 @@ public struct MainTabView: View {
     @EnvironmentObject var offlineManager: OfflineQueueManager
     @EnvironmentObject var speechManager: SpeechRecognizerManager
     @EnvironmentObject var notificationManager: NotificationManager
+    @EnvironmentObject var localDb: LocalDatabase
 
     @State private var selectedTab: Int = 0
     @State private var showStuckModal: Bool = false
     @State private var showPdfModal: Bool = false
     @State private var pdfTargetPage: Int = 1
 
+    private let tabItems: [TabItemData] = [
+        TabItemData(tag: 0, title: "Home", icon: "house.fill"),
+        TabItemData(tag: 1, title: "Tasks", icon: "checkmark.square.fill"),
+        TabItemData(tag: 2, title: "Knowledge", icon: "brain.head.profile"),
+        TabItemData(tag: 3, title: "AI", icon: "mic.fill"),
+        TabItemData(tag: 4, title: "More", icon: "ellipsis.circle.fill")
+    ]
+
     public init() {}
 
     public var body: some View {
-        VStack(spacing: 0) {
-            // Real-Time Offline / Online Connection Banner
-            if !networkMonitor.isConnected {
-                HStack(spacing: 6) {
-                    Circle().fill(Color.yellow).frame(width: 8, height: 8)
-                    Text("🔴 OFFLINE MODE — Changes will sync automatically when connection returns.")
-                        .font(.system(size: 10, weight: .bold))
-                        .foregroundColor(.white)
+        ZStack(alignment: .bottom) {
+            LiquidBackgroundView()
+                .ignoresSafeArea()
+
+            VStack(spacing: 0) {
+                // Global Connection & Offline Status Glass Banner
+                if !networkMonitor.isConnected {
+                    HStack(spacing: 6) {
+                        Circle().fill(Color.red).frame(width: 6, height: 6)
+                        Text("🔴 OFFLINE MODE — SwiftData local active. Changes auto-queue for Neon sync.")
+                            .font(.system(size: 10, weight: .bold, design: .rounded))
+                            .foregroundColor(AppColors.textPrimary)
+                    }
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 6)
+                    .background(Color.red.opacity(0.25))
+                    .border(Color.red.opacity(0.4), width: 0.5)
+                } else if offlineManager.queuedOperations.count > 0 {
+                    HStack(spacing: 6) {
+                        Circle().fill(Color.orange).frame(width: 6, height: 6)
+                        Text("🟡 SYNCING \(offlineManager.queuedOperations.count) PENDING OPERATIONS TO NEON POSTGRESQL...")
+                            .font(.system(size: 10, weight: .bold, design: .rounded))
+                            .foregroundColor(AppColors.textPrimary)
+                    }
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 6)
+                    .background(Color.orange.opacity(0.25))
+                    .border(Color.orange.opacity(0.4), width: 0.5)
                 }
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 4)
-                .background(Color.red)
-            } else if offlineManager.queuedOperations.count > 0 {
-                HStack(spacing: 6) {
-                    Circle().fill(Color.orange).frame(width: 8, height: 8)
-                    Text("🟡 SYNCING \(offlineManager.queuedOperations.count) PENDING CHANGES TO NEON...")
-                        .font(.system(size: 10, weight: .bold))
-                        .foregroundColor(.black)
+
+                // Main Tab Display Containers with Single Navigation Stack per Root Tab
+                ZStack {
+                    switch selectedTab {
+                    case 0:
+                        NavigationStack {
+                            DashboardView(showStuckModal: $showStuckModal, showPdfModal: $showPdfModal, pdfTargetPage: $pdfTargetPage)
+                                .liquidBackground()
+                        }
+                    case 1:
+                        NavigationStack {
+                            TasksView()
+                                .liquidBackground()
+                        }
+                    case 2:
+                        NavigationStack {
+                            MemoryView(showPdfModal: $showPdfModal, pdfTargetPage: $pdfTargetPage)
+                                .liquidBackground()
+                        }
+                    case 3:
+                        NavigationStack {
+                            VoiceAiView()
+                                .liquidBackground()
+                        }
+                    default:
+                        NavigationStack {
+                            MoreMenuView(showStuckModal: $showStuckModal, showPdfModal: $showPdfModal, pdfTargetPage: $pdfTargetPage)
+                                .liquidBackground()
+                        }
+                    }
                 }
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 4)
-                .background(Color.orange)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
 
-            TabView(selection: $selectedTab) {
-                DashboardView(showStuckModal: $showStuckModal, showPdfModal: $showPdfModal, pdfTargetPage: $pdfTargetPage)
-                    .tabItem {
-                        Label("Home", systemImage: "house.fill")
-                    }
-                    .tag(0)
-
-                TasksView()
-                    .tabItem {
-                        Label("Tasks", systemImage: "checkmark.square.fill")
-                    }
-                    .tag(1)
-
-                MemoryView(showPdfModal: $showPdfModal, pdfTargetPage: $pdfTargetPage)
-                    .tabItem {
-                        Label("Knowledge", systemImage: "brain.head.profile")
-                    }
-                    .tag(2)
-
-                VoiceAiView()
-                    .tabItem {
-                        Label("Talk to AI", systemImage: "mic.fill")
-                    }
-                    .tag(3)
-
-                AiAssistantView(showPdfModal: $showPdfModal, pdfTargetPage: $pdfTargetPage)
-                    .tabItem {
-                        Label("Text AI", systemImage: "sparkles")
-                    }
-                    .tag(4)
-
-                MoreMenuView(showStuckModal: $showStuckModal, showPdfModal: $showPdfModal, pdfTargetPage: $pdfTargetPage)
-                    .tabItem {
-                        Label("More", systemImage: "ellipsis.circle.fill")
-                    }
-                    .tag(5)
-            }
-            .accentColor(.red)
+            // Floating Liquid Glass Bottom Navigation Bar
+            GlassTabBar(selectedTab: $selectedTab, items: tabItems)
         }
         .sheet(isPresented: $showStuckModal) {
             StuckModeView(showPdfModal: $showPdfModal, pdfTargetPage: $pdfTargetPage)
+                .liquidBackground()
         }
         .sheet(isPresented: $showPdfModal) {
             PDFKitContainerView(pageNumber: $pdfTargetPage)
+                .liquidBackground()
         }
         .onAppear {
             Task {

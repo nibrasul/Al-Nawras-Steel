@@ -8,6 +8,9 @@ public struct TasksView: View {
     @State private var newTitle: String = ""
     @State private var newCategory: String = "General"
     @State private var newPriority: String = "MEDIUM"
+    @State private var newDueDateText: String = "Tomorrow"
+    @State private var newReminderEnabled: Bool = true
+    @State private var newReminderTime: Date = Calendar.current.date(bySettingHour: 9, minute: 0, second: 0, of: Date()) ?? Date()
 
     public init() {}
 
@@ -16,135 +19,215 @@ public struct TasksView: View {
         case "TODO": return localDb.tasks.filter { $0.status == "TODO" }
         case "IN_PROGRESS": return localDb.tasks.filter { $0.status == "IN_PROGRESS" }
         case "BLOCKED": return localDb.tasks.filter { $0.isBlocked }
-        case "DONE": return localDb.tasks.filter { $0.status == "DONE" }
+        case "DONE": return localDb.tasks.filter { $0.status == "DONE" || $0.status == "COMPLETED" }
         default: return localDb.tasks
         }
     }
 
     public var body: some View {
-        NavigationStack {
-            VStack(spacing: 0) {
-                // Filter Segment Bar
-                Picker("Filter Tasks", selection: $selectedFilter) {
-                    Text("All (\(localDb.tasks.count))").tag("ALL")
-                    Text("To Do").tag("TODO")
-                    Text("In Progress").tag("IN_PROGRESS")
-                    Text("Blocked (\(localDb.tasks.filter { $0.isBlocked }.count))").tag("BLOCKED")
-                    Text("Done").tag("DONE")
-                }
-                .pickerStyle(.segmented)
-                .padding()
+        VStack(spacing: 0) {
+            // Glass Header & Actions Bar
+            GlassNavigationBar(
+                title: "Project Tasks",
+                subtitle: "\(filteredTasks.count) ITEMS VISIBLE",
+                statusText: "TASK ENGINE",
+                statusColor: AppColors.accentBlue
+            )
+            .padding(.horizontal)
+            .padding(.top, 4)
 
-                if filteredTasks.isEmpty {
-                    VStack(spacing: 12) {
-                        Image(systemName: "checkmark.circle")
-                            .font(.system(size: 40))
-                            .foregroundColor(.gray)
-                        Text("No Tasks Found")
-                            .font(.headline)
-                        Text("Create a task manually, via Voice AI, or extract tasks from uploaded PDF documents.")
+            // Segmented Filter Bar
+            Picker("Filter Tasks", selection: $selectedFilter) {
+                Text("All (\(localDb.tasks.count))").tag("ALL")
+                Text("To Do").tag("TODO")
+                Text("In Progress").tag("IN_PROGRESS")
+                Text("Blocked (\(localDb.tasks.filter { $0.isBlocked }.count))").tag("BLOCKED")
+                Text("Done").tag("DONE")
+            }
+            .pickerStyle(.segmented)
+            .padding()
+
+            ScrollView(showsIndicators: false) {
+                VStack(spacing: 12) {
+                    // Create Task Quick Button Bar
+                    HStack {
+                        NavigationLink(destination: ReminderCenterView()) {
+                            HStack(spacing: 4) {
+                                Image(systemName: "bell.badge.fill")
+                                Text("Reminder Center")
+                            }
                             .font(.caption)
-                            .foregroundColor(.secondary)
-                            .multilineTextAlignment(.center)
-                            .padding(.horizontal)
+                            .fontWeight(.bold)
+                            .foregroundColor(AppColors.primaryRed)
+                            .padding(.horizontal, 10)
+                            .padding(.vertical, 6)
+                            .background(AppColors.primaryRed.opacity(0.12))
+                            .clipShape(Capsule())
+                        }
+
+                        Spacer()
+
+                        GlassButton("+ Create Task", icon: "plus.circle.fill", isPrimary: true) {
+                            showCreateModal = true
+                        }
                     }
-                    .frame(maxHeight: .infinity)
-                } else {
-                    List {
+
+                    if filteredTasks.isEmpty {
+                        GlassCard {
+                            VStack(spacing: 12) {
+                                Image(systemName: "checkmark.circle")
+                                    .font(.system(size: 44))
+                                    .foregroundColor(AppColors.textMuted)
+                                Text("No Tasks Found")
+                                    .font(.headline)
+                                    .foregroundColor(AppColors.textPrimary)
+                                Text("Create a task manually, via Voice AI, or extract tasks from uploaded PDF documents.")
+                                    .font(.caption)
+                                    .foregroundColor(AppColors.textSecondary)
+                                    .multilineTextAlignment(.center)
+                            }
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 24)
+                        }
+                    } else {
                         ForEach(filteredTasks) { task in
-                            VStack(alignment: .leading, spacing: 6) {
-                                HStack {
-                                    Button(action: { toggleTaskStatus(task) }) {
-                                        Image(systemName: task.status == "DONE" ? "checkmark.circle.fill" : "circle")
-                                            .foregroundColor(task.status == "DONE" ? .green : .gray)
-                                            .font(.title3)
+                            GlassCard(padding: 12) {
+                                VStack(alignment: .leading, spacing: 8) {
+                                    HStack {
+                                        Button(action: { toggleTaskStatus(task) }) {
+                                            Image(systemName: (task.status == "DONE" || task.status == "COMPLETED") ? "checkmark.circle.fill" : "circle")
+                                                .foregroundColor((task.status == "DONE" || task.status == "COMPLETED") ? AppColors.accentGreen : AppColors.textMuted)
+                                                .font(.title3)
+                                        }
+
+                                        VStack(alignment: .leading, spacing: 2) {
+                                            Text(task.title)
+                                                .font(.system(size: 16, weight: .bold, design: .rounded))
+                                                .foregroundColor(AppColors.textPrimary)
+                                                .strikethrough(task.status == "DONE" || task.status == "COMPLETED")
+
+                                            HStack(spacing: 6) {
+                                                Text("\(task.category) • Due: \(task.dueDate.isEmpty ? "Soon" : task.dueDate)")
+                                                    .font(.caption)
+                                                    .foregroundColor(AppColors.textSecondary)
+
+                                                if task.reminderEnabled {
+                                                    HStack(spacing: 2) {
+                                                        Image(systemName: "bell.fill")
+                                                            .font(.system(size: 9))
+                                                        Text(task.reminderTime ?? "9:00 AM")
+                                                            .font(.system(size: 9, weight: .bold))
+                                                    }
+                                                    .foregroundColor(AppColors.primaryRed)
+                                                    .padding(.horizontal, 5)
+                                                    .padding(.vertical, 1)
+                                                    .background(AppColors.primaryRed.opacity(0.12))
+                                                    .cornerRadius(4)
+                                                }
+                                            }
+                                        }
+
+                                        Spacer()
+
+                                        if task.isBlocked {
+                                            GlassBadge("BLOCKED", color: AppColors.primaryRed)
+                                        } else {
+                                            GlassBadge(task.priority, color: task.priority == "CRITICAL" ? AppColors.primaryRed : AppColors.accentBlue)
+                                        }
                                     }
 
-                                    VStack(alignment: .leading, spacing: 2) {
-                                        Text(task.title)
-                                            .font(.headline)
-                                            .strikethrough(task.status == "DONE")
-
-                                        Text("\(task.category) • Priority: \(task.priority)")
-                                            .font(.caption)
-                                            .foregroundColor(.secondary)
-                                    }
-
-                                    Spacer()
-
-                                    if task.isBlocked {
-                                        Text("BLOCKED")
-                                            .font(.system(size: 8, weight: .black))
-                                            .padding(.horizontal, 6)
-                                            .padding(.vertical, 3)
-                                            .background(Color.red.opacity(0.15))
-                                            .foregroundColor(.red)
-                                            .cornerRadius(4)
+                                    if let doc = task.sourceDocument {
+                                        HStack(spacing: 4) {
+                                            Image(systemName: "doc.text.fill")
+                                                .font(.system(size: 10))
+                                                .foregroundColor(AppColors.accentBlue)
+                                            Text("Source: \(doc) \(task.pdfPage != nil ? "• Page \(task.pdfPage!)" : "")")
+                                                .font(.system(size: 9))
+                                                .foregroundColor(AppColors.textSecondary)
+                                        }
+                                        .padding(6)
+                                        .background(AppColors.accentBlue.opacity(0.1))
+                                        .cornerRadius(6)
                                     }
                                 }
+                            }
+                        }
+                    }
+                }
+                .padding(.horizontal)
+                .padding(.bottom, 80)
+            }
+        }
+        .navigationTitle("Tasks")
+        .navigationBarTitleDisplayMode(.inline)
+        .sheet(isPresented: $showCreateModal) {
+            NavigationStack {
+                ZStack {
+                    LiquidBackgroundView()
+                        .ignoresSafeArea()
 
-                                if let doc = task.sourceDocument {
-                                    HStack(spacing: 4) {
-                                        Image(systemName: "doc.text.fill")
-                                            .font(.system(size: 10))
-                                            .foregroundColor(.blue)
-                                        Text("Source: \(doc) \(task.pdfPage != nil ? "• Page \(task.pdfPage!)" : "")")
-                                            .font(.system(size: 9))
-                                            .foregroundColor(.secondary)
-                                    }
-                                    .padding(4)
-                                    .background(Color.blue.opacity(0.06))
-                                    .cornerRadius(6)
+                    VStack(spacing: 16) {
+                        GlassCard {
+                            VStack(alignment: .leading, spacing: 12) {
+                                Text("TASK DETAILS")
+                                    .font(.system(size: 10, weight: .bold, design: .monospaced))
+                                    .foregroundColor(AppColors.textMuted)
+
+                                TextField("Task Title", text: $newTitle)
+                                    .padding(10)
+                                    .background(Color.white.opacity(0.08))
+                                    .cornerRadius(10)
+                                    .foregroundColor(AppColors.textPrimary)
+
+                                Picker("Category", selection: $newCategory) {
+                                    Text("General").tag("General")
+                                    Text("Core App").tag("Core App")
+                                    Text("CRM Integration").tag("CRM Integration")
+                                    Text("SEO / Content").tag("SEO / Content")
+                                }
+                                .pickerStyle(.segmented)
+
+                                Picker("Priority", selection: $newPriority) {
+                                    Text("Low").tag("LOW")
+                                    Text("Medium").tag("MEDIUM")
+                                    Text("High").tag("HIGH")
+                                    Text("Critical").tag("CRITICAL")
+                                }
+                                .pickerStyle(.segmented)
+
+                                Divider().background(Color.white.opacity(0.1))
+
+                                Toggle("Schedule Local Reminder", isOn: $newReminderEnabled)
+                                    .tint(AppColors.primaryRed)
+                                    .font(.subheadline)
+                                    .foregroundColor(AppColors.textPrimary)
+
+                                if newReminderEnabled {
+                                    DatePicker("Reminder Time", selection: $newReminderTime, displayedComponents: [.hourAndMinute])
+                                        .datePickerStyle(.compact)
+                                        .font(.subheadline)
+                                        .foregroundColor(AppColors.textSecondary)
                                 }
                             }
-                            .padding(.vertical, 4)
                         }
-                        .onDelete(perform: deleteTask)
+                        Spacer()
                     }
+                    .padding()
                 }
-            }
-            .navigationTitle("Project Tasks")
-            .toolbar {
-                ToolbarItem(placement: .primaryAction) {
-                    Button(action: { showCreateModal = true }) {
-                        Image(systemName: "plus.circle.fill")
-                            .font(.title3)
-                            .foregroundColor(.red)
+                .navigationTitle("New Project Task")
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button("Cancel") { showCreateModal = false }
+                            .foregroundColor(AppColors.textSecondary)
                     }
-                }
-            }
-            .sheet(isPresented: $showCreateModal) {
-                NavigationStack {
-                    Form {
-                        Section("Task Details") {
-                            TextField("Task Title", text: $newTitle)
-                            Picker("Category", selection: $newCategory) {
-                                Text("General").tag("General")
-                                Text("Core App").tag("Core App")
-                                Text("CRM Integration").tag("CRM Integration")
-                                Text("SEO / Content").tag("SEO / Content")
-                            }
-                            Picker("Priority", selection: $newPriority) {
-                                Text("Low").tag("LOW")
-                                Text("Medium").tag("MEDIUM")
-                                Text("High").tag("HIGH")
-                                Text("Critical").tag("CRITICAL")
-                            }
+                    ToolbarItem(placement: .confirmationAction) {
+                        Button("Save Task") {
+                            saveNewTask()
+                            showCreateModal = false
                         }
-                    }
-                    .navigationTitle("New Project Task")
-                    .navigationBarTitleDisplayMode(.inline)
-                    .toolbar {
-                        ToolbarItem(placement: .cancellationAction) {
-                            Button("Cancel") { showCreateModal = false }
-                        }
-                        ToolbarItem(placement: .confirmationAction) {
-                            Button("Save Task") {
-                                saveNewTask()
-                                showCreateModal = false
-                            }
-                            .disabled(newTitle.trimmingCharacters(in: .whitespaces).isEmpty)
-                        }
+                        .disabled(newTitle.trimmingCharacters(in: .whitespaces).isEmpty)
+                        .foregroundColor(AppColors.primaryRed)
                     }
                 }
             }
@@ -153,33 +236,43 @@ public struct TasksView: View {
 
     private func toggleTaskStatus(_ task: TaskEntity) {
         var updated = task
-        if updated.status == "DONE" {
+        if updated.status == "DONE" || updated.status == "COMPLETED" {
             updated.status = "TODO"
+            updated.reminderStatus = task.reminderEnabled ? "SCHEDULED" : "NONE"
+            localDb.updateTask(updated)
         } else {
-            updated.status = "DONE"
+            localDb.completeTask(taskId: task.id)
         }
-        updated.updatedAt = ISO8601DateFormatter().string(from: Date())
-        updated.syncStatus = "PENDING_UPDATE"
-        localDb.updateTask(updated)
     }
 
     private func saveNewTask() {
+        let formatter = DateFormatter()
+        formatter.dateFormat = "h:mm a"
+        let reminderTimeStr = formatter.string(from: newReminderTime)
+
+        let calendar = Calendar.current
+        let targetReminderDate = calendar.date(
+            bySettingHour: calendar.component(.hour, from: newReminderTime),
+            minute: calendar.component(.minute, from: newReminderTime),
+            second: 0,
+            of: calendar.date(byAdding: .day, value: 1, to: Date()) ?? Date()
+        ) ?? Date()
+
         let newTask = TaskEntity(
-            id: "TSK-\(Date().timeIntervalSince1970)",
+            id: "TSK-\(Int(Date().timeIntervalSince1970))",
             title: newTitle,
             priority: newPriority,
             status: "TODO",
             category: newCategory,
+            dueDate: newDueDateText,
+            reminderEnabled: newReminderEnabled,
+            reminderDate: newReminderEnabled ? targetReminderDate : nil,
+            reminderTime: newReminderEnabled ? reminderTimeStr : nil,
+            reminderOffset: "BEFORE_OFFICE",
+            reminderStatus: newReminderEnabled ? "SCHEDULED" : "NONE",
             syncStatus: "PENDING_UPLOAD"
         )
         localDb.insertTask(newTask)
         newTitle = ""
-    }
-
-    private func deleteTask(at offsets: IndexSet) {
-        for index in offsets {
-            let task = filteredTasks[index]
-            localDb.deleteTask(id: task.id)
-        }
     }
 }

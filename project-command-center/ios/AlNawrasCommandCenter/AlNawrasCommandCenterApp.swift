@@ -11,7 +11,11 @@ public struct AlNawrasCommandCenterApp: App {
 
     @State private var isShowingSplash: Bool = true
 
-    public init() {}
+    public init() {
+        Task { @MainActor in
+            TaskReminderManager.shared.rebuildAllRemindersFromDatabase(localDb: LocalDatabase.shared)
+        }
+    }
 
     public var body: some Scene {
         WindowGroup {
@@ -23,6 +27,9 @@ public struct AlNawrasCommandCenterApp: App {
                     .environmentObject(speechManager)
                     .environmentObject(notificationManager)
                     .environmentObject(localDb)
+                    .onAppear {
+                        TaskReminderManager.shared.rebuildAllRemindersFromDatabase(localDb: localDb)
+                    }
 
                 if isShowingSplash {
                     SplashScreenView(isShowingSplash: $isShowingSplash)

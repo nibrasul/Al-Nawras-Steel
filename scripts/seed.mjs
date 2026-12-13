@@ -244,7 +244,7 @@ async function main() {
       challenge: 'High yield strength welding compliance.',
       solution: 'Welding executed by certified welding specialists under strict NDT inspection.',
       outcome: 'Achieved full compliance with client oilfield engineering specs.',
-      imageUrl: 'https://images.unsplash.com/photo-1504917599217-d4dc5ebe6122?auto=format&fit=crop&w=1200&q=80',
+      imageUrl: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=80',
     },
     {
       slug: 'piping-spools-assembly',
@@ -254,7 +254,7 @@ async function main() {
       challenge: 'Stringent X-ray NDT requirements for high pressure lines.',
       solution: 'Precision beveling, GTAW root pass, and automated surface blast/coating.',
       outcome: 'Passed 100% radiographic inspection.',
-      imageUrl: 'https://images.unsplash.com/photo-1581092335397-9583fe92d232?auto=format&fit=crop&w=1200&q=80',
+      imageUrl: 'https://images.unsplash.com/photo-1534398079543-7ae6d016b86a?auto=format&fit=crop&w=1200&q=80',
     },
   ];
 

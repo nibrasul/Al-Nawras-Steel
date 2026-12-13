@@ -24,7 +24,7 @@
 
 | Module | Current State | Documentation State | Code State | Database State | Missing Work | Risk | Priority |
 |---|---|---|---|---|---|---|---|
-| **01. Repository Validation** | `READY` | Documented in `PROJECT_AUDIT.md` | Clean build with 22 routes | PostgreSQL connected | None | Low | P0 |
+| **01. Repository Validation** | `READY` | Documented in `PROJECT_AUDIT.md` | Clean build with 32 routes | Neon PostgreSQL connected | None | Low | P0 |
 | **02. Architecture Cleanup** | `READY` | Documented in `ARCHITECTURE.md` | Decoupled API routes & modular components | Models defined | Refine middleware RBAC checks | Low | P0 |
 | **03. Database Migration** | `PARTIAL` | Documented in `DATABASE_SCHEMA.md` | Models for User, Lead, Industry, Service, Product, CaseStudy, Newsletter, LinkedInHighlight, Faq, AuditLog | Existing tables present | Add `Media`, `Project`, `SiteSettings`, `PageSEO`, `CRMSyncLog`, `CRMFieldMapping`, and `SALES`/`SEO_MANAGER` roles | Low | P0 |
 | **04. Authentication + RBAC** | `PARTIAL` | Documented in `ADMIN_PERMISSIONS.md` | Password hashing & session parsing in `lib/auth/` | `User` model exists | Enforce granular server-side RBAC middleware across `/api/admin/*` routes | Medium | P1 |
@@ -46,11 +46,11 @@
 | **20. Analytics Layer** | `READY` | Documented in `SEO_AEO_ARCHITECTURE.md` | LinkedIn Insight Tag & LinkedIn CAPI proxy | Client event tracking | GA4 Measurement ID injection setting | Low | P2 |
 | **21. SEO System** | `READY` | Documented in `SEO_AEO_ARCHITECTURE.md` | Dynamic `sitemap.ts` & `robots.ts` | Meta title/desc fields exist | Admin character count preview & canonical overrides | Low | P2 |
 | **22. AEO System** | `READY` | Documented in `SEO_AEO_ARCHITECTURE.md` | `JsonLd` FAQPage, Organization, Service schema | `Faq` model exists | Expand JSON-LD generator for Breadcrumbs & Articles | Low | P2 |
-| **23. Public Website Redesign** | `READY` | Documented in `PROJECT_AUDIT.md` | Full editorial industrial redesign (`#0F1115` / `#F7F6F3` / `#FFFFFF` / `#C81E1E`, Swiss grid, asymmetric hero, single-active nav) | Resilient `lib/content.ts` fallback | Client photography & final copy sign-off | Low | P2 |
+| **23. Public Website & Brand Kit** | `READY` | Restored dark-industrial UI + ANSME Brand Kit | `#001F5B` Nawras Navy, `#C8202F` Forge Red, `Rubik` / `Outfit`, official seal & emblem | Resilient `lib/content.ts` fallback | Client photography & final copy sign-off | Low | P2 |
 | **24. Industry Landing Pages** | `READY` | Documented in `PROJECT_AUDIT.md` | 6 sector landing pages with video hero backdrops | Industry relations exist | Connect dynamic CMS section rendering | Low | P2 |
 | **25. Performance** | `READY` | Documented in `TESTING_REPORT.md` | Fast Core Web Vitals & dynamic imports | Optimized assets | WebP image compression in Media Library | Low | P2 |
-| **26. Security Audit** | `READY` | Documented in `ADMIN_PERMISSIONS.md` | Server-side API validation & secret isolation | Hashed credentials | CSRF token headers on admin POST endpoints | Low | P1 |
-| **27. Automated Testing** | `READY` | Documented in `TESTING_REPORT.md` | Clean `npm run build` compilation across 22 routes | Verified | Integration suite for lead queue processing | Low | P2 |
+| **26. Security & Encryption Audit** | `READY` | AES-256-GCM + `middleware.ts` | HTTPS redirect, HSTS/XFO/nosniff, `enc:v1:` cookie gate, encrypted `CRMSyncLog` | `User` & `CRMSyncLog` tables | None | Low | P1 |
+| **27. Automated Build & Visual QA** | `READY` | Verified | Clean `npm run build` across 32 routes + multi-viewport Chrome QA | Verified | Integration suite for lead queue processing | Low | P2 |
 | **28. Migration Safety** | `READY` | Documented in `DEPLOYMENT.md` | Non-destructive `prisma db push` capability | Backups configured | Execute schema updates safely | Low | P1 |
 | **29. Production Validation** | `READY` | Documented in `TESTING_REPORT.md` | Production build clean | Verified | Final end-to-end quotation smoke test | Low | P1 |
 | **30. Final Client Checklist** | `READY` | Documented in `FINAL_REQUIREMENT_CHECKLIST.md` | 33-point master checklist | Verified | Final verification sign-off | Low | P0 |
