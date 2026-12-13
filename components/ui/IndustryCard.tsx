@@ -21,6 +21,9 @@ export default function IndustryCard({
   capabilities = [],
   index,
 }: IndustryCardProps) {
+  const resolvedImage =
+    !imageUrl || imageUrl.includes('unsplash.com') ? '/images/hero-bg.jpg' : imageUrl;
+
   return (
     <Link
       href={`/industries/${slug}`}
@@ -29,7 +32,7 @@ export default function IndustryCard({
       {/* Background Image Container */}
       <div className="relative h-48 sm:h-52 w-full overflow-hidden bg-gray-100">
         <Image
-          src={imageUrl}
+          src={resolvedImage}
           alt={title}
           fill
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 20vw"

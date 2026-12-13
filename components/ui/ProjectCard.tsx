@@ -25,6 +25,9 @@ export default function ProjectCard({
 }: ProjectCardProps) {
   const fallbackImage = '/images/hero-bg.jpg';
 
+  const resolvedImage =
+    !imageUrl || imageUrl.includes('unsplash.com') ? fallbackImage : imageUrl;
+
   return (
     <Link
       href={`/case-studies/${slug}`}
@@ -33,7 +36,7 @@ export default function ProjectCard({
       {/* Project Image Banner */}
       <div className="relative h-52 sm:h-60 w-full overflow-hidden bg-industrial-surface">
         <Image
-          src={imageUrl || fallbackImage}
+          src={resolvedImage}
           alt={title}
           fill
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
