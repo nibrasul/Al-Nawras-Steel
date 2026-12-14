@@ -20,7 +20,7 @@ export default async function BlogPage() {
   const posts = await getBlogPosts();
 
   return (
-    <div className="min-h-screen bg-industrial-black text-gray-100 font-sans selection:bg-industrial-red selection:text-white">
+    <div className="min-h-screen bg-white text-[#1D2330] font-sans">
       <Header />
 
       <PageHero
@@ -35,22 +35,22 @@ export default async function BlogPage() {
         breadcrumbs={[{ label: 'Blog' }]}
       />
 
-      <section className="py-20 sm:py-28 bg-industrial-black border-b border-industrial-border">
+      <section className="py-16 sm:py-24 bg-white border-b border-[#E4E6EA]">
         <Container size="lg">
           <SectionHeader
-            index="BLOG"
             eyebrow="PUBLISHED ARTICLES"
             title="LATEST FROM OUR ENGINEERING"
             titleAccent="DESK"
+            theme="light"
           />
 
           {posts.length === 0 ? (
-            <div className="p-10 bg-industrial-dark border border-industrial-border rounded-lg text-center space-y-2 font-mono">
-              <FileText className="w-8 h-8 text-industrial-red-bright mx-auto" />
-              <h3 className="text-base font-bold text-white uppercase">
+            <div className="p-10 bg-[#F5F7FA] border border-[#B9C2D3]/60 rounded-sm text-center space-y-2">
+              <FileText className="w-8 h-8 text-[#C8202F] mx-auto" />
+              <h3 className="text-base font-extrabold font-display text-[#001F5B] uppercase">
                 No blog articles published yet
               </h3>
-              <p className="text-xs text-industrial-muted max-w-md mx-auto font-sans">
+              <p className="text-xs sm:text-sm text-[#475569] max-w-md mx-auto font-sans">
                 Articles published from the Admin Portal will appear here automatically.
               </p>
             </div>
@@ -60,22 +60,22 @@ export default async function BlogPage() {
                 <Link
                   key={post.id}
                   href={`/blog/${post.slug}`}
-                  className="group bg-industrial-dark border border-industrial-border hover:border-industrial-red/60 rounded-lg p-6 flex flex-col justify-between space-y-4 transition-all"
+                  className="group bg-white border border-[#B9C2D3]/70 hover:border-[#001F5B] rounded-sm p-6 flex flex-col justify-between space-y-4 transition-colors"
                 >
                   <div className="space-y-2.5">
-                    <div className="flex items-center justify-between text-[11px] font-mono text-industrial-muted">
-                      <span className="text-industrial-red-bright uppercase font-bold">{post.category}</span>
+                    <div className="flex items-center justify-between text-[11px] font-mono text-[#64748B]">
+                      <span className="text-[#C8202F] uppercase font-bold">{post.category}</span>
                       <span>{new Date(post.publishedAt).toLocaleDateString()}</span>
                     </div>
-                    <h3 className="text-lg font-bold font-mono text-white group-hover:text-industrial-red-bright uppercase transition-colors">
+                    <h3 className="text-lg font-extrabold font-display text-[#001F5B] group-hover:text-[#C8202F] uppercase transition-colors">
                       {post.title}
                     </h3>
-                    <p className="text-xs sm:text-sm text-industrial-muted line-clamp-3 leading-relaxed">
+                    <p className="text-xs sm:text-sm text-[#475569] line-clamp-3 leading-relaxed font-sans">
                       {post.excerpt}
                     </p>
                   </div>
-                  <div className="pt-3 border-t border-industrial-border flex items-center justify-between text-xs font-mono text-industrial-red-bright">
-                    <span>READ ARTICLE</span>
+                  <div className="pt-3 border-t border-[#E4E6EA] flex items-center justify-between text-xs font-display font-bold text-[#001F5B] group-hover:text-[#C8202F] uppercase tracking-wider">
+                    <span>Read Article</span>
                     <ArrowUpRight className="w-4 h-4" />
                   </div>
                 </Link>

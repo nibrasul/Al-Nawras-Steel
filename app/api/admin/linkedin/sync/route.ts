@@ -4,7 +4,6 @@ import { syncLinkedInOrganizationPosts } from '@/lib/linkedin/api';
 
 export async function POST(request: Request) {
   if (!getAdminSessionFromRequest(request)) return unauthorizedAdminResponse();
-  if (!getAdminSessionFromRequest(request)) return unauthorizedAdminResponse();
   try {
     const result = await syncLinkedInOrganizationPosts();
     return NextResponse.json(result);

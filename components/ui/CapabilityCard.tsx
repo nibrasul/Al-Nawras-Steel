@@ -1,7 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
 import { ArrowRight, Wrench, ShieldCheck, Cpu, Layers, Flame, Hammer } from 'lucide-react';
-import Badge from './Badge';
 
 interface CapabilityCardProps {
   slug: string;
@@ -27,7 +26,6 @@ export default function CapabilityCard({
   title,
   description,
   process,
-  materials,
   index,
   variant = 'compact',
 }: CapabilityCardProps) {
@@ -36,42 +34,44 @@ export default function CapabilityCard({
   return (
     <Link
       href={`/services/${slug}`}
-      className={`group relative bg-industrial-dark border border-industrial-border hover:border-industrial-red/60 rounded-lg p-6 flex flex-col justify-between transition-all duration-300 shadow-industrial-subtle hover:shadow-industrial ${
-        isFeatured ? 'lg:col-span-2 bg-gradient-to-br from-industrial-dark to-industrial-surface' : ''
+      className={`group bg-white border border-[#B9C2D3]/70 hover:border-[#001F5B] rounded-sm p-6 flex flex-col justify-between transition-colors duration-200 ${
+        isFeatured ? 'lg:col-span-2 bg-[#F5F7FA]' : ''
       }`}
     >
       <div className="space-y-4">
-        {/* Header row */}
         <div className="flex items-center justify-between">
-          <div className="w-10 h-10 rounded bg-industrial-surface border border-industrial-border group-hover:border-industrial-red text-industrial-red-bright group-hover:bg-industrial-red group-hover:text-white flex items-center justify-center transition-all duration-200">
+          <div className="w-10 h-10 rounded-sm bg-[#001F5B] text-white group-hover:bg-[#C8202F] flex items-center justify-center transition-colors">
             {getIcon(slug)}
           </div>
-          {index && <Badge variant="mono">[{index}]</Badge>}
+          {index && (
+            <span className="font-mono text-xs font-semibold text-[#64748B] tracking-widest">
+              {index}
+            </span>
+          )}
         </div>
 
-        {/* Title & Body */}
         <div className="space-y-2">
-          <h3 className="text-lg font-bold text-white group-hover:text-industrial-red-bright transition-colors font-mono uppercase tracking-tight">
+          <h3 className="text-base sm:text-lg font-extrabold text-[#001F5B] group-hover:text-[#C8202F] transition-colors font-display uppercase tracking-tight leading-snug">
             {title}
           </h3>
-          <p className="text-xs sm:text-sm text-industrial-muted leading-relaxed line-clamp-3">
+          <p className="text-xs sm:text-sm text-[#475569] leading-relaxed line-clamp-3 font-sans">
             {description}
           </p>
         </div>
 
-        {/* Process or Specs Preview if available */}
         {isFeatured && process && (
-          <div className="pt-3 border-t border-industrial-border/60 text-xs font-mono text-gray-300">
-            <span className="text-industrial-red-bright font-bold uppercase">Engineering Workflow: </span>
-            <span className="text-industrial-muted line-clamp-1">{process}</span>
+          <div className="pt-3 border-t border-[#E4E6EA] text-xs font-sans text-[#1D2330]">
+            <span className="text-[#001F5B] font-bold uppercase font-mono text-[11px] mr-1.5">
+              Workflow:
+            </span>
+            <span className="text-[#475569] line-clamp-1">{process}</span>
           </div>
         )}
       </div>
 
-      {/* Footer link */}
-      <div className="pt-4 mt-4 border-t border-industrial-border/40 flex items-center justify-between text-xs font-mono font-bold text-industrial-red-bright group-hover:text-white uppercase tracking-wider transition">
-        <span>VIEW SERVICE DETAILS</span>
-        <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
+      <div className="pt-4 mt-5 border-t border-[#E4E6EA] flex items-center justify-between text-xs font-display font-bold text-[#001F5B] group-hover:text-[#C8202F] uppercase tracking-wider transition-colors">
+        <span>Technical Specifications</span>
+        <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
       </div>
     </Link>
   );

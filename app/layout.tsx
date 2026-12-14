@@ -7,7 +7,7 @@ export const metadata: Metadata = {
     template: "%s | Al Nawras Steel ME",
   },
   description:
-    "ISO 9001, 14001 & 45001 certified steel fabrication, structural engineering, and turnkey manufacturing out of Sharjah, UAE.",
+    "ISO 9001, 14001 & 45001 certified steel fabrication, structural engineering, and heavy industrial manufacturing in Hamriyah Free Zone, Sharjah, UAE.",
 };
 
 export default function RootLayout({
@@ -16,7 +16,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
@@ -25,7 +25,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="bg-industrial-black text-gray-100 font-sans antialiased selection:bg-[#C8202F] selection:text-white">
+      <body className="bg-white text-[#1D2330] font-sans antialiased selection:bg-[#001F5B] selection:text-white">
         {children}
       </body>
     </html>

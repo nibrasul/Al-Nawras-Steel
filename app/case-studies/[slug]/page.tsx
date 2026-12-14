@@ -26,7 +26,7 @@ export default async function SingleCaseStudyPage({ params }: { params: { slug: 
   }
 
   return (
-    <div className="min-h-screen bg-industrial-black text-gray-100 font-sans selection:bg-industrial-red selection:text-white">
+    <div className="min-h-screen bg-white text-[#1D2330] font-sans">
       <Header />
 
       <PageHero
@@ -46,39 +46,39 @@ export default async function SingleCaseStudyPage({ params }: { params: { slug: 
         ]}
       />
 
-      <section className="py-20 sm:py-28 bg-industrial-black border-b border-industrial-border">
+      <section className="py-16 sm:py-24 bg-white border-b border-[#E4E6EA]">
         <Container size="lg">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             <div className="lg:col-span-7 space-y-10">
               {cs.challenge && (
-                <div className="space-y-4">
-                  <div className="border-l-2 border-industrial-red pl-4">
-                    <h2 className="text-xl font-bold font-mono text-white uppercase">THE ENGINEERING CHALLENGE</h2>
+                <div className="space-y-3">
+                  <div className="border-l-2 border-[#C8202F] pl-4">
+                    <h2 className="text-xl font-extrabold font-display text-[#001F5B] uppercase">THE ENGINEERING CHALLENGE</h2>
                   </div>
-                  <div className="p-6 bg-industrial-dark border border-industrial-border rounded-lg text-xs sm:text-sm text-gray-200 leading-relaxed font-sans shadow-industrial-subtle">
+                  <div className="p-6 bg-[#F5F7FA] border border-[#B9C2D3]/60 rounded-sm text-sm text-[#1D2330] leading-relaxed font-sans">
                     {cs.challenge}
                   </div>
                 </div>
               )}
 
               {cs.solution && (
-                <div className="space-y-4">
-                  <div className="border-l-2 border-industrial-red pl-4">
-                    <h2 className="text-xl font-bold font-mono text-white uppercase">FABRICATION APPROACH & SOLUTION</h2>
+                <div className="space-y-3">
+                  <div className="border-l-2 border-[#C8202F] pl-4">
+                    <h2 className="text-xl font-extrabold font-display text-[#001F5B] uppercase">FABRICATION APPROACH &amp; SOLUTION</h2>
                   </div>
-                  <div className="p-6 bg-industrial-dark border border-industrial-border rounded-lg text-xs sm:text-sm text-gray-200 leading-relaxed font-sans shadow-industrial-subtle">
+                  <div className="p-6 bg-[#F5F7FA] border border-[#B9C2D3]/60 rounded-sm text-sm text-[#1D2330] leading-relaxed font-sans">
                     {cs.solution}
                   </div>
                 </div>
               )}
 
               {cs.outcome && (
-                <div className="space-y-4">
-                  <div className="border-l-2 border-industrial-red pl-4">
-                    <h2 className="text-xl font-bold font-mono text-white uppercase">PROJECT OUTCOME & DELIVERABLES</h2>
+                <div className="space-y-3">
+                  <div className="border-l-2 border-[#C8202F] pl-4">
+                    <h2 className="text-xl font-extrabold font-display text-[#001F5B] uppercase">PROJECT OUTCOME &amp; DELIVERABLES</h2>
                   </div>
-                  <div className="p-6 bg-industrial-dark border border-industrial-red/50 text-white rounded-lg text-xs sm:text-sm font-mono font-bold flex items-start gap-3 shadow-industrial">
-                    <CheckCircle2 className="w-5 h-5 text-industrial-red-bright shrink-0 mt-0.5" />
+                  <div className="p-6 bg-[#001F5B] text-white rounded-sm border-l-4 border-[#C8202F] text-sm font-sans font-medium flex items-start gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-[#C8202F] shrink-0 mt-0.5" />
                     <span>{cs.outcome}</span>
                   </div>
                 </div>

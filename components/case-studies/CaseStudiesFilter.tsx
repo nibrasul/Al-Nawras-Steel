@@ -38,17 +38,17 @@ export default function CaseStudiesFilter({ items }: { items: CaseStudyItem[] })
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-industrial-border font-mono">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#B9C2D3]/60">
         <div className="flex flex-wrap items-center gap-2">
           {categories.map((cat) => (
             <button
               key={cat}
               type="button"
               onClick={() => setSelectedCategory(cat)}
-              className={`px-3.5 py-2 text-xs font-bold uppercase tracking-wider rounded border transition-colors ${
+              className={`px-3.5 py-2 text-xs font-display font-bold uppercase tracking-wider rounded-sm border transition-colors ${
                 selectedCategory === cat
-                  ? 'bg-industrial-red text-white border-industrial-red'
-                  : 'bg-industrial-dark text-industrial-muted border-industrial-border hover:text-white hover:border-gray-600'
+                  ? 'bg-[#001F5B] text-white border-[#001F5B]'
+                  : 'bg-white text-[#1D2330] border-[#B9C2D3] hover:border-[#001F5B]'
               }`}
             >
               {cat}
@@ -57,7 +57,7 @@ export default function CaseStudiesFilter({ items }: { items: CaseStudyItem[] })
         </div>
 
         <div className="relative max-w-xs w-full">
-          <Search className="w-4 h-4 text-industrial-muted absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-[#64748B] absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={searchQuery}

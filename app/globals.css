@@ -5,14 +5,14 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #07080A;
-    color: #F3F4F6;
+    background-color: #FFFFFF;
+    color: #1D2330;
   }
 
   body {
     font-family: "Outfit", system-ui, sans-serif;
-    background-color: #07080A;
-    color: #E4E6EA;
+    background-color: #FFFFFF;
+    color: #1D2330;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -28,9 +28,9 @@
 }
 
 .bg-grid-pattern {
-  background-image: linear-gradient(to right, rgba(185, 194, 211, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(185, 194, 211, 0.06) 1px, transparent 1px);
-  background-size: 40px 40px;
+  background-image: linear-gradient(to right, rgba(185, 194, 211, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(185, 194, 211, 0.08) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
 .bg-brand-gradient-bar {

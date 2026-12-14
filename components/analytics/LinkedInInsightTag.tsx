@@ -3,7 +3,7 @@
 import Script from 'next/script';
 
 export default function LinkedInInsightTag() {
-  const partnerId = process.env.NEXT_PUBLIC_LINKEDIN_PARTNER_ID || '1234567';
+  const partnerId = process.env.NEXT_PUBLIC_LINKEDIN_PARTNER_ID;
 
   if (!partnerId) return null;
 

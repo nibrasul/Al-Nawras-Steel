@@ -49,6 +49,7 @@ export default async function ProductsPage() {
             title="FABRICATED B2B UNITS &"
             titleAccent="EQUIPMENT"
             description="High-durability skid units, mud tank systems, and PSL 1 substructure frames manufactured in our Sharjah plant."
+            theme="dark"
           />
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">

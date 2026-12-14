@@ -53,7 +53,7 @@ export default async function SingleIndustryPage({ params }: { params: { slug: s
   const videoMap: Record<string, string> = {
     'oil-gas': '/videos/oil-gas.mp4',
     'marine': '/videos/marine.mp4',
-    'civil-engineering': '/videos/engiering.mp4',
+    'civil-engineering': '/videos/steel.mp4',
     'industrial': '/videos/steel.mp4',
     'construction': '/videos/steel.mp4',
     'energy': '/videos/oil-gas.mp4',
@@ -61,7 +61,7 @@ export default async function SingleIndustryPage({ params }: { params: { slug: s
   const heroVideo = videoMap[params.slug] || '/videos/steel.mp4';
 
   return (
-    <div className="min-h-screen bg-industrial-black text-gray-100 font-sans selection:bg-industrial-red selection:text-white">
+    <div className="min-h-screen bg-white text-[#1D2330] font-sans">
       <JsonLd type="FAQPage" data={faqs} />
       <Header />
 
@@ -81,7 +81,7 @@ export default async function SingleIndustryPage({ params }: { params: { slug: s
         stats={[
           { value: '15,000 m²', label: 'Sharjah Plant Area' },
           { value: '3 ISO', label: 'Certified QMS' },
-          { value: '38+', label: 'Years Experience' },
+          { value: '30+', label: 'Years Experience' },
         ]}
         breadcrumbs={[
           { label: 'Industries', href: '/industries' },
@@ -90,22 +90,22 @@ export default async function SingleIndustryPage({ params }: { params: { slug: s
       />
 
       {/* Main Content Body */}
-      <section className="py-20 sm:py-28 bg-industrial-black border-b border-industrial-border">
+      <section className="py-16 sm:py-24 bg-white border-b border-[#E4E6EA]">
         <Container size="lg">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             <div className="lg:col-span-7 space-y-12">
               {/* Sector Challenges */}
               <div className="space-y-4">
-                <div className="border-l-2 border-industrial-red pl-4">
-                  <h2 className="text-2xl font-bold font-mono text-white uppercase">INDUSTRY CHALLENGES</h2>
-                  <p className="text-xs text-industrial-muted">Key operational and engineering hurdles faced by clients in this sector.</p>
+                <div className="border-l-2 border-[#C8202F] pl-4">
+                  <h2 className="text-2xl font-extrabold font-display text-[#001F5B] uppercase">INDUSTRY CHALLENGES</h2>
+                  <p className="text-xs sm:text-sm text-[#475569]">Key operational and engineering hurdles faced by clients in this sector.</p>
                 </div>
 
                 <div className="space-y-3">
                   {challenges.map((c: string, i: number) => (
-                    <div key={i} className="p-4 bg-industrial-dark border border-industrial-border rounded-lg flex items-start gap-3 shadow-industrial-subtle">
-                      <CheckCircle2 className="w-5 h-5 text-industrial-red-bright shrink-0 mt-0.5" />
-                      <span className="text-xs sm:text-sm text-gray-200 font-medium leading-relaxed">{c}</span>
+                    <div key={i} className="p-4 bg-[#F5F7FA] border border-[#B9C2D3]/60 rounded-sm flex items-start gap-3">
+                      <CheckCircle2 className="w-5 h-5 text-[#C8202F] shrink-0 mt-0.5" />
+                      <span className="text-xs sm:text-sm text-[#1D2330] font-medium leading-relaxed">{c}</span>
                     </div>
                   ))}
                 </div>
@@ -113,16 +113,16 @@ export default async function SingleIndustryPage({ params }: { params: { slug: s
 
               {/* Verified Capabilities */}
               <div className="space-y-4">
-                <div className="border-l-2 border-industrial-red pl-4">
-                  <h2 className="text-2xl font-bold font-mono text-white uppercase">AL NAWRAS FABRICATION SOLUTIONS</h2>
-                  <p className="text-xs text-industrial-muted">Verified core capabilities deployed for {industry.title} projects.</p>
+                <div className="border-l-2 border-[#C8202F] pl-4">
+                  <h2 className="text-2xl font-extrabold font-display text-[#001F5B] uppercase">AL NAWRAS FABRICATION SOLUTIONS</h2>
+                  <p className="text-xs sm:text-sm text-[#475569]">Verified core capabilities deployed for {industry.title} projects.</p>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {capabilities.map((cap: string, i: number) => (
-                    <div key={i} className="p-5 bg-industrial-dark border border-industrial-border rounded-lg space-y-2">
-                      <div className="text-xs font-mono font-bold text-industrial-red-bright">CAPABILITY 0{i + 1}</div>
-                      <div className="text-sm font-bold font-mono text-white leading-snug">{cap}</div>
+                    <div key={i} className="p-5 bg-white border border-[#B9C2D3]/70 rounded-sm space-y-2">
+                      <div className="text-xs font-mono font-bold text-[#C8202F]">CAPABILITY 0{i + 1}</div>
+                      <div className="text-sm font-bold font-display text-[#001F5B] leading-snug">{cap}</div>
                     </div>
                   ))}
                 </div>
@@ -130,9 +130,9 @@ export default async function SingleIndustryPage({ params }: { params: { slug: s
 
               {/* Related Interlinked Services */}
               <div className="space-y-4">
-                <div className="border-l-2 border-industrial-red pl-4">
-                  <h2 className="text-2xl font-bold font-mono text-white uppercase">RELEVANT SERVICES</h2>
-                  <p className="text-xs text-industrial-muted">Certified fabrication processes executed in our 15,000 sqm plant.</p>
+                <div className="border-l-2 border-[#C8202F] pl-4">
+                  <h2 className="text-2xl font-extrabold font-display text-[#001F5B] uppercase">RELEVANT SERVICES</h2>
+                  <p className="text-xs sm:text-sm text-[#475569]">Certified fabrication processes executed in our 15,000 sqm plant.</p>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -140,40 +140,40 @@ export default async function SingleIndustryPage({ params }: { params: { slug: s
                     <Link
                       key={srv.id}
                       href={`/services/${srv.slug}`}
-                      className="p-4 bg-industrial-dark border border-industrial-border hover:border-industrial-red/50 rounded transition block group"
+                      className="p-4 bg-[#F5F7FA] border border-[#B9C2D3]/60 hover:border-[#001F5B] rounded-sm transition block group"
                     >
-                      <h4 className="text-xs font-bold font-mono text-white group-hover:text-industrial-red-bright transition uppercase mb-1 flex items-center justify-between">
+                      <h4 className="text-xs font-bold font-display text-[#001F5B] group-hover:text-[#C8202F] transition uppercase mb-1 flex items-center justify-between">
                         <span>{srv.title}</span>
                         <ArrowRight className="w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform" />
                       </h4>
-                      <p className="text-[11px] text-industrial-muted line-clamp-2">{srv.description}</p>
+                      <p className="text-xs text-[#475569] line-clamp-2 font-sans">{srv.description}</p>
                     </Link>
                   ))}
                 </div>
               </div>
 
               {/* ISO Quality Assurance Card */}
-              <div className="p-6 bg-industrial-dark border border-industrial-border rounded-lg border-l-4 border-industrial-red space-y-2">
-                <h4 className="text-sm font-bold font-mono text-white uppercase flex items-center gap-2">
-                  <ShieldCheck className="w-5 h-5 text-industrial-red-bright" />
+              <div className="p-6 bg-[#001F5B] text-white rounded-sm border-l-4 border-[#C8202F] space-y-2">
+                <h4 className="text-sm font-bold font-display text-white uppercase flex items-center gap-2">
+                  <ShieldCheck className="w-5 h-5 text-[#C8202F]" />
                   <span>ISO 9001 • ISO 14001 • ISO 45001 CERTIFIED QUALITY</span>
                 </h4>
-                <p className="text-xs text-industrial-muted leading-relaxed font-sans">
+                <p className="text-xs sm:text-sm text-[#E4E6EA] leading-relaxed font-sans">
                   All steelwork for {industry.title} operations undergoes strict QMS inspection routines, material traceabilities, welder qualification records, and surface coating DFT measurements inside our Sharjah facility.
                 </p>
               </div>
 
               {/* Sector FAQs */}
               <div className="space-y-4">
-                <div className="border-l-2 border-industrial-red pl-4">
-                  <h2 className="text-2xl font-bold font-mono text-white uppercase">{industry.title} FREQUENTLY ASKED QUESTIONS</h2>
+                <div className="border-l-2 border-[#C8202F] pl-4">
+                  <h2 className="text-2xl font-extrabold font-display text-[#001F5B] uppercase">{industry.title} FREQUENTLY ASKED QUESTIONS</h2>
                 </div>
 
-                <div className="space-y-3 font-mono">
+                <div className="space-y-3">
                   {faqs.map((faq, idx) => (
-                    <div key={idx} className="p-5 bg-industrial-dark border border-industrial-border rounded-lg space-y-1">
-                      <h3 className="text-xs font-bold text-white">{faq.question}</h3>
-                      <p className="text-xs text-industrial-muted leading-relaxed font-sans">{faq.answer}</p>
+                    <div key={idx} className="p-5 bg-[#F5F7FA] border border-[#B9C2D3]/60 rounded-sm space-y-1.5">
+                      <h3 className="text-sm font-bold font-display text-[#001F5B]">{faq.question}</h3>
+                      <p className="text-xs sm:text-sm text-[#475569] leading-relaxed font-sans">{faq.answer}</p>
                     </div>
                   ))}
                 </div>

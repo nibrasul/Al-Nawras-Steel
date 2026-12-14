@@ -49,6 +49,7 @@ export default async function InsightsPage() {
             title="OFFICIAL COMPANY"
             titleAccent="NEWSLETTERS"
             description="Download official quarterly industrial publications delivered by our Sharjah management."
+            theme="dark"
           />
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 mb-20">
@@ -70,6 +71,7 @@ export default async function InsightsPage() {
             title="CURATED LINKEDIN"
             titleAccent="HIGHLIGHTS"
             description="Selected announcements and project insights shared directly by Al Nawras Steel leadership."
+            theme="dark"
           />
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">

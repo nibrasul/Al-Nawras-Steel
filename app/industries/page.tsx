@@ -17,7 +17,7 @@ export default async function IndustriesPage() {
   const industries = await getIndustries(false);
 
   return (
-    <div className="min-h-screen bg-industrial-black text-gray-100 font-sans selection:bg-industrial-red selection:text-white">
+    <div className="min-h-screen bg-white text-[#1D2330] font-sans">
       <Header />
 
       <PageHero
@@ -32,19 +32,19 @@ export default async function IndustriesPage() {
         stats={[
           { value: '6 SECTORS', label: 'Specialized Expertise' },
           { value: '15,000 m²', label: 'Sharjah Facility' },
-          { value: '38+', label: 'Years Experience' },
+          { value: '30+', label: 'Years Experience' },
         ]}
         breadcrumbs={[{ label: 'Industries' }]}
       />
 
-      <section className="py-20 sm:py-28 bg-industrial-black border-b border-industrial-border">
+      <section className="py-16 sm:py-24 bg-white border-b border-[#E4E6EA]">
         <Container size="lg">
           <SectionHeader
-            index="SECTORS"
             eyebrow="TARGET INDUSTRIAL DOMAINS"
             title="SELECT AN INDUSTRY TO EXPLORE"
             titleAccent="CAPABILITIES"
             description="Each sector features custom engineering challenges, verified services, relevant project case studies, and dedicated quotation forms."
+            theme="light"
           />
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
@@ -63,7 +63,7 @@ export default async function IndustriesPage() {
       </section>
 
       {/* Lead Form CTA */}
-      <section className="py-20 bg-industrial-dark border-b border-industrial-border">
+      <section className="py-16 sm:py-20 bg-[#F5F7FA] border-b border-[#B9C2D3]/50">
         <Container size="md">
           <QuoteForm
             sourcePage="industries_overview"

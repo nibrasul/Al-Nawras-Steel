@@ -48,7 +48,7 @@ const DISCIPLINES = [
 
 export default function CareersPage() {
   return (
-    <div className="min-h-screen bg-industrial-black text-gray-100 font-sans selection:bg-industrial-red selection:text-white">
+    <div className="min-h-screen bg-white text-[#1D2330] font-sans">
       <Header />
 
       <PageHero
@@ -63,45 +63,45 @@ export default function CareersPage() {
         breadcrumbs={[{ label: 'Careers' }]}
       />
 
-      <section className="py-20 sm:py-28 bg-industrial-black border-b border-industrial-border">
+      <section className="py-16 sm:py-24 bg-white border-b border-[#E4E6EA]">
         <Container size="lg">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             <div className="lg:col-span-7 space-y-8">
               <SectionHeader
-                index="CAREERS"
                 eyebrow="TECHNICAL DISCIPLINES"
                 title="CORE FABRICATION &"
                 titleAccent="ENGINEERING ROLES"
                 description="Submit your profile or send your CV directly to our HR & Administration desk."
+                theme="light"
               />
 
-              <div className="divide-y divide-industrial-border border-t border-b border-industrial-border">
+              <div className="divide-y divide-[#E4E6EA] border-t border-b border-[#E4E6EA]">
                 {DISCIPLINES.map((role) => (
                   <div key={role.title} className="py-5 space-y-1">
-                    <h3 className="text-base font-bold font-mono text-white flex items-center gap-2">
-                      <CheckCircle2 className="w-4 h-4 text-industrial-red-bright shrink-0" />
+                    <h3 className="text-base font-extrabold font-display text-[#001F5B] flex items-center gap-2.5">
+                      <CheckCircle2 className="w-4 h-4 text-[#C8202F] shrink-0" />
                       <span>{role.title}</span>
                     </h3>
-                    <div className="text-xs font-mono text-industrial-muted pl-6">
+                    <div className="text-xs font-mono text-[#475569] pl-6">
                       {role.dept} • {role.location}
                     </div>
                   </div>
                 ))}
               </div>
 
-              <div className="p-6 bg-industrial-dark border border-industrial-border rounded-lg space-y-2 text-xs font-mono">
-                <div className="font-bold text-white flex items-center gap-2 uppercase">
-                  <Mail className="w-4 h-4 text-industrial-red-bright" />
+              <div className="p-6 bg-[#F5F7FA] border border-[#B9C2D3]/60 rounded-sm space-y-2 text-xs">
+                <div className="font-display font-bold text-[#001F5B] flex items-center gap-2 uppercase">
+                  <Mail className="w-4 h-4 text-[#C8202F]" />
                   <span>Direct CV Submission</span>
                 </div>
-                <p className="text-industrial-muted font-sans text-xs sm:text-sm">
+                <p className="text-[#475569] font-sans text-xs sm:text-sm">
                   Send your CV and trade certifications to{' '}
-                  <a href="mailto:admin@alnawrassteel.com" className="font-mono text-industrial-red-bright hover:underline">
+                  <a href="mailto:admin@alnawrassteel.com" className="font-mono text-[#001F5B] font-semibold hover:text-[#C8202F] hover:underline">
                     admin@alnawrassteel.com
                   </a>{' '}
                   or visit{' '}
-                  <span className="inline-flex items-center gap-1 font-mono text-xs text-gray-300">
-                    <MapPin className="w-3 h-3 text-industrial-red-bright" /> Plot 1L-28,29, Hamriyah Free Zone, Sharjah.
+                  <span className="inline-flex items-center gap-1 font-mono text-xs text-[#1D2330]">
+                    <MapPin className="w-3 h-3 text-[#C8202F]" /> Plot 1L-28,29, Hamriyah Free Zone, Sharjah.
                   </span>
                 </p>
               </div>

@@ -1,12 +1,10 @@
-import { getAdminSessionFromRequest, unauthorizedAdminResponse } from '@/lib/auth/session';
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
-import { hashPassword, getAdminUserIdFromRequest, recordAuditLog } from '@/lib/auth/session';
+import { hashPassword, getAdminSessionFromRequest, unauthorizedAdminResponse, getAdminUserIdFromRequest, recordAuditLog } from '@/lib/auth/session';
 
 const VALID_ROLES = ['SUPER_ADMIN', 'CONTENT_MANAGER', 'LEAD_MANAGER', 'SALES', 'SEO_MANAGER'] as const;
 
 export async function GET(request: Request) {
-  if (!getAdminSessionFromRequest(request)) return unauthorizedAdminResponse();
   if (!getAdminSessionFromRequest(request)) return unauthorizedAdminResponse();
   try {
     const users = await prisma.user.findMany({

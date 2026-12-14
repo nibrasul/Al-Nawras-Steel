@@ -1,8 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowUpRight } from 'lucide-react';
-import Badge from './Badge';
+import { ArrowRight } from 'lucide-react';
 
 interface IndustryCardProps {
   slug: string;
@@ -18,7 +17,6 @@ export default function IndustryCard({
   title,
   description,
   imageUrl = '/images/hero-bg.jpg',
-  capabilities = [],
   index,
 }: IndustryCardProps) {
   const resolvedImage =
@@ -27,39 +25,38 @@ export default function IndustryCard({
   return (
     <Link
       href={`/industries/${slug}`}
-      className="group relative bg-white border border-gray-200 hover:border-[#C8202F] rounded-xl overflow-hidden flex flex-col justify-between transition-all duration-300 shadow-sm hover:shadow-xl"
+      className="group bg-white border border-[#B9C2D3]/70 hover:border-[#001F5B] rounded-sm overflow-hidden flex flex-col justify-between transition-colors duration-200"
     >
-      {/* Background Image Container */}
-      <div className="relative h-48 sm:h-52 w-full overflow-hidden bg-gray-100">
-        <Image
-          src={resolvedImage}
-          alt={title}
-          fill
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 20vw"
-          className="object-cover object-center transform group-hover:scale-105 transition-transform duration-500"
-        />
-        
-        {/* Red Icon Badge */}
-        <div className="absolute -bottom-4 left-6 z-10 w-10 h-10 rounded-lg bg-white border border-gray-200 text-[#C8202F] flex items-center justify-center shadow-md group-hover:bg-[#C8202F] group-hover:text-white transition-colors duration-300">
-          <ArrowUpRight className="w-5 h-5 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+      <div>
+        <div className="relative h-48 w-full overflow-hidden bg-[#1D2330]">
+          <Image
+            src={resolvedImage}
+            alt={title}
+            fill
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
+            className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#001F5B]/75 via-[#001F5B]/20 to-transparent" />
+          {index && (
+            <span className="absolute top-3 left-3 bg-[#001F5B] text-white font-mono text-[10px] font-semibold tracking-widest px-2 py-0.5 rounded-sm">
+              {index}
+            </span>
+          )}
         </div>
-      </div>
 
-      {/* Card Content Body */}
-      <div className="p-6 pt-7 flex-1 flex flex-col justify-between space-y-4">
-        <div className="space-y-2">
-          <h3 className="text-lg font-black text-gray-900 group-hover:text-[#C8202F] transition-colors font-mono uppercase tracking-tight">
+        <div className="p-5 sm:p-6 space-y-2.5">
+          <h3 className="text-base sm:text-lg font-extrabold text-[#001F5B] group-hover:text-[#C8202F] transition-colors font-display uppercase tracking-tight leading-snug">
             {title}
           </h3>
-          <p className="text-xs sm:text-sm text-gray-600 line-clamp-2 leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#475569] leading-relaxed line-clamp-3 font-sans">
             {description}
           </p>
         </div>
+      </div>
 
-        <div className="pt-2 flex items-center justify-between border-t border-gray-100 text-xs font-mono font-bold text-[#C8202F] uppercase tracking-wider">
-          <span>EXPLORE SECTOR</span>
-          <span className="group-hover:translate-x-1 transition-transform">→</span>
-        </div>
+      <div className="px-5 sm:px-6 pb-5 pt-3 border-t border-[#E4E6EA] flex items-center justify-between text-xs font-display font-bold text-[#001F5B] group-hover:text-[#C8202F] uppercase tracking-wider transition-colors">
+        <span>Explore Sector</span>
+        <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
       </div>
     </Link>
   );

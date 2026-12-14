@@ -25,7 +25,7 @@ export default async function BlogArticlePage({ params }: { params: { slug: stri
   if (!post || !post.published) notFound();
 
   return (
-    <div className="min-h-screen bg-industrial-black text-gray-100 font-sans selection:bg-industrial-red selection:text-white">
+    <div className="min-h-screen bg-white text-[#1D2330] font-sans">
       <Header />
 
       <PageHero
@@ -41,7 +41,7 @@ export default async function BlogArticlePage({ params }: { params: { slug: stri
         ]}
       />
 
-      <section className="py-20 sm:py-28 bg-industrial-black border-b border-industrial-border">
+      <section className="py-16 sm:py-24 bg-white border-b border-[#E4E6EA]">
         <Container size="lg">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             <article className="lg:col-span-7 space-y-6">

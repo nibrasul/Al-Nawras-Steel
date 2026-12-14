@@ -12,7 +12,7 @@ export const metadata = {
 
 export default function RequestQuotePage() {
   return (
-    <div className="min-h-screen bg-industrial-black text-gray-100 font-sans selection:bg-industrial-red selection:text-white">
+    <div className="min-h-screen bg-white text-[#1D2330] font-sans">
       <Header />
 
       <PageHero
@@ -32,7 +32,7 @@ export default function RequestQuotePage() {
         breadcrumbs={[{ label: 'Request a Quote' }]}
       />
 
-      <section className="py-20 sm:py-28 bg-industrial-black border-b border-industrial-border">
+      <section className="py-16 sm:py-24 bg-[#F5F7FA] border-b border-[#B9C2D3]/50">
         <Container size="md">
           <QuoteForm
             sourcePage="rfq_dedicated_page"

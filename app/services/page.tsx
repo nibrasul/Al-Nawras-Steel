@@ -17,7 +17,7 @@ export default async function ServicesPage() {
   const services = await getServices();
 
   return (
-    <div className="min-h-screen bg-industrial-black text-gray-100 font-sans selection:bg-industrial-red selection:text-white">
+    <div className="min-h-screen bg-white text-[#1D2330] font-sans">
       <Header />
 
       <PageHero
@@ -37,14 +37,14 @@ export default async function ServicesPage() {
         breadcrumbs={[{ label: 'Services' }]}
       />
 
-      <section className="py-20 sm:py-28 bg-industrial-black border-b border-industrial-border">
+      <section className="py-16 sm:py-24 bg-white border-b border-[#E4E6EA]">
         <Container size="lg">
           <SectionHeader
-            index="SERVICES"
             eyebrow="FULL SCOPE FABRICATION"
             title="OUR CORE FABRICATION & ENGINEERING"
             titleAccent="SOLUTIONS"
             description="From initial shop drawings detailing to CNC plasma cutting, high-pressure piping, surface preparation, and onsite structural erection."
+            theme="light"
           />
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
@@ -65,7 +65,7 @@ export default async function ServicesPage() {
       </section>
 
       {/* Lead Form CTA */}
-      <section className="py-20 bg-industrial-dark border-b border-industrial-border">
+      <section className="py-16 sm:py-20 bg-[#F5F7FA] border-b border-[#B9C2D3]/50">
         <Container size="md">
           <QuoteForm
             sourcePage="services_overview"

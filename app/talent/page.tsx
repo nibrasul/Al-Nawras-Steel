@@ -21,7 +21,7 @@ export default async function TalentPage() {
   const linkedinPosts = await getLinkedInHighlights();
 
   return (
-    <div className="min-h-screen bg-industrial-black text-gray-100 font-sans selection:bg-industrial-red selection:text-white">
+    <div className="min-h-screen bg-white text-[#1D2330] font-sans">
       <Header />
 
       <PageHero
@@ -38,14 +38,14 @@ export default async function TalentPage() {
         breadcrumbs={[{ label: 'LinkedIn Talent' }]}
       />
 
-      <section className="py-20 sm:py-28 bg-industrial-black border-b border-industrial-border">
+      <section className="py-16 sm:py-24 bg-white border-b border-[#E4E6EA]">
         <Container size="lg">
           <SectionHeader
-            index="LINKEDIN"
             eyebrow="EXECUTIVE & TEAM HIGHLIGHTS"
             title="FROM OUR TEAM ON"
             titleAccent="LINKEDIN"
             description="Selected leadership and team updates curated via the Al Nawras Steel LinkedIn CMS."
+            theme="light"
           />
 
           {linkedinPosts.length > 0 ? (
@@ -65,24 +65,24 @@ export default async function TalentPage() {
               ))}
             </div>
           ) : (
-            <div className="p-8 bg-industrial-dark border border-industrial-border rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+            <div className="p-8 bg-[#F5F7FA] border border-[#B9C2D3]/60 rounded-sm flex flex-col sm:flex-row sm:items-center justify-between gap-6">
               <div className="space-y-2">
-                <div className="inline-flex items-center gap-2 text-xs font-mono uppercase text-industrial-red-bright font-bold">
+                <div className="inline-flex items-center gap-2 text-xs font-mono uppercase text-[#C8202F] font-bold">
                   <Linkedin className="w-4 h-4" />
                   <span>LinkedIn Highlights</span>
                 </div>
-                <h3 className="text-lg font-bold font-mono text-white uppercase">
+                <h3 className="text-lg font-extrabold font-display text-[#001F5B] uppercase">
                   Team &amp; Leadership Updates
                 </h3>
-                <p className="text-xs sm:text-sm text-industrial-muted max-w-xl">
+                <p className="text-xs sm:text-sm text-[#475569] max-w-xl font-sans">
                   Curated LinkedIn posts from our engineering and management team will appear here once published from the Admin Portal.
                 </p>
               </div>
               <Link
                 href="/careers"
-                className="inline-flex items-center gap-2 bg-industrial-red hover:bg-industrial-red-hover text-white px-5 py-3 rounded text-xs font-mono font-bold uppercase shrink-0 transition-colors"
+                className="inline-flex items-center gap-2 bg-[#C8202F] hover:bg-[#A61926] text-white px-5 py-3 rounded-sm text-xs font-display font-bold uppercase shrink-0 transition-colors"
               >
-                <span>VIEW OPEN DISCIPLINES</span>
+                <span>View Open Disciplines</span>
                 <ArrowUpRight className="w-4 h-4" />
               </Link>
             </div>

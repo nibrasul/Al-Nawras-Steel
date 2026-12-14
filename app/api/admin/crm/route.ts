@@ -5,7 +5,6 @@ import { processLeadQueue } from '@/lib/crm/queue';
 
 export async function GET(request: Request) {
   if (!getAdminSessionFromRequest(request)) return unauthorizedAdminResponse();
-  if (!getAdminSessionFromRequest(request)) return unauthorizedAdminResponse();
   try {
     const syncLogs = await prisma.cRMSyncLog.findMany({
       take: 50,

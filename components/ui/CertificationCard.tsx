@@ -1,10 +1,9 @@
 import React from 'react';
 import { ShieldCheck, CheckCircle2 } from 'lucide-react';
-import Badge from './Badge';
 
 interface CertificationCardProps {
-  code: string; // e.g. "ISO 9001"
-  title: string; // e.g. "Quality Management System"
+  code: string;
+  title: string;
   description: string;
   scope: string;
 }
@@ -16,25 +15,27 @@ export default function CertificationCard({
   scope,
 }: CertificationCardProps) {
   return (
-    <div className="bg-industrial-dark border border-industrial-border hover:border-industrial-red/50 rounded-lg p-6 space-y-4 transition-all duration-300 relative overflow-hidden group">
+    <div className="bg-white border border-[#B9C2D3]/70 hover:border-[#001F5B] rounded-sm p-6 space-y-4 transition-colors">
       <div className="flex items-start justify-between">
-        <div className="w-10 h-10 rounded bg-industrial-surface border border-industrial-border group-hover:border-industrial-red text-industrial-red-bright flex items-center justify-center">
+        <div className="w-10 h-10 rounded-sm bg-[#001F5B] text-white flex items-center justify-center">
           <ShieldCheck className="w-5 h-5" />
         </div>
-        <Badge variant="mono">{code}</Badge>
+        <span className="font-mono text-xs font-bold text-[#C8202F] border border-[#C8202F]/30 bg-[#C8202F]/5 px-2.5 py-1 rounded-sm">
+          {code}
+        </span>
       </div>
 
-      <div className="space-y-1">
-        <h3 className="text-lg font-bold text-white font-mono uppercase tracking-tight">
+      <div className="space-y-1.5">
+        <h3 className="text-base sm:text-lg font-extrabold text-[#001F5B] font-display uppercase tracking-tight">
           {title}
         </h3>
-        <p className="text-xs text-industrial-muted leading-relaxed">
+        <p className="text-xs sm:text-sm text-[#475569] leading-relaxed font-sans">
           {description}
         </p>
       </div>
 
-      <div className="pt-3 border-t border-industrial-border/60 flex items-center gap-2 text-xs font-mono text-gray-300">
-        <CheckCircle2 className="w-4 h-4 text-industrial-red-bright shrink-0" />
+      <div className="pt-3 border-t border-[#E4E6EA] flex items-center gap-2 text-xs font-mono text-[#1D2330]">
+        <CheckCircle2 className="w-4 h-4 text-[#001F5B] shrink-0" />
         <span>SCOPE: {scope}</span>
       </div>
     </div>

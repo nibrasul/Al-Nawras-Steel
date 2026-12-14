@@ -4,7 +4,6 @@ import { prisma } from '@/lib/db';
 
 export async function GET(request: Request) {
   if (!getAdminSessionFromRequest(request)) return unauthorizedAdminResponse();
-  if (!getAdminSessionFromRequest(request)) return unauthorizedAdminResponse();
   try {
     const projects = await prisma.project.findMany({
       orderBy: { createdAt: 'desc' },

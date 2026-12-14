@@ -16,7 +16,7 @@ export default async function CaseStudiesPage() {
   const caseStudies = await getCaseStudies();
 
   return (
-    <div className="min-h-screen bg-industrial-black text-gray-100 font-sans selection:bg-industrial-red selection:text-white">
+    <div className="min-h-screen bg-white text-[#1D2330] font-sans">
       <Header />
 
       <PageHero
@@ -29,21 +29,21 @@ export default async function CaseStudiesPage() {
         primaryCtaText="REQUEST A QUOTE"
         primaryCtaHref="/request-a-quote"
         stats={[
-          { value: '50+ PROJECTS', label: 'Delivered Regionally' },
           { value: '100% PASS', label: 'NDT Inspection' },
-          { value: '38+ YEARS', label: 'Industry Leadership' },
+          { value: '15,000 m²', label: 'Sharjah Facility' },
+          { value: '30+ YEARS', label: 'Industry Leadership' },
         ]}
         breadcrumbs={[{ label: 'Case Studies' }]}
       />
 
-      <section className="py-20 sm:py-28 bg-industrial-black border-b border-industrial-border">
+      <section className="py-16 sm:py-24 bg-white border-b border-[#E4E6EA]">
         <Container size="lg">
           <SectionHeader
-            index="CASE STUDIES"
             eyebrow="VERIFIED EXECUTIONS"
             title="FEATURED FABRICATION"
             titleAccent="PROJECTS"
             description="Inspect completed structural mast fabrications, shop-floor mock assemblies, mud tank units, and high-pressure pipe spools."
+            theme="light"
           />
 
           <CaseStudiesFilter items={caseStudies} />
